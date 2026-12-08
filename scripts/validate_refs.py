@@ -74,7 +74,11 @@ def scan(root: Path, label: str) -> tuple[int, int, list, list]:
             if is_outside(h, md):
                 outside.append((md.relative_to(REPO), h))
                 continue
-            if not (md.parent / h).resolve().exists():
+            base = md.parent
+            if md.is_relative_to(REPO / "i18n/zh") and not h.endswith(".md"):
+                # Both editions serve media and paper sources from the same directory.
+                base = BOOK / base.relative_to(REPO / "i18n/zh")
+            if not (base / h).resolve().exists():
                 broken.append((md.relative_to(REPO), h))
     print(f"{label}: broken={len(broken)} outside={len(outside)}")
     return len(broken), len(outside), broken, outside

@@ -34,6 +34,8 @@ Suppose the first stack trace names the failing function and the next thousand l
 
 When you ask a follow-up about the same log, some of that work can carry over. In [DeepSeek-V4.1-Flash](../versions/v4-1-flash.md), a causal encoder prepares the global state for the decoder, and some layers can reuse stored keys or a previous selection. Even if the server has saved that state, the decoder still needs its own recent window. Rebuilding it can mean replaying the last few tokens of an otherwise cached prompt.
 
+The same path may appear hundreds of times in the log. In DeepSeek-V4.1-Flash, [Engram](../material/papers/engram/engram-series-overview.md) can look up a familiar token sequence while earlier layers run. The lookup depends on token IDs, so it can start early. How much of the result to use depends on the surrounding code.
+
 ## Which weights process the result?
 
 Once attention has gathered context, the feed-forward layer has to decide what to do with it. In [DeepSeekMoE](../versions/deepseek-moe.md), a mixture of experts (MoE) splits that work. Shared experts run on every token, while a router picks a handful of specialists for this particular token.

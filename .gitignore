@@ -52,3 +52,6 @@ experiments/v1-isoflop/.hf/
 experiments/v1-isoflop/data/
 experiments/v1-isoflop/results/
 experiments/v1-isoflop/logs/
+
+# Generated Chinese reading manifest
+i18n/zh/SUMMARY.md

@@ -2,7 +2,7 @@
 
 An independent guide to DeepSeek architecture, training and inference. Follow a token through latent attention and sparse experts, then test the trade-offs in the scaling and routing experiments.
 
-**[Read online](https://foosynaptic.github.io/deepseek-mechanism-atlas/)** · [Browse the notes](docs/README.md) · [Explore the scaling experiment](experiments/v1-isoflop/README.md)
+**[Read online](https://foosynaptic.github.io/deepseek-mechanism-atlas/)** · [Chinese edition](https://foosynaptic.github.io/deepseek-mechanism-atlas/index.zh.html) · [Browse the notes](docs/README.md) · [Explore the scaling experiment](experiments/v1-isoflop/README.md)
 
 ## Testing the DeepSeek LLM (V1) scaling law
 
@@ -16,6 +16,8 @@ Look at the two sides of the U at **3 × 10¹⁸ FLOPs**. On the gentler side, m
 
 ## Contents
 
+[Browse the component index](https://foosynaptic.github.io/deepseek-mechanism-atlas/01-overview/02-versions-guide.html)
+
 1. **[How a token moves through DeepSeek](docs/reports/deepseek-version-lineage-20260625.md)**
    Follow a request from the first input byte to the next generated token.
 2. **[Architecture](docs/versions/mla-latent-attention.md)**
@@ -26,7 +28,7 @@ Look at the two sides of the U at **3 × 10¹⁸ FLOPs**. On the gentler side, m
    See how a [lightweight indexer](docs/dsa/lightning-indexer.md) selects positions and how [DeepSeek-V4 stores compressed history](docs/versions/v4-kv-layout.md).
 5. **[Generation and agents](docs/versions/dspark-speculative-decoding.md)**
    Check a block of draft tokens, then trace a tool call through [DeepSeek Harness](docs/versions/ds-harness.md).
-6. **[Conditional memory](docs/material/papers/engram/engram-series-overview.md)**
+6. **[Engram conditional memory](docs/material/papers/engram/engram-series-overview.md)**
    Find out when a token sequence can identify a memory row before the GPU needs it.
 
 ## DeepSeek model family

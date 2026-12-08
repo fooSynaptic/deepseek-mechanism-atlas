@@ -1,4 +1,4 @@
-# Model and mechanism index
+# DeepSeek component index
 
 > [← Atlas contents](../00-introduction/02-guide.md)
 
@@ -13,5 +13,4 @@
 - **Attention** · [Multi-Head Latent Attention (MLA)](../02-architecture/02-mla-latent-attention.md) · [DeepSeek Sparse Attention (DSA)](../05-sparse-attention/02-dsa-sparse-attention.md)
 - **Compressed attention** · [Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA)](../04-model-generations/05-csa-hca-mixed-attention.md)
 - **Serving** · [Key–value (KV) layout](../06-inference-systems/05-v4-kv-layout.md) · [Offload](../06-inference-systems/01-ess-latent-cache-offload.md) · [DSpark](../06-inference-systems/04-dspark-speculative-decoding.md) · [Harness](../10-agent-runtime/01-ds-harness.md)
-
-Each model chapter links to worked examples of its key mechanisms.
+- **Conditional memory** · [Engram](../07-engram/02-engram-series-overview.md)

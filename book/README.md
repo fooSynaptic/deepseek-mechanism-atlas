@@ -5,7 +5,7 @@
 ## Start here
 
 - [How a token moves through DeepSeek](01-overview/01-deepseek-version-lineage-20260625.md)
-- [Models at a glance](01-overview/02-versions-guide.md)
+- [Component index](01-overview/02-versions-guide.md)
   - [DeepSeek LLM (V1)](04-model-generations/00-v1.md)
   - [DeepSeek-V2](04-model-generations/00-v2.md)
   - [DeepSeek-V3](02-architecture/01-v3.md)

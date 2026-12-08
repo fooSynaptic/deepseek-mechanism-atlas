@@ -1,6 +1,6 @@
 # DeepSeek Mechanism Atlas
 
-How did DeepSeek go from dense language models to sparse experts and million-token contexts? [Follow one token through the model](../01-overview/01-deepseek-version-lineage-20260625.md), or start with the generation that introduced the mechanism you want to understand.
+How did DeepSeek go from dense language models to sparse experts and million-token contexts? [Follow one token through the model](../01-overview/01-deepseek-version-lineage-20260625.md), find a model below or browse the [component index](../01-overview/02-versions-guide.md).
 
 ## DeepSeek model family
 
@@ -35,9 +35,9 @@ Look at the two sides of the U at **3 × 10¹⁸ FLOPs**. On the gentler side, m
    See how a [lightweight indexer](../05-sparse-attention/04-lightning-indexer.md) selects positions and how [DeepSeek-V4 stores compressed history](../06-inference-systems/05-v4-kv-layout.md).
 5. **[Generation and agents](../06-inference-systems/04-dspark-speculative-decoding.md)**
    Check a block of draft tokens, then trace a tool call through [DeepSeek Harness](../10-agent-runtime/01-ds-harness.md).
-6. **[Conditional memory](../07-engram/02-engram-series-overview.md)**
+6. **[Engram conditional memory](../07-engram/02-engram-series-overview.md)**
    Find out when a token sequence can identify a memory row before the GPU needs it.
 
 ## Further reading
 
-The [reading paths](../01-overview/03-reports-guide.md) bring together paper analyses, worked examples and measurements. The [model index](../01-overview/02-versions-guide.md) connects each family to its central mechanisms.
+The [reading paths](../01-overview/03-reports-guide.md) bring together paper analyses, worked examples and measurements. The [component index](../01-overview/02-versions-guide.md) groups these notes by function.

@@ -290,6 +290,9 @@ def _resolve_svg_ref(md: Path, ref: str, root: Path) -> str | None:
     ref = ref.split("#")[0].strip()
     if not ref or ref.startswith(("http://", "https://")):
         return None
+    # The localized Markdown mirrors the book and shares its source art.
+    if md.is_relative_to(root / "i18n/zh"):
+        md = root / "book" / md.relative_to(root / "i18n/zh")
     target = (md.parent / ref).resolve()
     try:
         return str(target.relative_to(root.resolve())).replace("\\", "/")

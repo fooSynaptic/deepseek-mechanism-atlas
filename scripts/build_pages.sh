@@ -15,6 +15,7 @@ mdbook build
 
 echo "==> fix_mdbook_paths.py"
 python3 scripts/fix_mdbook_paths.py
+python3 scripts/editions.py
 
 echo ""
 echo "Pages build complete. Preview under /deepseek-mechanism-atlas/:"

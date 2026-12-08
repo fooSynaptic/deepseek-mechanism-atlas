@@ -44,7 +44,9 @@ That replay helps explain why you’ll see two different savings quoted. The per
 
 Images enter the language model through DeepSeek-ViT and a multilayer perceptron (MLP) from the start of pretraining. When a token reaches a mixture-of-experts (MoE) layer, it goes to one shared expert and six of 384 routed experts. The router keeps separate balancing biases for text and images.
 
-The backbone also uses Engram lookups and a fused, single-pass implementation of manifold-constrained hyper-connections (mHC). DSpark comes in after pretraining.
+The model can also recognize familiar phrases before it has worked out what they mean here. [Engram](../material/papers/engram/engram-series-overview.md) looks up a memory row using a short sequence of token IDs. Once the surrounding context is available, a gate decides how much of that row to use. This lets the memory read start while earlier layers are still running.
+
+The backbone uses a fused, single-pass implementation of [manifold-constrained hyper-connections (mHC)](mhc-manifold-hyper-connections.md). [DSpark](dspark-speculative-decoding.md) comes in after pretraining.
 
 The reported corpus spans 45T tokens. The sparse-training window starts at 64K and grows to 1M around the 34T-token mark. For Instruct, record the reasoning effort (1–100) alongside results. Coding evaluations also depend on the harness and the tools it exposes. A run with DSH Minimal and one with Standard offer different action spaces even when the checkpoint is identical.
 

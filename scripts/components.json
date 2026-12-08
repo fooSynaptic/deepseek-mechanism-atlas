@@ -1,0 +1,380 @@
+{
+  "01-overview/04-deepseek-v1-to-v3-lineage.md": {
+    "name": "Dense and sparse models",
+    "purpose": "Compare the work each token does in DeepSeek LLM, DeepSeek-V2 and DeepSeek-V3.",
+    "zh": "从稠密到稀疏",
+    "use": "比较前三代模型处理同一个词元时调用了哪些权重。"
+  },
+  "04-model-generations/00-v1-bbpe-tokenizer.md": {
+    "name": "Byte-level tokenization",
+    "purpose": "Merge frequent byte sequences into tokens and decode unfamiliar names.",
+    "zh": "字节级分词",
+    "use": "把常见字节组合成词元，遇到生僻名字也能编码。"
+  },
+  "01-overview/qa/v1-scaling-law-c-vs-md.md": {
+    "name": "IsoFLOP curves",
+    "purpose": "Estimate how much text a model can read on a fixed training budget.",
+    "zh": "等算力曲线",
+    "use": "给定训练预算，算出不同规模的模型各能读多少数据。"
+  },
+  "02-architecture/02-mla-latent-attention.md": {
+    "name": "Multi-Head Latent Attention (MLA)",
+    "purpose": "Share one compressed key–value representation across attention heads.",
+    "zh": "多头潜在注意力（MLA）",
+    "use": "让多个注意力头共用一份压缩的键值表示。"
+  },
+  "02-architecture/05-deepseek-moe.md": {
+    "name": "DeepSeekMoE",
+    "purpose": "Combine shared experts with a few specialists chosen for each token.",
+    "zh": "混合专家 DeepSeekMoE",
+    "use": "共享专家处理共性，路由器为每个词元挑选专长不同的专家。"
+  },
+  "02-architecture/qa/moe-fine-grained-segmentation.md": {
+    "name": "Fine-grained experts",
+    "purpose": "Split wide experts into narrower ones to offer more routing choices.",
+    "zh": "细粒度专家",
+    "use": "把宽专家拆窄，在相近的计算量下提供更多组合。"
+  },
+  "02-architecture/qa/moe-centroid-vs-gate-weight.md": {
+    "name": "Router scores",
+    "purpose": "Distinguish a learned expert vector from the weight its output receives.",
+    "zh": "路由打分",
+    "use": "分清专家向量、词元对专家的偏好和最终混合权重。"
+  },
+  "02-architecture/03-aux-loss-free-moe-routing.md": {
+    "name": "Routing bias",
+    "purpose": "Steer new tokens away from overloaded experts without changing their mixing scores.",
+    "zh": "路由偏置",
+    "use": "把负载从繁忙专家分出去，混合时仍用原始分数。"
+  },
+  "02-architecture/04-moe-sequence-wise-balance-loss.md": {
+    "name": "Sequence balance loss",
+    "purpose": "Discourage one sequence from concentrating work on a few experts.",
+    "zh": "序列级均衡损失",
+    "use": "避免一条长序列把工作集中到少数专家。"
+  },
+  "02-architecture/qa/moe-expert-parallel-ep.md": {
+    "name": "Expert parallelism",
+    "purpose": "Send tokens to experts on other devices and combine the replies.",
+    "zh": "专家并行",
+    "use": "把词元发给不同设备上的专家，再按原顺序合并结果。"
+  },
+  "04-model-generations/06-hash-moe-fp4.md": {
+    "name": "Hash routing and FP4",
+    "purpose": "Pick early experts by token ID and store their weights in four bits.",
+    "zh": "哈希路由与 FP4",
+    "use": "浅层按词元编号选专家，用四位格式存储专家权重。"
+  },
+  "02-architecture/qa/hash-moe-shallow-vs-deep.md": {
+    "name": "Early vs. late routing",
+    "purpose": "See when a fixed mapping should give way to a learned router.",
+    "zh": "路由与层深",
+    "use": "理解浅层为何适合查表，深层为何更依赖上下文。"
+  },
+  "04-model-generations/04b-hyper-connections.md": {
+    "name": "Hyper-connections",
+    "purpose": "Carry several residual streams through one attention or feed-forward operation.",
+    "zh": "超连接",
+    "use": "让多条残差流共享一次注意力或前馈计算。"
+  },
+  "04-model-generations/04-mhc-manifold-hyper-connections.md": {
+    "name": "Manifold-constrained hyper-connections (mHC)",
+    "purpose": "Limit how much repeated residual mixing can amplify a signal.",
+    "zh": "流形约束超连接（mHC）",
+    "use": "限制残差流反复混合时对信号的放大。"
+  },
+  "04-model-generations/qa/mhc-birkhoff-polytope.md": {
+    "name": "Birkhoff polytope",
+    "purpose": "Keep both source and destination weights balanced when streams mix.",
+    "zh": "伯克霍夫多面体",
+    "use": "用行和与列和约束流之间的权重分配。"
+  },
+  "02-architecture/06-v3-fp8-dynamic-quantization.md": {
+    "name": "FP8 training",
+    "purpose": "Scale small blocks and promote partial sums to keep rounding errors in check.",
+    "zh": "FP8 训练",
+    "use": "分块缩放、定期提高累加精度，控制舍入误差。"
+  },
+  "02-architecture/qa/fp8-mma-term.md": {
+    "name": "Matrix multiply-accumulate",
+    "purpose": "Trace a matrix tile from multiplication to the accumulator.",
+    "zh": "矩阵乘加",
+    "use": "看一小块矩阵如何相乘并写入累加器。"
+  },
+  "02-architecture/qa/fp8-partial-sum-drift.md": {
+    "name": "Accumulation error",
+    "purpose": "Find where small additions disappear in a long dot product.",
+    "zh": "累加误差",
+    "use": "追踪长点积里哪些小增量会被舍入掉。"
+  },
+  "04-model-generations/07-muon-optimizer.md": {
+    "name": "Muon",
+    "purpose": "Reshape a matrix update using an approximate polar decomposition.",
+    "zh": "Muon 优化器",
+    "use": "通过近似极分解调整矩阵更新的方向。"
+  },
+  "09-appendix/material/meta/torch-training.md": {
+    "name": "Training setup",
+    "purpose": "Record batch size, precision and checkpoint state for repeatable runs.",
+    "zh": "训练配置",
+    "use": "记录批量、精度与检查点状态，让训练可以复现。"
+  },
+  "03-post-training-and-r1/01-rlvr.md": {
+    "name": "Verifiable rewards",
+    "purpose": "Turn test results or known answers into a learning signal.",
+    "zh": "可验证奖励",
+    "use": "用测试结果或标准答案给模型反馈。"
+  },
+  "03-post-training-and-r1/05-training-pipeline.md": {
+    "name": "DeepSeek-R1 training",
+    "purpose": "Follow a solution from reinforcement learning into a supervised dataset.",
+    "zh": "DeepSeek-R1 训练流程",
+    "use": "看强化学习得到的解答如何变成下一轮监督数据。"
+  },
+  "03-post-training-and-r1/04-optimize.md": {
+    "name": "Long-horizon rewards",
+    "purpose": "Check what a pass/fail reward misses when agents take very different routes.",
+    "zh": "长程任务的奖励",
+    "use": "比较同样成功、但耗时相差数十倍的智能体轨迹。"
+  },
+  "05-sparse-attention/02-dsa-sparse-attention.md": {
+    "name": "DeepSeek Sparse Attention (DSA)",
+    "purpose": "Shortlist positions before computing full attention weights.",
+    "zh": "DeepSeek 稀疏注意力（DSA）",
+    "use": "先筛选位置，再为入选位置计算完整注意力权重。"
+  },
+  "05-sparse-attention/03-dsa-logic.md": {
+    "name": "Sparse attention pipeline",
+    "purpose": "Follow a query through scoring, selection and retrieval.",
+    "zh": "稀疏注意力的三步",
+    "use": "沿一次查询追踪打分、筛选与取回数据的过程。"
+  },
+  "05-sparse-attention/04-lightning-indexer.md": {
+    "name": "Lightning Indexer",
+    "purpose": "Rank earlier positions with compact keys and a lightweight query.",
+    "zh": "闪电索引器",
+    "use": "用紧凑的键给历史位置排序。"
+  },
+  "05-sparse-attention/05-index-share.md": {
+    "name": "IndexCache",
+    "purpose": "Let adjacent layers reuse selected positions while recomputing attention weights.",
+    "zh": "跨层索引复用",
+    "use": "相邻层共用入选位置，各自重新计算注意力权重。"
+  },
+  "05-sparse-attention/06-index-share-logic.md": {
+    "name": "Indexer schedules",
+    "purpose": "Count how many ranking passes a reuse schedule skips.",
+    "zh": "索引调度",
+    "use": "从各层的复用安排算出省掉了多少次排序。"
+  },
+  "04-model-generations/05-csa-hca-mixed-attention.md": {
+    "name": "Compressed attention",
+    "purpose": "Compare four-token and 128-token summaries of the same history.",
+    "zh": "压缩注意力",
+    "use": "比较每 4 个或每 128 个词元压成一条记录的差异。"
+  },
+  "06-inference-systems/05-v4-kv-layout.md": {
+    "name": "DeepSeek-V4 cache layout",
+    "purpose": "Separate reusable history from each request’s changing state.",
+    "zh": "DeepSeek-V4 缓存布局",
+    "use": "把可共享的历史和每个请求独有的状态分开存放。"
+  },
+  "04-model-generations/qa/v4-indexer-kv.md": {
+    "name": "Indexer keys",
+    "purpose": "Distinguish the search key, its address and the record attention reads.",
+    "zh": "索引键",
+    "use": "区分检索用的键、返回的地址和注意力读取的记录。"
+  },
+  "04-model-generations/qa/v4-kv-dual-pool-alignment.md": {
+    "name": "Block alignment",
+    "purpose": "Find the boundary where both compression paths finish together.",
+    "zh": "块对齐",
+    "use": "找出两种压缩方式同时完成一个块的位置。"
+  },
+  "04-model-generations/qa/v4-swa-sliding-window.md": {
+    "name": "Sliding-window attention",
+    "purpose": "Keep recent tokens available at full resolution.",
+    "zh": "滑动窗口注意力",
+    "use": "保留最近词元的完整信息，方便精确读取。"
+  },
+  "04-model-generations/qa/v4-tail-buffer.md": {
+    "name": "Tail buffers",
+    "purpose": "Hold the last few tokens until a compression block fills up.",
+    "zh": "尾部缓冲区",
+    "use": "暂存还不够一个压缩块的词元。"
+  },
+  "06-inference-systems/01-ess-latent-cache-offload.md": {
+    "name": "ESS offload",
+    "purpose": "Keep compact keys on the GPU and fetch selected records from the host.",
+    "zh": "ESS 卸载",
+    "use": "小索引常驻 GPU，较大的记录按需从主机取回。"
+  },
+  "06-inference-systems/02-ess-paper-highlights.md": {
+    "name": "ESS measurements",
+    "purpose": "Compare memory capacity, transfer time and throughput per user.",
+    "zh": "ESS 实验",
+    "use": "比较容量、传输耗时、总吞吐和单用户速度。"
+  },
+  "06-inference-systems/06-v4-hisparse.md": {
+    "name": "HiSparse",
+    "purpose": "Keep frequently used compressed blocks close to the GPU.",
+    "zh": "HiSparse",
+    "use": "让常用压缩块留在显存里，减少反复搬运。"
+  },
+  "06-inference-systems/07-v4-disk-prefix-cache.md": {
+    "name": "Disk prefix cache",
+    "purpose": "Trade storage space for the work of rebuilding a recent window.",
+    "zh": "磁盘前缀缓存",
+    "use": "在持久化空间和重建近期窗口的开销之间取舍。"
+  },
+  "06-inference-systems/qa/gpu-sm-term.md": {
+    "name": "GPU multiprocessors",
+    "purpose": "Track a tile through caches, registers and execution units.",
+    "zh": "GPU 流式多处理器",
+    "use": "追踪矩阵块如何经过缓存、寄存器和执行单元。"
+  },
+  "01-overview/qa/h2d-d2h-pcie-transfer.md": {
+    "name": "PCIe transfers",
+    "purpose": "Measure how much host-to-device traffic still stalls decoding.",
+    "zh": "PCIe 传输",
+    "use": "测量主机与设备之间的数据复制让解码等了多久。"
+  },
+  "06-inference-systems/04-dspark-speculative-decoding.md": {
+    "name": "Speculative decoding and DSpark",
+    "purpose": "Draft several tokens and check them in one target-model pass.",
+    "zh": "推测解码与 DSpark",
+    "use": "提前起草多个词元，让目标模型一次验证。"
+  },
+  "06-inference-systems/qa/mtp-fusion-scheme.md": {
+    "name": "Multi-token prediction",
+    "purpose": "Use an intermediate token to predict a position farther ahead.",
+    "zh": "多词元预测",
+    "use": "把中间词元带入下一步，继续向前预测。"
+  },
+  "06-inference-systems/08-batch-verification.md": {
+    "name": "Batch verification",
+    "purpose": "Check several guesses together without leaking future tokens.",
+    "zh": "批量验证",
+    "use": "同时检查多个候选，保证每个位置都看不到未来。"
+  },
+  "06-inference-systems/qa/spec-decode-rejection-sampling.md": {
+    "name": "Rejection sampling",
+    "purpose": "Correct rejected guesses while preserving the target distribution.",
+    "zh": "拒绝采样",
+    "use": "修正被拒绝的候选，同时保持目标模型的分布。"
+  },
+  "06-inference-systems/qa/spec-decode-compute-vs-memory-bound.md": {
+    "name": "Draft cost",
+    "purpose": "Estimate when extra arithmetic can fit into a memory-bound step.",
+    "zh": "起草成本",
+    "use": "估算等待读取权重的时间能容纳多少额外计算。"
+  },
+  "10-agent-runtime/01-ds-harness.md": {
+    "name": "DeepSeek Harness",
+    "purpose": "Control tool access and reconstruct what an agent saw at each turn.",
+    "zh": "DeepSeek Harness",
+    "use": "管理工具权限，从事件日志还原智能体每轮看到的信息。"
+  },
+  "09-appendix/03-thinking-with-visual-primitives-highlights.md": {
+    "name": "Visual primitives",
+    "purpose": "Point to a region or draw a box so later steps can refer to it precisely.",
+    "zh": "视觉基元",
+    "use": "用点和框标明图像位置，让后续推理能准确引用。"
+  },
+  "07-engram/02-engram-series-overview.md": {
+    "name": "Engram",
+    "purpose": "Look up recurring token sequences early, then let context decide how much to use.",
+    "zh": "Engram 条件记忆",
+    "use": "根据词元序列提前查表，再由上下文决定用多少记忆。"
+  },
+  "09-appendix/material/papers/engram/qa/step6-context-gating-rationale.md": {
+    "name": "Context gate",
+    "purpose": "Suppress a retrieved row when it conflicts with the surrounding sentence.",
+    "zh": "上下文门控",
+    "use": "当查到的内容与上下文不符时，减弱它的影响。"
+  },
+  "09-appendix/material/papers/engram/qa/step7-short-conv-receptive-field.md": {
+    "name": "Convolution taps",
+    "purpose": "Count how four samples can cover ten positions.",
+    "zh": "卷积采样点",
+    "use": "算清四个采样点为什么能覆盖十个位置。"
+  },
+  "09-appendix/material/papers/engram/qa/step7-rf10-train-infer-impact.md": {
+    "name": "Training and decoding",
+    "purpose": "Compare parallel convolution in training with buffered updates in decoding.",
+    "zh": "训练与增量解码",
+    "use": "比较训练时的并行卷积和解码时的缓冲区更新。"
+  },
+  "07-engram/01-engram-guide.md": {
+    "name": "Engram implementation",
+    "purpose": "Run the reference demo and trace how memory joins the residual stream.",
+    "zh": "Engram 参考实现",
+    "use": "运行示例，追踪记忆如何汇入残差流。"
+  },
+  "09-appendix/material/papers/engram/qa/cxl-l1-l2-l3-memory-tiers.md": {
+    "name": "Memory tiers",
+    "purpose": "Place rows in GPU memory, host memory or a shared pool.",
+    "zh": "分层存储",
+    "use": "按访问频率把记忆行放到显存、主机内存或共享池。"
+  },
+  "09-appendix/material/papers/engram/qa/cxl-prefetch-window-cpu-gpu.md": {
+    "name": "Prefetch timing",
+    "purpose": "Estimate how long the host has to fetch a row before its first use.",
+    "zh": "预取时间窗",
+    "use": "计算从发起读取到首个使用层之间有多少时间。"
+  },
+  "09-appendix/material/papers/engram/qa/cxl-vs-rdma-communication-pattern.md": {
+    "name": "CXL and RDMA",
+    "purpose": "Compare a mapped memory load with an explicit remote read.",
+    "zh": "CXL 与 RDMA",
+    "use": "比较直接访问映射内存和显式发起远程读取。"
+  },
+  "09-appendix/material/papers/engram/qa/cxl-why-cxl-not-rdma.md": {
+    "name": "Read deadlines",
+    "purpose": "Check whether scattered reads finish before the GPU needs them.",
+    "zh": "读取时限",
+    "use": "判断分散的小块读取能否赶在 GPU 使用之前完成。"
+  },
+  "01-overview/03-reports-guide.md": {
+    "name": "Reading paths",
+    "purpose": "Choose a question to follow across model generations.",
+    "zh": "专题阅读",
+    "use": "从一个问题出发，比较各代模型的不同做法。"
+  },
+  "01-overview/05-deepseek-algorithm-line.md": {
+    "name": "Model computation",
+    "purpose": "Compare the arithmetic each generation adds or removes.",
+    "zh": "各代模型的计算",
+    "use": "看每代模型多算了什么，又省掉了什么。"
+  },
+  "01-overview/07-deepseek-moe-line.md": {
+    "name": "Expert routing",
+    "purpose": "Connect expert selection, load balancing and network traffic.",
+    "zh": "专家路由",
+    "use": "把专家选择、负载均衡与网络通信联系起来。"
+  },
+  "01-overview/06-deepseek-infra-line.md": {
+    "name": "Serving costs",
+    "purpose": "Identify which bytes move on each decoding step.",
+    "zh": "推理服务成本",
+    "use": "找出每一步解码需要搬运的数据。"
+  },
+  "08-commentary/02-raschka-technical-deepseek-v3-v32.md": {
+    "name": "Raschka on DeepSeek",
+    "purpose": "Separate changes in architecture, supervision and reasoning budget.",
+    "zh": "Raschka 解读 DeepSeek",
+    "use": "拆开架构、监督信号和推理预算的影响。"
+  },
+  "08-commentary/01-raschka-technical-deepseek-v3-v32-highlights.md": {
+    "name": "Reading the comparisons",
+    "purpose": "Check what the comparisons from DeepSeek-V3 to DeepSeek-V3.2 hold fixed.",
+    "zh": "如何读版本对比",
+    "use": "核对从 DeepSeek-V3 到 DeepSeek-V3.2 的对照条件。"
+  },
+  "08-commentary/03-zhihu-jiangzijun-dspark-highlights-20260627.md": {
+    "name": "Jiangzijun on DSpark",
+    "purpose": "Work through draft dependencies and scheduling under a latency limit.",
+    "zh": "酱紫君解读 DSpark",
+    "use": "推导草稿之间的依赖和延迟约束下的调度。"
+  }
+}

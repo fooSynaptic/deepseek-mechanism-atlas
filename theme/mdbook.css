@@ -110,3 +110,38 @@ body:has(.plate-viewer[open]) { overflow: hidden; }
 .iso-detail output { color: var(--fg); }
 .iso-point { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; width: 14px; height: 14px; border: 2px solid #172d42; box-shadow: 0 0 0 2px white; pointer-events: none; }
 @media(max-width: 540px) { .iso-controls button { font-size: 12px; padding: 7px; } }
+
+/* The guided route ends with the last model. Reference pages return to their row. */
+.content .chapter-links .nav-chapters {
+  all: revert; display: block; color: var(--links); max-width: 48%; line-height: 1.4;
+  text-decoration: none; font: inherit; cursor: pointer;
+}
+.content .chapter-links .next { margin-left: auto; text-align: right; }
+.content .chapter-links a:hover { text-decoration: underline; }
+.content .chapter-links a:focus-visible { outline: 2px solid var(--links); }
+.chapter-links .index-return { align-self: center; margin-left: auto; text-align: right; max-width: 100%; }
+#menu-bar .language { display: inline-block; padding: 0 .7em; font-size: 1.45rem; color: var(--links); font-weight: 600; white-space: nowrap; }
+html:lang(zh) .content main { line-height: 1.85; }
+html:lang(zh) .content main p, html:lang(zh) .content main li { line-height: 1.9; }
+html:lang(zh) .content main h1 { letter-spacing: -.02em; font-family: Georgia,"Songti SC","Noto Serif CJK SC",serif; }
+.directory { margin: 2em 0; }
+.directory nav { display: flex; flex-wrap: wrap; gap: .45em 1.2em; border-top: 1px solid var(--column-rule); padding: 1em 0; font-size: .91em; }
+.directory .filter:not([hidden]) { display: flex; align-items: center; gap: .9em; margin: .35em 0 1em; }
+.directory .filter input { min-width: 0; flex: 1; border-radius: 6px; padding: .72em .86em; color: var(--fg); font: inherit; background: var(--bg); border: 1px solid var(--column-rule); }
+.directory output { color: var(--links); font: .93em monospace; }
+.content .directory table { width: 100%; table-layout: fixed; border-collapse: collapse; display: table; font-size: .94em; line-height: 1.55; }
+.content .directory table :is(th,td) { text-align: left; vertical-align: top; border: 0; border-bottom: 1px solid var(--column-rule); padding: .78em .7em; background: transparent; color: var(--fg); overflow-wrap: anywhere; }
+.content .directory table tr { background: transparent; }
+.content .directory table thead th { font-size: .85em; font-weight: 600; }
+.directory thead th:first-child { width: 35%; }
+.content .directory th[scope=rowgroup] { font-size: 1.06em; background: var(--sidebar-bg); border-left: 3px solid var(--links); }
+.directory :is(tbody,tr) { scroll-margin-top: 72px; }
+.content .directory tr:is(:target,:hover,:focus-within) { background: color-mix(in srgb, var(--links) 9%, transparent); }
+.directory th a { display: block; }
+@media (max-width: 600px) {
+  .menu-title { display: none; }
+  .directory thead th:first-child { width: 38%; }
+  .content .directory table :is(th,td) { padding: .65em .4em; }
+  .content .directory table { font-size: .86em; }
+}
+@media print { .language, .chapter-links, .directory .filter { display:none !important; } }
