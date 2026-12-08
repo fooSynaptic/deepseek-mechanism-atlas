@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Ternary plot: 模型 / 架构-train / 架构-infer optimization axes."""
+"""Model, training and inference optimization axes."""
 from __future__ import annotations
 
 import math
@@ -14,7 +14,7 @@ WORKS: list[tuple[int, int, int, str]] = [
     (100, 0, 0, "R1"),
     (0, 40, 60, "MLA"),
     (0, 45, 55, "MoE"),
-    (0, 50, 50, "V3 路由"),
+    (0, 50, 50, "V3 routing"),
     (0, 70, 30, "MTP"),
     (0, 100, 0, "FP8"),
     (80, 0, 20, "V3.1"),
@@ -154,10 +154,10 @@ def grid_const(comp: str, f: float, steps: int = 24) -> str:
 def gen_opt_direction_ternary() -> None:
     w, h = 980, 580
     s = ""
-    s += f'<text x="{w // 2}" y="30" class="t">优化方向三轴分布</text>'
+    s += f'<text x="{w // 2}" y="30" class="t">Three directions of optimization</text>'
     s += (
         f'<text x="{w // 2}" y="50" class="st">'
-        "各工作按 模型 / 架构-train / 架构-infer 占比落点（占比见 1.1 表）"
+        "Model, training architecture and inference contributions (see §1.1)"
         "</text>"
     )
 
@@ -171,12 +171,12 @@ def gen_opt_direction_ternary() -> None:
         s += grid_const("b", frac)
         s += grid_const("c", frac)
 
-    s += f'<text x="{AX}" y="{AY - 22}" class="lb" fill="#2563eb">模型</text>'
-    s += f'<text x="{AX}" y="{AY - 6}" class="dt">权重/数据/后训练</text>'
-    s += f'<text x="{BX - 10}" y="{BY + 24}" class="lb" fill="#d97706" text-anchor="end">架构-train</text>'
-    s += f'<text x="{BX - 10}" y="{BY + 40}" class="dt" text-anchor="end">训推结构/重训算子</text>'
-    s += f'<text x="{CX + 10}" y="{BY + 24}" class="lb" fill="#7c3aed" text-anchor="start">架构-infer</text>'
-    s += f'<text x="{CX + 10}" y="{BY + 40}" class="dt" text-anchor="start">推理路径/infer 补丁</text>'
+    s += f'<text x="{AX}" y="{AY - 22}" class="lb" fill="#2563eb">Model</text>'
+    s += f'<text x="{AX}" y="{AY - 6}" class="dt">Weights, data, tuning</text>'
+    s += f'<text x="{BX - 10}" y="{BY + 24}" class="lb" fill="#d97706" text-anchor="end">Training</text>'
+    s += f'<text x="{BX - 10}" y="{BY + 40}" class="dt" text-anchor="end">Learned operators</text>'
+    s += f'<text x="{CX + 10}" y="{BY + 24}" class="lb" fill="#7c3aed" text-anchor="start">Inference</text>'
+    s += f'<text x="{CX + 10}" y="{BY + 40}" class="dt" text-anchor="start">Runtime changes</text>'
 
     groups: dict[tuple[int, int, int], list[tuple[int, int, int, str]]] = defaultdict(list)
     for item in WORKS:
@@ -203,10 +203,10 @@ def gen_opt_direction_ternary() -> None:
     ly0 = 518
     s += f'<line x1="48" y1="{ly0 - 12}" x2="{w - 48}" y2="{ly0 - 12}" stroke="#e2e8f0" stroke-width="1"/>'
     keys = [
-        ("#2563eb", "模型轴主导 (>=50%)"),
-        ("#d97706", "架构-train 主导"),
-        ("#7c3aed", "架构-infer 主导"),
-        ("#475569", "多轴混合 (无单一 >=50%)"),
+        ("#2563eb", "Model ≥ 50%"),
+        ("#d97706", "Training ≥ 50%"),
+        ("#7c3aed", "Inference ≥ 50%"),
+        ("#475569", "Mixed (all below 50%)"),
     ]
     for k, (col, leg) in enumerate(keys):
         x = 56 + k * 228
@@ -214,7 +214,7 @@ def gen_opt_direction_ternary() -> None:
         s += f'<text x="{x + 14}" y="{ly0 + 14}" class="dt" text-anchor="start">{esc(leg)}</text>'
     s += (
         f'<text x="{w // 2}" y="{ly0 + 40}" class="st">'
-        "同占比多点扇形展开；标签经引出线外置，100% 单轴工作聚于对应顶点"
+        "Labels fan out for coincident points. Single-axis changes sit at the vertices."
         "</text>"
     )
 

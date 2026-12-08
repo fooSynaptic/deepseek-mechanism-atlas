@@ -14,12 +14,12 @@
       .ht{fill:#fff7ed;stroke:#ea580c;stroke-width:1.4}
     </style>
   </defs>
-  <text x="450" y="14" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">Engram 逐步前向：记忆过滤发生在 Step 6</text>
+  <text x="450" y="14" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">Engram &#xB7; step 6 filters memory</text>
 
   <!-- Step 1-2 -->
   <text x="52" y="28" class="sn">S1-2</text>
   <rect x="8" y="32" width="36" height="12" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="26" y="41" class="tag" fill="#64748b">不过滤</text>
+  <text x="26" y="41" class="tag" fill="#64748b">Raw</text>
   <rect x="8" y="48" width="88" height="34" class="box" fill="#f1f5f9" stroke="#94a3b8"/>
   <text x="52" y="62" class="b">P compress</text>
   <text x="52" y="74" class="b">n-gram g</text>
@@ -29,7 +29,7 @@
   <!-- Step 3 -->
   <text x="134" y="28" class="sn">S3</text>
   <rect x="108" y="32" width="52" height="12" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="134" y="41" class="tag" fill="#64748b">不过滤</text>
+  <text x="134" y="41" class="tag" fill="#64748b">Raw</text>
   <rect x="108" y="48" width="52" height="34" class="box" fill="#fef3c7" stroke="#d97706"/>
   <text x="134" y="62" class="b">hash</text>
   <text x="134" y="74" class="b">phi</text>
@@ -39,7 +39,7 @@
   <!-- Step 4 -->
   <text x="198" y="28" class="sn">S4</text>
   <rect x="172" y="32" width="52" height="12" rx="3" fill="#ede9fe" stroke="#c4b5fd"/>
-  <text x="198" y="41" class="tag" fill="#6d28d9">静态记忆</text>
+  <text x="198" y="41" class="tag" fill="#6d28d9">Static</text>
   <rect x="172" y="48" width="52" height="34" class="box" fill="#ede9fe" stroke="#7c3aed"/>
   <text x="198" y="62" class="b">lookup</text>
   <text x="198" y="74" class="b">e_t</text>
@@ -49,7 +49,7 @@
   <!-- Step 5 -->
   <text x="268" y="28" class="sn">S5</text>
   <rect x="236" y="32" width="64" height="12" rx="3" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="268" y="41" class="tag" fill="#2563eb">备过滤</text>
+  <text x="268" y="41" class="tag" fill="#2563eb">Prepare</text>
   <rect x="236" y="48" width="64" height="34" class="box" fill="#dbeafe" stroke="#2563eb"/>
   <text x="268" y="62" class="b">W_K W_V</text>
   <text x="268" y="74" class="b">k_t v_t</text>
@@ -64,7 +64,7 @@
   <!-- Step 6 FILTER -->
   <text x="348" y="28" class="sn">S6</text>
   <rect x="312" y="32" width="72" height="12" rx="3" class="ht"/>
-  <text x="348" y="41" class="tag" fill="#c2410c">过滤记忆</text>
+  <text x="348" y="41" class="tag" fill="#c2410c">Gate</text>
   <rect x="312" y="48" width="72" height="34" class="box ht"/>
   <text x="348" y="60" class="b">gate alpha</text>
   <text x="348" y="72" class="b">v~ = a*v</text>
@@ -74,7 +74,7 @@
   <!-- Step 7 -->
   <text x="428" y="28" class="sn">S7</text>
   <rect x="396" y="32" width="64" height="12" rx="3" fill="#ecfdf5" stroke="#86efac"/>
-  <text x="428" y="41" class="tag" fill="#15803d">已过滤</text>
+  <text x="428" y="41" class="tag" fill="#15803d">Gated</text>
   <rect x="396" y="48" width="64" height="34" class="box" fill="#dbeafe" stroke="#2563eb"/>
   <text x="428" y="62" class="b">Conv+SiLU</text>
   <text x="428" y="74" class="b">on v~</text>
@@ -84,7 +84,7 @@
   <!-- Step 8 -->
   <text x="500" y="28" class="sn">S8</text>
   <rect x="472" y="32" width="56" height="12" rx="3" fill="#ecfdf5" stroke="#86efac"/>
-  <text x="500" y="41" class="tag" fill="#15803d">已过滤</text>
+  <text x="500" y="41" class="tag" fill="#15803d">Gated</text>
   <rect x="472" y="48" width="56" height="34" class="box" fill="#dcfce7" stroke="#16a34a"/>
   <text x="500" y="62" class="b">H + Y</text>
   <text x="500" y="74" class="b">residual</text>
@@ -101,13 +101,13 @@
 
   <!-- legend -->
   <rect x="660" y="44" width="228" height="52" rx="5" fill="#fafafa" stroke="#e2e8f0"/>
-  <text x="774" y="58" class="st" font-size="8">记忆过滤图例</text>
+  <text x="774" y="58" class="st" font-size="8">Memory state</text>
   <rect x="672" y="66" width="28" height="10" rx="2" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="706" y="74" class="st" font-size="7" text-anchor="start">S1-5 不过滤 / 备过滤</text>
+  <text x="706" y="74" class="st" font-size="7" text-anchor="start">1&#x2013;5 &#xB7; prepare</text>
   <rect x="672" y="80" width="28" height="10" rx="2" class="ht"/>
-  <text x="706" y="88" class="st" font-size="7" text-anchor="start">S6 过滤记忆 (alpha gate)</text>
+  <text x="706" y="88" class="st" font-size="7" text-anchor="start">6 &#xB7; apply gate &#x3B1;</text>
   <rect x="672" y="94" width="28" height="10" rx="2" fill="#ecfdf5" stroke="#86efac"/>
-  <text x="706" y="102" class="st" font-size="7" text-anchor="start">S7-8 仅已过滤记忆流入</text>
+  <text x="706" y="102" class="st" font-size="7" text-anchor="start">7&#x2013;8 &#xB7; gated only</text>
 
-  <text x="450" y="138" font-size="8" fill="#64748b" text-anchor="middle">S1-4 产出上下文无关 e_t；S5 投影 K/V；S6 用 h_t 与 k_t 算 alpha 抑制噪声；S7-8 不再接触未过滤 v_t</text>
+  <text x="450" y="138" font-size="8" fill="#64748b" text-anchor="middle">1&#x2013;4 retrieve e_t. Step 5 projects K/V. Step 6 combines h_t and k_t. Steps 7&#x2013;8 see only gated values.</text>
 </svg>

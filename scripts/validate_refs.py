@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""校验 deepseek-mechanism-atlas 仓内 Markdown 本地链接：零断链、零项目外引用。"""
+"""Validate local Markdown links and flag paths outside the repository."""
 from __future__ import annotations
 
 import re
@@ -7,10 +7,10 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-BOOK = REPO / "《ds-技术报告》"
+BOOK = REPO / "book"
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)#]+)\)|src=[\"']([^\"']+)[\"']")
 # Absolute paths and hrefs that resolve outside the repo root.
-SKIP = {"embeddings", "key", "query", "节点文档", "链接"}
+SKIP = {"embeddings", "key", "query", "note", "link"}
 REPO_ROOT = REPO.resolve()
 
 
@@ -31,19 +31,19 @@ def _escapes_repo(md: Path, href: str) -> bool:
         return True
     return False
 
-SKIP = {"embeddings", "key", "query", "节点文档", "链接"}
+SKIP = {"embeddings", "key", "query", "note", "link"}
 
 
 def should_skip_md(md: Path, root: Path) -> bool:
     rel = str(md.relative_to(root)).replace("\\", "/")
-    if root == REPO and rel.startswith("《ds-技术报告》/"):
+    if root == REPO and rel.startswith("book/"):
         return True
-    if root == BOOK and rel.startswith("09-附录/material/"):
+    if root == BOOK and rel.startswith("09-appendix/material/"):
         return True
     prefixes = (
         "docs/material/meta/",
         "scripts/",
-        "09-附录/material/meta/",
+        "09-appendix/material/meta/",
     )
     return any(rel.startswith(p) for p in prefixes)
 
@@ -83,7 +83,7 @@ def scan(root: Path, label: str) -> tuple[int, int, list, list]:
 def main() -> int:
     import subprocess
 
-    subprocess.run([sys.executable, str(REPO / "《ds-技术报告》/build_book.py")], check=True)
+    subprocess.run([sys.executable, str(REPO / "book/build_book.py")], check=True)
 
     b1, o1, br1, ou1 = scan(REPO, "SOURCE")
     b2, o2, br2, ou2 = scan(BOOK, "BOOK")

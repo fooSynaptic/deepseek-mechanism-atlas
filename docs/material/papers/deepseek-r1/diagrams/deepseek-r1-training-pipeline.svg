@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 820" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 820" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" width="1240" height="820">
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
       <path d="M0,0 L8,3 L0,6 Z" fill="#475569"/>
@@ -90,7 +91,7 @@
   <!-- Row centers: S1=170, S2=310, S3=450, S4=590, Final=710 -->
 
   <!-- Stage 1 -->
-  <text x="336" y="158" class="stage-tag">Stage 1 ? Cold-Start SFT</text>
+  <text x="336" y="158" class="stage-tag">Stage 1 - Cold-start SFT</text>
   <rect x="380" y="140" width="120" height="40" rx="8" class="box-model"/>
   <text x="440" y="160" class="label">DeepSeek-V3 Base</text>
   <line x1="500" y1="160" x2="528" y2="160" class="arrow"/>

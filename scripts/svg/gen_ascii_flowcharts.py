@@ -109,7 +109,7 @@ def gen_rlvr_branch() -> None:
     child_top, child_h, child_w = 156, 58, 210
     xs = (160, 460, 760)
 
-    s = txt(cx, 22, "V3-Base 后训练分叉", "t")
+    s = txt(cx, 22, "Post-training from V3-Base", "t")
     # connectors under nodes
     s += line(cx, base_bottom, cx, bus_y, "arr-b")
     s += branch_down(cx, bus_y, xs[0], child_top, "arr-o")
@@ -121,28 +121,28 @@ def gen_rlvr_branch() -> None:
     s += node_top(cx, base_top, 220, base_h, "V3-Base", fill="#eef4fc", stroke="#4A90D9")
     s += node_top(
         xs[0], child_top, child_w, child_h,
-        "V3.1 Hybrid", ["另一套 post-train"], fill="#fff8ee", stroke="#E67E22",
+        "V3.1 Hybrid", ["Separate run"], fill="#fff8ee", stroke="#E67E22",
     )
     s += node_top(
         xs[1], child_top, child_w, child_h,
-        "V3.2", ["DSA + 混合奖励 RL"], fill="#fff8ee", stroke="#E67E22",
+        "V3.2", ["DSA + hybrid RL"], fill="#fff8ee", stroke="#E67E22",
     )
     s += node_top(
         xs[2], child_top, child_w, child_h,
-        "R1（专用推理）", ["RLVR + GRPO · 架构同 V3"], fill="#f0faf0", stroke="#27AE60",
+        "R1 reasoning", ["V3 with RLVR + GRPO"], fill="#f0faf0", stroke="#27AE60",
     )
     write(RL_FIG / "rlvr-posttrain-branch.svg", s, w, h, "rlv")
 
 
 def gen_ess_kv_tree() -> None:
     w, h = 640, 260
-    s = txt(320, 22, "KV-offload 演进（ESS 视角）", "t")
+    s = txt(320, 22, "KV offload across releases", "t")
     nodes = [
-        (320, 58, 260, 40, "V3 / V3.1 同质 MLA latent"),
-        (320, 118, 320, 40, "V3.2 DSA：Indexer + Latent 双 Cache"),
+        (320, 58, 260, 40, "V3 / V3.1 uniform latents"),
+        (320, 118, 320, 40, "V3.2 DSA · two caches"),
         (160, 178, 200, 40, "ESS（Latent offload）"),
-        (480, 178, 220, 40, "Index Share（indexer 复用）"),
-        (320, 228, 280, 40, "V4 异构 KV + HiSparse"),
+        (480, 178, 220, 40, "Index Share (reuse)"),
+        (320, 228, 280, 40, "V4 · HiSparse"),
     ]
     for cx, cy, nw, nh, label in nodes:
         s += node(cx, cy, nw, nh, label, fill="#f8f9fc", stroke="#94a3b8")
@@ -157,19 +157,19 @@ def gen_ess_kv_tree() -> None:
 
 def gen_v1_v3_mla_evolution() -> None:
     w, h = 920, 160
-    s = txt(460, 22, "注意力：GQA -> MLA", "t")
-    s += node(230, 88, 380, 72, "V1 67B: GQA（8 KV 头）", ["减 KV，仍按头存完整 K/V"], "#fff8ee", "#E67E22")
+    s = txt(460, 22, "GQA → MLA", "t")
+    s += node(230, 88, 380, 72, "V1 67B · 8 KV heads", ["Full K/V per group"], "#fff8ee", "#E67E22")
     s += line(460, 88, 460, 118, "arr")
-    s += txt(460, 108, "压缩 KV 维", "an")
+    s += txt(460, 108, "Latent KV", "an")
     s += node(690, 88, 380, 72, "V2/V3: MLA", ["c^KV [512] + RoPE [64]", "O(n_h d_h) -> O(d_c + d_h^R)"], "#eef4fc", "#4A90D9")
     write(DIAGRAMS / "v1-v3-mla-evolution.svg", s, w, h, "mla")
 
 
 def gen_v1_v3_capability_timeline() -> None:
     w, h = 920, 320
-    s = txt(460, 22, "能力代际（V1 -> V3 及后续）", "t")
+    s = txt(460, 22, "V1 through V3 and beyond", "t")
     steps = [
-        (460, 58, "2024-01 V1", "稠密 7B/67B · 4K · GQA · 2T"),
+        (460, 58, "2024-01 V1", "Dense 7B/67B · 4K · GQA · 2T"),
         (460, 118, "2024-05 V2", "236B/21B · MLA · MoE · 8.1T"),
         (460, 178, "2024-12 V3", "671B/37B · 256/8 MoE · 14.8T"),
     ]
@@ -182,7 +182,7 @@ def gen_v1_v3_capability_timeline() -> None:
     s += polyline([(460, 202), (460, 232), (220, 232), (220, 248)], "arr-g")
     s += polyline([(460, 202), (460, 232), (460, 248)], "arr-g")
     s += polyline([(460, 202), (460, 232), (700, 232), (700, 248)], "arr-g")
-    s += node(220, 278, 200, 44, "R1", ["架构不变 · RLVR"], "#f0faf0", "#27AE60")
+    s += node(220, 278, 200, 44, "R1", ["Same layers · RLVR"], "#f0faf0", "#27AE60")
     s += node(460, 278, 180, 44, "V3.1 Hybrid", fill="#fff8ee", stroke="#E67E22")
     s += node(700, 278, 180, 44, "V3.2 + DSA", fill="#fff8ee", stroke="#E67E22")
     write(DIAGRAMS / "v1-v3-capability-timeline.svg", s, w, h, "v13")
@@ -190,22 +190,22 @@ def gen_v1_v3_capability_timeline() -> None:
 
 def gen_r1_pipeline() -> None:
     w, h = 920, 200
-    s = txt(460, 22, "DeepSeek-R1 训练 pipeline 分叉", "t")
+    s = txt(460, 22, "DeepSeek-R1 training paths", "t")
     s += node(160, 88, 180, 48, "DeepSeek-V3 Base", fill="#eef4fc", stroke="#4A90D9")
     s += polyline([(250, 88), (340, 88), (340, 58), (620, 58), (620, 66)], "arr-g")
-    s += txt(480, 50, "纯 RL", "an")
+    s += txt(480, 50, "RL only", "an")
     s += node(620, 88, 220, 48, "DeepSeek-R1-Zero", fill="#f0faf0", stroke="#27AE60")
     s += polyline([(250, 88), (340, 88), (340, 118), (620, 118), (620, 110)], "arr-o")
-    s += txt(420, 128, "冷启动 SFT -> RL -> 拒绝采样 SFT -> RL", "an")
+    s += txt(420, 128, "Cold start → RL → filtered SFT → RL", "an")
     s += node(620, 148, 200, 48, "DeepSeek-R1", fill="#f0faf0", stroke="#27AE60")
     write(R1_DIAG / "deepseek-r1-training-branch.svg", s, w, h, "r1b")
 
 
 def gen_r1_refinement_chain() -> None:
     w, h = 920, 120
-    s = txt(460, 22, "拒绝采样后处理链", "t")
+    s = txt(460, 22, "Refining rejection samples", "t")
     xs = [100, 280, 440, 620, 780]
-    labels = ["Dev-2 / R1-Zero / V3", "采样", "Filter", "Refine(V3+Human)", "SFT 混合数据"]
+    labels = ["Dev-2 / R1-Zero / V3", "Sample", "Filter", "Refine(V3+Human)", "SFT mixture"]
     for x, lb in zip(xs, labels):
         s += node(x, 72, 140, 44, lb, fill="#f8f9fc", stroke="#94a3b8")
     for i in range(len(xs) - 1):
@@ -216,15 +216,15 @@ def gen_r1_refinement_chain() -> None:
 def gen_gpu_sm_hierarchy() -> None:
     w, h = 520, 280
     cx = 260
-    s = txt(cx, 22, "GPU 存储与计算层级", "t")
-    s += node(cx, 58, 360, 40, "HBM（片外显存，容量大、带宽有限）", fill="#fff0f0", stroke="#e8a0a0")
+    s = txt(cx, 22, "GPU memory and execution", "t")
+    s += node(cx, 58, 360, 40, "Off-chip HBM · capacity and bandwidth", fill="#fff0f0", stroke="#e8a0a0")
     s += line(cx, 78, cx, 92)
-    s += txt(cx + 80, 86, "DMA / 内存控制器", "an")
-    s += node(cx, 112, 320, 40, "L2 Cache（片上，全芯片共享）", fill="#fff8ee", stroke="#fdba74")
+    s += txt(cx + 80, 86, "DMA / controller", "an")
+    s += node(cx, 112, 320, 40, "Shared on-chip L2", fill="#fff8ee", stroke="#fdba74")
     s += line(cx, 132, cx, 146)
     s += node(cx, 168, 400, 40, "SM x N（H100 ~132 SM）", fill="#eef4fc", stroke="#4A90D9")
     children = [
-        (100, 228, "寄存器 / Shared Memory"),
+        (100, 228, "Registers / shared memory"),
         (260, 228, "CUDA Core"),
         (420, 228, "Tensor Core"),
     ]
@@ -237,14 +237,14 @@ def gen_gpu_sm_hierarchy() -> None:
 
 def gen_h2d_serial() -> None:
     w, h = 720, 100
-    s = txt(360, 22, "无 Overlap：串行 PD 时序", "t")
+    s = txt(360, 22, "Serial prefill and decode", "t")
     xs = [120, 360, 600]
-    lbs = ["Indexer 完成", "H2D 完成", "Attention 开始"]
+    lbs = ["Indexed", "Copied", "Attend"]
     for x, lb in zip(xs, lbs):
         s += node(x, 62, 160, 44, lb, fill="#fff8ee", stroke="#E67E22")
     s += line(200, 62, 280, 62)
     s += line(440, 62, 520, 62)
-    s += txt(360, 88, "全串行，GPU 常在等 H2D", "st")
+    s += txt(360, 88, "GPU waits for copies", "st")
     write(VERSIONS_FIG / "h2d-pipeline-serial.svg", s, w, h, "h2d")
 
 
@@ -262,13 +262,13 @@ def gen_evolution_chain(title: str, steps: list[str], out: Path, prefix: str) ->
 
 def gen_csa_hca_chain() -> None:
     gen_evolution_chain(
-        "Attention / KV 演进链",
+        "Attention and KV storage",
         [
             "MLA（per-token latent KV）",
-            "DSA（indexer + top-k 稀疏）",
-            "CSA（4:1 块压缩 + 压缩序列 top-k）",
-            "HCA（128:1 重压缩 + 短序列 dense）",
-            "+ SWA / Indexer / tail（V4 异构 KV 五类对象）",
+            "DSA · select top-k",
+            "CSA · compress 4:1 and select",
+            "HCA · compress 128:1 and attend",
+            "Plus SWA, indexer and tail state",
         ],
         VERSIONS_FIG / "csa-hca-evolution-chain.svg",
         "csa",
@@ -277,12 +277,12 @@ def gen_csa_hca_chain() -> None:
 
 def gen_hash_moe_chain() -> None:
     gen_evolution_chain(
-        "MoE / FFN 演进链",
+        "Feed-forward networks",
         [
-            "稠密 FFN (V1)",
-            "DeepSeekMoE：细粒度 routed + shared (V2)",
+            "Dense FFN (V1)",
+            "Fine-grained and shared experts (V2)",
             "aux-loss-free + L_Bal：sigmoid + bias (V3)",
-            "Hash MoE（前几层 hash）+ FP4 routed expert (V4)",
+            "Early hash routing and FP4 experts (V4)",
         ],
         VERSIONS_FIG / "hash-moe-evolution-chain.svg",
         "hmoe",
@@ -291,21 +291,21 @@ def gen_hash_moe_chain() -> None:
 
 def gen_dspark_draft_parallel() -> None:
     w, h = 720, 200
-    s = txt(360, 22, "DSpark：离线能力 vs 在线加速", "t")
-    s += node(360, 58, 280, 40, "新样本", fill="#f8f9fc", stroke="#94a3b8")
+    s = txt(360, 22, "DSpark · training and serving", "t")
+    s += node(360, 58, 280, 40, "New data", fill="#f8f9fc", stroke="#94a3b8")
     s += polyline([(360, 78), (360, 98), (180, 98), (180, 108)], "arr")
     s += polyline([(360, 78), (360, 98), (540, 98), (540, 108)], "arr-o")
-    s += node(180, 138, 220, 48, "SFT target（可选）", ["改能力 p"], "#eef4fc", "#4A90D9")
-    s += node(540, 138, 220, 48, "蒸馏 draft", ["target 冻结 · q->p"], "#f0faf0", "#27AE60")
-    s += txt(360, 118, "并行", "an")
-    s += node(360, 178, 420, 40, "在线：draft 猜 + target verify -> 加速（仍服从 p）", fill="#fff8ee", stroke="#E67E22")
+    s += node(180, 138, 220, 48, "Optional SFT", ["Update p"], "#eef4fc", "#4A90D9")
+    s += node(540, 138, 220, 48, "Distill q", ["Freeze p · q → p"], "#f0faf0", "#27AE60")
+    s += txt(360, 118, "Parallel", "an")
+    s += node(360, 178, 420, 40, "Draft and verify faster while preserving p", fill="#fff8ee", stroke="#E67E22")
     write(RL_FIG / "dspark-draft-target-parallel.svg", s, w, h, "dsp")
 
 
 def gen_v1_bbpe_pipeline() -> None:
     w, h = 920, 100
-    lbs = ["原始语料", "去重", "过滤", "重混", "BBPE 训练 / 预训练"]
-    s = txt(460, 22, "V1 数据流程", "t")
+    lbs = ["Raw text", "Dedup", "Filter", "Remix", "BBPE / pretraining"]
+    s = txt(460, 22, "V1 data pipeline", "t")
     xs = [80, 220, 360, 500, 680, 840]
     for i in range(len(lbs)):
         x = 80 + i * 190
@@ -317,12 +317,12 @@ def gen_v1_bbpe_pipeline() -> None:
 
 def gen_moe_bal_pipeline() -> None:
     w, h = 720, 220
-    s = txt(360, 22, "L_Bal 计算流水线（每层 MoE）", "t")
+    s = txt(360, 22, "Sequence balance loss per MoE layer", "t")
     rows = [
-        (72, "前向：s+b 选 top-K -> expert 计算"),
-        (112, "并行积累 count_i（f_i）与 s'_{i,t}（P_i）"),
-        (152, "聚合：f_i = (N_r/K_r T)*count_i"),
-        (192, "L_Bal = alpha * sum_i f_i P_i -> 反传 router"),
+        (72, "Route on s+b and run experts"),
+        (112, "Track counts and normalized scores"),
+        (152, "Compute f_i = N_r count_i / (K_r T)"),
+        (192, "Backpropagate α Σ f_i P_i"),
     ]
     for y, lb in rows:
         s += node(360, y, 620, 36, lb, fill="#f8f9fc", stroke="#cbd5e1")
@@ -333,34 +333,34 @@ def gen_moe_bal_pipeline() -> None:
 
 def gen_v1_bbpe_encode() -> None:
     steps = [
-        "UTF-8 文本",
-        "pre-tokenization（字符类切分 + 数字 digit 化）",
-        "byte 序列",
-        "BBPE merge 表查最长匹配",
-        "token id 序列（≤ 100,015 有效 id）",
-        "embedding[102,400] 查表 → 模型",
+        "UTF-8 text",
+        "Split by class and digit",
+        "Bytes",
+        "Apply ranked merges",
+        "Token IDs (100,015 valid)",
+        "Lookup in 102,400 rows",
     ]
-    gen_evolution_chain("BBPE 编码流程（推理侧）", steps, FIGURES / "v1" / "bbpe" / "bbpe-encode-flow.svg", "benc")
+    gen_evolution_chain("BBPE at inference", steps, FIGURES / "v1" / "bbpe" / "bbpe-encode-flow.svg", "benc")
 
 
 def gen_v3_mla_latent_kv_offload() -> None:
     """V3/V3.1 homogeneous MLA latent cache + generic CPU offload (§5.1)."""
     w, h = 920, 300
     cx = 460
-    s = txt(cx, 22, "V3 / V3.1：同质 MLA Latent-Cache 与 KV offload", "t")
-    s += txt(cx, 40, "单一流 c^KV + k^R 序列 · 随 L 线性占 HBM · 可选整条搬 CPU", "st")
+    s = txt(cx, 22, "V3 and V3.1 · MLA cache and offload", "t")
+    s += txt(cx, 40, "One stream of c^KV + k^R · linear HBM growth · optional CPU storage", "st")
 
     # decode step
-    s += node(130, 110, 200, 72, "Decode 第 t 步", [
-        "MLA 层写出新 entry",
+    s += node(130, 110, 200, 72, "Decode step t", [
+        "New MLA entry",
         "c^KV[t] + k^R[t]",
     ], "#eef4fc", "#4A90D9")
     s += line(230, 110, 290, 110, "arr-b")
 
     # GPU HBM latent stream
     s += box(290, 68, 380, 104, "#fff8ee", "#E67E22")
-    s += txt(480, 84, "GPU HBM · Latent-Cache（单层示意）", "lb")
-    s += txt(480, 100, "同质 latent 向量流 · 每步 append 一条", "dt")
+    s += txt(480, 84, "GPU HBM · one layer", "lb")
+    s += txt(480, 100, "Append one latent per step", "dt")
     # mini cache cells
     xs = [340, 400, 460, 520, 580, 640]
     for i, x in enumerate(xs):
@@ -368,7 +368,7 @@ def gen_v3_mla_latent_kv_offload() -> None:
         s += box(x, 112, 48, 36, fill, "#d97706", rx=4)
         s += txt(x + 24, 128, f"t{i+1}" if i < 5 else "tL", "dt")
     s += txt(700, 128, "…", "dt")
-    s += txt(480, 158, "容量 O(L) 线性增长 -> 占满 HBM", "an")
+    s += txt(480, 158, "O(L) space fills HBM", "an")
 
     # CPU offload (dashed)
     s += (
@@ -376,25 +376,25 @@ def gen_v3_mla_latent_kv_offload() -> None:
         'fill="#f0faf0" stroke="#27AE60" stroke-width="1.5" stroke-dasharray="6 4"/>'
     )
     s += txt(805, 84, "CPU DRAM", "lb")
-    s += txt(805, 102, "通用 KV offload", "dt")
+    s += txt(805, 102, "KV offload", "dt")
     s += txt(805, 116, "FlexGen / vLLM", "dt")
-    s += txt(805, 130, "CPU offload 等", "dt")
+    s += txt(805, 130, "CPU storage", "dt")
     s += (
-        '<line x1="670" y1="120" x2="720" y2="120" stroke="#27AE60" '
+        '<line x1="688" y1="120" x2="720" y2="120" stroke="#27AE60" '
         'stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#v3offag)"/>'
     )
     s += (
-        '<line x1="720" y1="140" x2="670" y2="140" stroke="#27AE60" '
+        '<line x1="720" y1="140" x2="688" y2="140" stroke="#27AE60" '
         'stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#v3offag)"/>'
     )
     s += txt(695, 108, "H2D", "an")
-    s += txt(695, 152, "D2H", "an")
+    s += txt(705, 157, "D2H", "an")
 
     # notes
     s += box(80, 210, 760, 68, "#f8f9fc", "#94a3b8")
-    s += txt(460, 232, "与 V3.2 ESS 不同：无 Indexer/Latent 拆分 · 无稀疏 entry prefetch", "dt")
-    s += txt(460, 252, "MLA 自定义 layout -> 很多引擎不支持标准 offload", "dt")
-    s += txt(460, 270, "瓶颈：latent 线性涨满 HBM -> decode batch size 受限", "dt")
+    s += txt(460, 232, "No separate indexer cache or sparse prefetch", "dt")
+    s += txt(460, 252, "Custom MLA layouts can limit offload support", "dt")
+    s += txt(460, 270, "Growing state limits the decode batch", "dt")
 
     out = FIGURES / "ess" / "v3-mla-latent-kv-offload.svg"
     write(out, s, w, h, "v3off")
@@ -403,10 +403,10 @@ def gen_v3_mla_latent_kv_offload() -> None:
 
 def gen_aux_loss_free_bias() -> None:
     w, h = 520, 140
-    s = txt(260, 22, "aux-loss-free：batch-wise bias 更新", "t")
-    s += node(260, 62, 360, 40, "若 expert i 过载（overload）", fill="#fff0f0", stroke="#e8a0a0")
+    s = txt(260, 22, "Batch-level bias update", "t")
+    s += node(260, 62, 360, 40, "Overloaded expert", fill="#fff0f0", stroke="#e8a0a0")
     s += txt(260, 88, "b_i -= γ", "an")
-    s += node(260, 112, 360, 40, "若 expert i 欠载（underload）", fill="#f0faf0", stroke="#27AE60")
+    s += node(260, 112, 360, 40, "Underused expert", fill="#f0faf0", stroke="#27AE60")
     s += txt(260, 138, "b_i += γ", "an")
     write(VERSIONS_FIG / "aux-loss-free-bias-update.svg", s, w, h, "alb")
 

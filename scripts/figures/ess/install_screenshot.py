@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""把用户截图安装到 ess-paper-highlights 引用的 paper/ 目录。
+"""Install screenshots for the ESS experiment notes.
 
-用法：
-  # 单张：命名好 fig-N 或 table-N
-  python3 install_screenshot.py fig-1 ~/Downloads/截屏.png
+Usage
+  # One figure with a fig-N or table-N label
+  python3 install_screenshot.py fig-1 ~/Downloads/screenshot.png
 
-  # 批量：先把文件放进 paper/screenshots/，再
+  # Batch mode uses the paper/screenshots/ inbox.
   python3 install_screenshot.py --inbox
 
-截图建议：只含「图 + 原论文图注」，不要页眉/正文。已登记 .manual-figures 的文件不会被 extract_paper_figures.py 覆盖。
+Include the figure and its caption. The extraction script preserves files listed in .manual-figures.
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from pathlib import Path
 
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / \"svg\"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "svg"))
 from _paths import ESS  # noqa: E402
 
 import argparse

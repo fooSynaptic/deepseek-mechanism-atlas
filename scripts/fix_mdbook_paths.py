@@ -20,7 +20,7 @@ BOOK_TOML = REPO / "book.toml"
 SKIP_PREFIXES = ("http://", "https://", "//", "mailto:", "javascript:", "data:")
 ATTR_RE = re.compile(r'(href|src)="([^"]+)"')
 PATH_TO_ROOT_RE = re.compile(r'var path_to_root = "[^"]*";')
-# 图示详情等静态资源保持相对路径：Pages 上相对 chapter 可解析，且便于本地 serve
+# Keep static resources relative to their chapter for local previews.
 STATIC_ASSET_SUFFIXES = {
     ".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico",
     ".css", ".js", ".woff", ".woff2", ".ttf", ".json",
@@ -105,6 +105,8 @@ def patch_html(path: Path) -> None:
 
     def repl(m: re.Match[str]) -> str:
         attr, val = m.group(1), m.group(2)
+        if not val.startswith(SKIP_PREFIXES):
+            val = re.sub(r"(^|/)README\.html(?=#|$)", r"\1index.html", val)
         if is_static_asset(val):
             return m.group(0)
         new = resolve_relative(val, page_dir)
@@ -126,47 +128,31 @@ def patch_mathjax(text: str) -> str:
 
 
 def write_redirect_index() -> None:
-    target = site_href("00-前言/02-中文导读.html")
-    html = f"""<!DOCTYPE html>
-<html lang="zh-Hans">
-<head>
-  <meta charset="utf-8">
-  <title>Redirecting…</title>
-  <link rel="canonical" href="{target}">
-  <meta http-equiv="refresh" content="0; url={target}">
-  <script>location.replace("{target}");</script>
-</head>
-<body>
-  <p><a href="{target}">中文导读</a></p>
-</body>
-</html>
-"""
-    (OUT / "index.html").write_text(html, encoding="utf-8")
+    # Keep the complete first chapter at the root for search engines and readers.
+    guide = OUT / "00-introduction/02-guide.html"
+    first = guide.read_text(encoding="utf-8")
+    first = first.replace("<head>", f'<head>\n    <base href="{SITE_URL}00-introduction/">', 1)
+    (OUT / "index.html").write_text(first, encoding="utf-8")
 
 
 def write_removed_page_redirects() -> None:
-    """Stub pages dropped from SUMMARY — old bookmarks land on the replacement chapter."""
-    removed: dict[str, str] = {
-        "00-前言/01-知识库导读.html": "02-中文导读.html",
-    }
-    for src_rel, target in removed.items():
-        out = OUT / src_rel
-        out.parent.mkdir(parents=True, exist_ok=True)
-        title = "已移除 · 跳转中文导读"
-        html = f"""<!DOCTYPE html>
-<html lang="zh-Hans">
-<head>
-  <meta charset="utf-8">
-  <title>{title}</title>
-  <meta http-equiv="refresh" content="0; url={target}">
-  <script>location.replace("{target}");</script>
-</head>
-<body>
-  <p>「知识库导读」已并入 <a href="{target}">中文导读</a>。</p>
-</body>
-</html>
-"""
-        out.write_text(html, encoding="utf-8")
+    """Keep the previous edition's chapter URLs working for readers with bookmarks."""
+    redirects = json.loads((REPO / "scripts/legacy-urls.json").read_text(encoding="utf-8"))
+    for old, new in redirects.items():
+        dst = OUT / unquote(old)
+        if not dst.resolve().is_relative_to(OUT.resolve()) or not (OUT / new).is_file():
+            raise ValueError(f"Invalid chapter redirect {old} -> {new}")
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        target = site_href(new)
+        dst.write_text(f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>DeepSeek Mechanism Atlas</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{target}">
+<meta http-equiv="refresh" content="0; url={target}">
+<script>location.replace("{target}"+location.search+location.hash)</script>
+</head><body><a href="{target}">Continue to the English edition</a></body></html>
+""", encoding="utf-8")
 
 
 def patch_searchindex() -> None:
@@ -174,7 +160,7 @@ def patch_searchindex() -> None:
     if not path.is_file():
         return
     data = json.loads(path.read_text(encoding="utf-8"))
-    data["doc_urls"] = [encode_book_rel(u) for u in data["doc_urls"]]
+    data["doc_urls"] = [encode_book_rel(u.replace("/README.html", "/index.html")) for u in data["doc_urls"]]
     path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     js = OUT / "searchindex.js"
     if js.is_file():

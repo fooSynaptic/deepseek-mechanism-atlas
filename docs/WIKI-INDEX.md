@@ -1,41 +1,35 @@
-# 开发索引
+# Contributor guide
 
-> [← 中文导读](./README.md) · [← 演进总览](./reports/deepseek-version-lineage-20260625.md)
+> [← Atlas](README.md) · [Release history](reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
 
-读者请从 **[版本演进总览](./reports/deepseek-version-lineage-20260625.md)** 进入；本页仅供维护源路径与构建。
+Edit the source note in `docs/`. The build generates the reading edition in `book/` and the website in `mdbook-out/`. Editing a generated chapter directly will lose the change on the next build.
 
----
+## Adding a note
 
-## 源稿与成书
+1. Choose a stable English filename and give the page one descriptive H1. Link back to the guide and to the release or mechanism that motivated the question.
+2. Use relative links to the source Markdown files. Include a return link between closely related notes so readers can follow an argument in either direction.
+3. Put editable diagrams beside the appropriate figure collection. Give each figure a descriptive caption and record the source of any measurements.
+4. Register new chapters in `CHAPTER_MAP` and `READING_ORDER` in `book/build_book.py`. Register question pages in the appropriate volume. Run the link checks and build the book before publishing.
 
-| 源 | 书中章节 |
-|----|----------|
-| [版本演进总览](./reports/deepseek-version-lineage-20260625.md) | `01-总览/01-版本演进总览.md` |
-| `docs/` 下其余 `versions/`、`reports/` | 见 `build_book.py` 内 `CHAPTER_MAP` |
+## Local checks
 
 ```bash
-python3 scripts/svg/check_svgs.py # 改 SVG 后须 exit 0
-python3 《ds-技术报告》/build_book.py
+python3 scripts/validate_refs.py
+python3 scripts/validate_backlinks.py
+bash scripts/build_pages.sh
+python3 scripts/mdbook_pages_preview.py
 ```
 
-<details>
-<summary>全量路径表（编辑时查阅）</summary>
+Use mdBook 0.4.40 to match the Pages workflow. Check both wide and narrow views, including display math, labels and the search results for a distinctive term.
 
-### 子项目
+## Related notes
 
-| 项目 | 路径 |
-|------|------|
-| Engram | [Engram 系列](engram/) |
-| RL 笔记 | [RL / 后训练笔记](rl/) |
-| DSA / Index Share | [DeepSeek DSA 与 Index Share 系列](dsa/) |
-
-### 报告与版本
-
-| 文档 | 路径 |
-|------|------|
-| 版本梗概 | [版本梗概索引](./versions/README.md) |
-| 报告目录 | [技术报告索引](./reports/README.md) |
-| 算法 / infra / MoE 三线 | [算法线导读](./reports/deepseek-algorithm-line.md) · [基础设施线导读](./reports/deepseek-infra-line.md) · [MoE 线导读](./reports/deepseek-moe-line.md) |
-| 补充材料 | [material 镜像](material/README.md) |
-
-</details>
+- [Engram reference implementation](engram/README.md)
+- [Model and mechanism index](versions/README.md)
+- [Reinforcement learning notes](rl/README.md)
+- [Research materials](material/README.md)
+- [Sparse attention reading guide](dsa/README.md)
+- [Technical reports and reading paths](reports/README.md)
+- [The algorithm path](reports/deepseek-algorithm-line.md)
+- [The expert routing path](reports/deepseek-moe-line.md)
+- [The infrastructure path](reports/deepseek-infra-line.md)

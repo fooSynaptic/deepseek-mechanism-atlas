@@ -1,156 +1,61 @@
-# MLA前向计算流程
+# Multi-head latent attention
 
-> [← 中文导读](../README.md) · [← 仓库首页（EN）](../../README.md) · [← 演进总览 §2](../reports/deepseek-version-lineage-20260625.md#2-版本时间线与关系) · [← 算法线导读](../reports/deepseek-algorithm-line.md) · [← 基础设施线导读](../reports/deepseek-infra-line.md) · [← V3 梗概](./v3.md) · [V2 MLA 首发](./v2.md) · [V3.1 Hybrid MLA 切换](./v3-1.md#mla-模式切换terminus-起) · [下游 DSA](./dsa-sparse-attention.md) · [Raschka §3.1 MLA](../reports/raschka-technical-deepseek-v3-v32-highlights.md#mla-要点31)
-> **论文**：DeepSeek-V2 首次提出 MLA [arXiv:2405.04434](https://arxiv.org/abs/2405.04434)；V3/R1/V3.1/V3.2 **沿用同一 MLA 结构**
+> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
 
-## 核心结论摘要
+A decoder repeatedly reads old keys and values. In DeepSeek-V2, 128 independent heads with 128 content channels would keep $2 \times 128 \times 128 = 32{,}768$ scalars per position and layer. MLA keeps **576** in the configuration below. Count the joint latent once and the rotary key once.
 
-- MLA 将 K/V **压入低维 latent** 再写 cache，推理时升维得到多头 K/V。
-- RoPE 的 R 分量维度小且 **全头共享**，进一步省 cache。
-- 单 token cache 从 O(n_h d_h) 降至 **O(d_c^KV + d_h^R)**，约 MHA 的 1/57。
-- V2 首发，V3/R1/V3.1/V3.2 **沿用同一 MLA 结构**。
+![MLA forward flow](../figures/mla/mla-forward-flow.svg)
 
----
+## Follow one token through the projections
 
-## 一句话
+The input $h_t$ has width 5,120. A down-projection produces a 1,536-dimensional query latent $c_t^Q$. Two independent matrices read the entire latent.
 
-MLA 把 K/V **先压到低维 latent $c^{KV}$ 再写入 KV cache**；推理时对 latent **升维** 得到多头 K/V 的 content 部分；**RoPE 的 R 分量**维度小且 **全头共享**。相对标准 MHA，单 token cache 可从 $O(n_h d_h)$ 降到 **$O(d_c^{KV} + d_h^R)$**。
+- $W^{UQ}$ has shape $16{,}384 \times 1{,}536$. Its output reshapes to 128 heads of width 128.
+- $W^{QR}$ has shape $8{,}192 \times 1{,}536$. Its output reshapes to 128 rotary queries of width 64 before the position transform.
 
----
+The two occurrences of 128 in the first shape represent head count and content width. They happen to agree. Neither follows from dividing 1,536 into slices. The full width of one query is $128+64=192$.
 
-<a id="forward-flow"></a>
+## What gets written to the cache?
 
-## 流程图
+The joint down-projection $c_t^{KV}=W^{DKV}h_t$ has width 512. The key and value up-projections read the same latent. The positional branch projects $h_t$ directly into a single 64-dimensional rotary key $k_t^R$. Every head reads that key. Each head has its own rotary **query**.
 
-<img src="../figures/mla/mla-forward-flow.svg" alt="MLA 前向计算流程（公式 37–47）：Query / Key / Value 三分支、KV Cache 压缩对比（DeepSeek-V2 维数标注）" width="920"/>
+The query latent disappears after the step. The persistent state is $[c_t^{KV},k_t^R]$. Relative to the content-only MHA example, the ratio is $32{,}768/576 \approx 56.9$. The comparison with V1's grouped-query architecture has a different denominator.
 
-[图示详情](../figures/mla/mla-forward-flow.svg)
-
-> **为什么 1536 能变成 [128,128] 和 [128,64]?** ——不是切分,是两个独立上投影矩阵放大后按头 reshape:
->
-> - $q_t^C = W^{UQ} c_t^Q$: $[16384 \times 1536] \cdot [1536] \to [16384]$, 其中 $16384 = n_h \times d_h = 128 \times 128$ → reshape $[128, 128]$
-> - $q_t^R = \mathrm{RoPE}(W^{QR} c_t^Q)$: $[8192 \times 1536] \cdot [1536] \to [8192]$, 其中 $8192 = n_h \times d_h^R = 128 \times 64$ → reshape $[128, 64]$
->
-> $[128,128]$ 里两个 128 含义不同:前一个是头数 $n_h$(共 128 个头),后一个是每头维度 $d_h$(每头 128 维),本配置恰好都等于 128。二者都是架构超参,不是从 1536 算出来的;1536 只决定矩阵的列数。(KV 侧同理:$c_t^{KV} = 512$ 经 $W^{UK}, W^{UV}$ 投影成 $[128,128]$。)
-
-> **右边 $k_t^R = [64]$ 的 64 怎么来?** ——$64 = d_h^R$(每头 RoPE 维度,架构超参);$W^{KR}: [64 \times 5120] \cdot h_t \to [64]$,再加上 RoPE。
-> **关键:** $k_t^R$ 没有头维度——所有 $n_h = 128$ 个头共享同一个 $[64]$(解耦 RoPE);而左边 $q_t^R$ 是每头各一份 $[128, 64]$。
-> 正因为 K 的 RoPE 部分全局只存一份 $[64]$(不按头复制),KV 缓存才这么小——这是 MLA 省显存的另一半原因。
-
-> **MLA 到底压缩了谁?如果不做压缩会变多大?** ——下面三项就是 MLA 压缩/解耦的对象(格式:MLA 压缩后 $\Rightarrow$ 不压缩):
->
-> - $c_t^Q$ 查询潜向量: $1536 \Rightarrow 16384\ (= n_h d_h)$, 约 11×; 不进缓存,省的是参数与计算量。
-> - $c_t^{KV}$ KV 联合潜向量: $512 \Rightarrow 16384\ (= n_h d_h)$, 32×; ★进缓存 —— 这是省显存的核心。
-> - $k_t^R$ 共享 RoPE 键: $64 \Rightarrow 8192\ (= n_h d_h^R)$, 128×; ★进缓存,靠全头共享(不按头复制),而非低秩压缩。
->
-> 缓存总量: 标准 MHA $= 2n_h d_h = 32768$ → MLA 若不压缩 $= 16384 + 64 = 16448$(仅 MHA 一半) → 实际 MLA $= 512 + 64 = 576 \approx$ MHA 的 1/57
-
-**口诀**：$h_t$ → Q 降维 $c^Q$ / KV **共享**降维 $c^{KV}$ → Q/K 拆头 C + 共享 R（RoPE）→ V 仅 C → 注意力 → concat + $W^O$。
-
----
-
-## 符号
-
-| 符号 | 含义 | 典型值（V2 论文） |
-|------|------|-------------------|
-| $d$ / $d_{\mathrm{model}}$ | 隐状态维度 | 5120 |
-| $n_h$ | 注意力头数 | 128 |
-| $d_h^C$ | 单头 content 维 | 128 |
-| $d_h^R$ | RoPE 维（全头共享） | 64 |
-| $d_h$ | 单头 Q/K 维 $d_h^C + d_h^R$ | 192 |
-| $d_c'$ | Q 侧 latent 秩 | 1536 |
-| $d_c$ / $d_{\mathrm{latent}}^{KV}$ | **KV 共享** latent 秩 | **512** |
-
----
-
-## 三分支计算
-
-### ① Query
-
-| 步 | 公式 | Shape |
-|----|------|-------|
-| 压缩 | $c_t^Q = W^{DQ} h_t$ | $[d] \to [d_c']$ |
-| 升维 C | $q_t^C = W^{UQ} c_t^Q$ → 按头拆 $q_{t,i}^C$ | $[n_h \cdot d_h^C]$ |
-| RoPE R | $q_t^R = \mathrm{RoPE}(W^{QR} c_t^Q)$ | $[d_h^R]$，**所有头共用** |
-| 拼接 | $q_{t,i} = [q_{t,i}^C;\, q_t^R]$ | $[d_h]$ |
-
-### ② Key
-
-| 步 | 公式 | Shape |
-|----|------|-------|
-| **KV 共享压缩** | $c_t^{KV} = W^{DKV} h_t$ | $[d_c]$ — **K 与 V 共用** |
-| 升维 C | $k_t^C = W^{UK} c_t^{KV}$ → $k_{t,i}^C$ | 按头拆 |
-| RoPE R | $k_t^R = \mathrm{RoPE}(W^{KR} h_t)$ | 来自 **$h_t$**（非 $c^{KV}$），全头共享 |
-| 拼接 | $k_{t,i} = [k_{t,i}^C;\, k_t^R]$ | $[d_h]$ |
-
-### ③ Value
-
-| 步 | 公式 | 说明 |
-|----|------|------|
-| 复用 latent | 同 $c_t^{KV}$ | 与 Key 分支共享降维结果 |
-| 升维 | $v_t^C = W^{UV} c_t^{KV}$ → $v_{t,i}^C$ | **无 RoPE、无 R 支路** |
-
-### ④ 注意力与输出
+## One weighted sum per head
 
 $$
 o_{t,i} = \sum_{j=1}^{t} \mathrm{Softmax}_j\left( \frac{q_{t,i}^\top k_{j,i}}{\sqrt{d_h^C + d_h^R}} \right) v_{j,i}^C
 $$
 
+The rotary term affects the score. Only the content value enters the sum. Concatenate the head outputs and apply the output projection.
+
 $$
 u_t = W^O\, [o_{t,1};\ldots;o_{t,n_h}]
 $$
 
----
+## Why implementations differ
 
-## KV Cache 里到底存什么
+At prefill, many query positions can amortize expansion of the latent into content keys and values. During decoding, associativity lets the implementation fold the key up-projection into the query and move the value up-projection after the weighted sum. A benchmark should distinguish the persistent cache layout from the temporary tensors a particular kernel materializes.
 
-| | **标准 MHA** | **MLA（推理）** |
-|--|--------------|-----------------|
-| 每 token 缓存 | $n_h$ 份 K + $n_h$ 份 V | **$c^{KV}$** + **$k^R$**（共享） |
-| 典型字节量（上表维度） | $2 \times n_h \times d_h^C \approx 32768$ 维量级 | $d_c + d_h^R = 512 + 64 = 576$ |
-| 压缩比 | 1× | **约 1/57** |
+## Related notes
 
-推理时从 cache 读出 $c_j^{KV}$ 再乘 $W^{UK}$、$W^{UV}$ **现场升维**；多一次矩阵乘，换显存。
+- [Lightning Indexer](../dsa/lightning-indexer.md)
+- [The algorithm path](../reports/deepseek-algorithm-line.md)
+- [The infrastructure path](../reports/deepseek-infra-line.md)
+- [From dense V1 to sparse V3](../reports/deepseek-v1-to-v3-lineage.md)
+- [Reading Raschka on V3 through V3.2](../reports/raschka-technical-deepseek-v3-v32-highlights.md)
+- [Compressed sparse attention and heavily compressed attention](csa-hca-mixed-attention.md)
+- [DeepSeek Sparse Attention](dsa-sparse-attention.md)
+- [ESS and latent-cache offload](ess-latent-cache-offload.md)
+- [Manifold-constrained hyper-connections](mhc-manifold-hyper-connections.md)
+- [DeepSeek-V2](v2.md)
+- [DeepSeek-V3.1 and Terminus](v3-1.md)
+- [DeepSeek-V3.2 and sparse attention](v3-2.md)
+- [DeepSeek-V3](v3.md)
+- [DeepSeek-V4](v4.md)
 
-> V3.1 **Hybrid**：Prefill 时 Q/K[可按 **MHA 式**展开 latent；Decode 时 **MQA 式**共享 latent](./v3-1.md#mla-模式切换terminus-起)。**cache 布局仍是 MLA latent**，切换的是展开方式。
+## Sources
 
----
-
-## 基础设施线位置
-
-| 方向 | 文档 |
-|------|------|
-| **本节点（① 同质 MLA KV）** | [基础设施线导读 §1](../reports/deepseek-infra-line.md#1-演进链kv--offload) |
-| **下游 ② 异构 cache** | [DSA稀疏注意力§异构 KV](./dsa-sparse-attention.md#异构-kv-cache) |
-
----
-
-## 算法线位置
-
-| 方向 | 文档 |
-|------|------|
-| **本节点（① MLA）** | [算法线导读 §1](../reports/deepseek-algorithm-line.md#1-演进链attention--残差) |
-| **下游 ② DSA** | [DSA 稀疏注意力](./dsa-sparse-attention.md)（MLA 结构不变，加稀疏选择） |
-| **下游 ③ CSA/HCA** | [CSA / HCA](./csa-hca-mixed-attention.md) · [DeepSeek-V4](./v4.md)（新注意力，不再单一 MLA latent） |
-
----
-
-## 与后续版本
-
-| 版本 | MLA 变化 |
-|------|----------|
-| V3 / R1 / V3.1 | 稠密 MLA attention |
-| **V3.2 + DSA** | MLA **不变**；[indexer 在 latent 序列上选 top-$k$](./dsa-sparse-attention.md)、[Core 仍做 MLA](./dsa-sparse-attention.md) |
-| **V4** | CSA/HCA 等 **[新注意力](./csa-hca-mixed-attention.md)**，不再单一 MLA latent · [DeepSeek-V4](./v4.md) |
-
----
-
-## 延伸
-
-| 资源 | 说明 |
-|------|------|
-| [MLA前向计算流程（含 PyTorch 对照）](./mla-latent-attention.md) | 更长的 shape 推演与 `mla_forward.py` |
-| [FlashMLA](https://github.com/deepseek-ai/FlashMLA) | V3+ 推理 kernel |
-| [DeepSeek-V3](./v3.md) | V3 梗概中的 MLA 一行 |
-
-**论文**：V2 [2405.04434](https://arxiv.org/abs/2405.04434) · V3 [2412.19437](https://arxiv.org/abs/2412.19437)
+- [arXiv 2405.04434](https://arxiv.org/abs/2405.04434)
+- [deepseek-ai / FlashMLA](https://github.com/deepseek-ai/FlashMLA)
+- [arXiv 2412.19437](https://arxiv.org/abs/2412.19437)

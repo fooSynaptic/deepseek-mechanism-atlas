@@ -235,7 +235,7 @@ def _panel_v4(s: str) -> str:
 
 def _swap_arrow(s: str) -> str:
     y = P1_Y + 88
-    s += plain(MID_X, P1_Y + 28, "浅层 MoE: 换路由函数", cls="st", anchor="middle")
+    s += plain(MID_X, P1_Y + 28, "Early MoE layers · hash routing", cls="st", anchor="middle")
     s += (
         f'<path d="M{MID_X - 8},{y} L{MID_X + 8},{y} L{MID_X + 2},{y - 5} M{MID_X + 8},{y} L{MID_X + 2},{y + 5}" '
         f'stroke="#E67E22" stroke-width="1.5" fill="none"/>'

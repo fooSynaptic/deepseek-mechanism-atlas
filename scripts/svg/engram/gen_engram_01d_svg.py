@@ -149,10 +149,10 @@ def main() -> None:
   <text x="564" y="142" class="s" text-anchor="middle">Step 4: <tspan font-style="italic">e</tspan><tspan baseline-shift="sub" font-size="0.72em">t</tspan></text>
 
   <!-- CPU: pre-calculable (right) -->
-  <rect x="468" y="168" width="108" height="52" class="note"/>
-  <text x="522" y="188" class="b" fill="#166534" text-anchor="middle" font-family="{LABEL_FONT}">Pre-calculable</text>
-  <text x="522" y="202" class="s" font-size="8" fill="#15803d" text-anchor="middle">index = f(input ids)</text>
-  <text x="522" y="214" class="s" font-size="8" fill="#15803d" text-anchor="middle">lookup on CPU / CXL</text>
+  <rect x="586" y="168" width="108" height="52" class="note"/>
+  <text x="640" y="188" class="b" fill="#166534" text-anchor="middle" font-family="{LABEL_FONT}">Pre-calculable</text>
+  <text x="640" y="202" class="s" font-size="8" fill="#15803d" text-anchor="middle">index = f(input ids)</text>
+  <text x="640" y="214" class="s" font-size="8" fill="#15803d" text-anchor="middle">lookup on CPU / CXL</text>
 
   <!-- prefetch across CPU|GPU boundary -->
   <path d="M 564 152 L 564 {DIV_Y - 2} L 564 {DIV_Y + 28}" class="pref"/>

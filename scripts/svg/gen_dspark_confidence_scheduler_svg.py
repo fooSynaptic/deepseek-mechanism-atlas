@@ -34,38 +34,38 @@ def gen_dspark_confidence_scheduler() -> None:
     w, h = 920, 588
     pf = "dcs"
     s = ""
-    s += txt(460, 22, "DSpark 置信度调度验证", "t")
+    s += txt(460, 22, "DSpark · scheduling verification", "t")
     s += txt(
         460,
         40,
-        "每位置信度 + 硬件吞吐曲线  |  动态选验证长度  |  最大化全局吞吐",
+        "Combine calibrated acceptance estimates with measured throughput",
         "st",
     )
 
     p1_y, p1_h = 56, 124
-    s += phase(24, p1_y, 872, p1_h, "步骤 1-2：置信度输出与温度缩放校准")
+    s += phase(24, p1_y, 872, p1_h, "1–2. Calibrate the confidence scores")
 
     cy1 = p1_y + 70
-    s += node_auto(150, cy1, 148, "Draft K 位候选", ["semi-AR draft block"], DRAFT_FILL, DRAFT_STROKE)[0]
+    s += node_auto(150, cy1, 148, "K proposals", ["semi-AR draft block"], DRAFT_FILL, DRAFT_STROKE)[0]
     s += line(224, cy1, 278, cy1, "arr-g")
-    s += node_auto(360, cy1, 168, "逐位置信度", [
-        "前缀全接受下",
-        "该 token 存活概率",
+    s += node_auto(360, cy1, 168, "Confidence", [
+        "Conditional on",
+        "prior accepts",
     ], DRAFT_FILL, DRAFT_STROKE)[0]
     s += line(444, cy1, 490, cy1, "arr-g")
-    s += node_auto(580, cy1, 180, "温度缩放校准", [
-        "验证集拟合",
-        "置信度 约等于 经验接受率",
+    s += node_auto(580, cy1, 180, "Temperature", [
+        "Fit on held-out data",
+        "Match observed acceptance",
     ], DRAFT_FILL, DRAFT_STROKE)[0]
-    s += txt(460, p1_y + p1_h - 14, "校准后置信度可预测各前缀位被 target 接受的概率", "an")
+    s += txt(460, p1_y + p1_h - 14, "Estimate the chance of accepting each draft position", "an")
 
     p2_y = p1_y + p1_h + 14
     p2_h = 158
-    s += phase(24, p2_y, 872, p2_h, "步骤 3：硬件感知前缀调度器")
+    s += phase(24, p2_y, 872, p2_h, "3. Adapt the prefix to hardware load")
 
     in_y = p2_y + 58
-    s += node_auto(210, in_y, 168, "并发请求置信度", ["batch 内各请求", "前缀置信曲线"], DRAFT_FILL, DRAFT_STROKE)[0]
-    s += node_auto(710, in_y, 168, "实测吞吐曲线", ["GPU batch vs", "verify 长度曲线"], TARGET_FILL, TARGET_STROKE)[0]
+    s += node_auto(210, in_y, 168, "Active requests", ["Per request", "Prefix scores"], DRAFT_FILL, DRAFT_STROKE)[0]
+    s += node_auto(710, in_y, 168, "Throughput", ["GPU batch vs", "By length"], TARGET_FILL, TARGET_STROKE)[0]
 
     sched_y = p2_y + 118
     sched_top = sched_y - 32
@@ -73,31 +73,31 @@ def gen_dspark_confidence_scheduler() -> None:
     s += line(210, sched_top, 336, sched_top, "arr-g")
     s += line(710, in_y + 28, 710, sched_top, "arr-b")
     s += line(710, sched_top, 584, sched_top, "arr-b")
-    s += node_auto(460, sched_y, 248, "硬件感知前缀调度器", [
-        "按置信 + 吞吐选验证长度",
-        "目标：最大化全局吞吐",
+    s += node_auto(460, sched_y, 248, "Prefix scheduler", [
+        "Score candidate lengths",
+        "Maximize throughput",
     ], SCHED_FILL, SCHED_STROKE)[0]
     s += txt(
         460,
         p2_y + p2_h - 14,
-        "负载自适应：低并发验 4-6 token；高并发平滑缩短，避免 target 争用",
+        "Verify 4–6 tokens at low load, fewer when busy.",
         "an",
     )
 
     p3_y = p2_y + p2_h + 14
     p3_h = 108
-    s += phase(24, p3_y, 872, p3_h, "输出：每请求动态验证长度")
+    s += phase(24, p3_y, 872, p3_h, "Choose a length per request")
 
     cy3 = p3_y + 62
     s += line(460, p2_y + p2_h, 460, cy3 - 34, "arr")
-    s += node_auto(290, cy3, 156, "低并发", ["verify 4-6 token"], DRAFT_FILL, DRAFT_STROKE)[0]
-    s += node_auto(630, cy3, 156, "高并发", ["平滑缩短 verify"], SCHED_FILL, SCHED_STROKE)[0]
+    s += node_auto(290, cy3, 156, "Low load", ["verify 4-6 token"], DRAFT_FILL, DRAFT_STROKE)[0]
+    s += node_auto(630, cy3, 156, "High load", ["Shorter blocks"], SCHED_FILL, SCHED_STROKE)[0]
 
     vcy = p3_y + p3_h + 56
     s += line(460, p3_y + p3_h, 460, vcy - 36, "arr-b")
-    s += node_auto(460, vcy, 480, "Target verify（选定长度）", [
-        "跳过低置信尾巴，少浪费 target 算力",
-        "同等吞吐下提升单用户 decode 速度",
+    s += node_auto(460, vcy, 480, "Verify the chosen prefix", [
+        "Skip low-confidence tails",
+        "Faster decoding at fixed throughput",
     ], TARGET_FILL, TARGET_STROKE)[0]
 
     for out_dir in (OUT, FIG_RL, FIG_VERSIONS):

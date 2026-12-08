@@ -1,6 +1,3 @@
-# SVG 成品目录
+# Atlas diagrams
 
-本目录**仅存放** DeepSeek 文档用 SVG 成品，不含 Python 脚本。
-
-- **生成器**：[scripts/svg/](../scripts/svg/README.md)
-- **校验**：`python3 scripts/svg/check_svgs.py`
+Editable SVG illustrations for the [release history](../docs/reports/deepseek-version-lineage-20260625.md). See the [generator guide](../scripts/svg/README.md) for validation and export instructions.

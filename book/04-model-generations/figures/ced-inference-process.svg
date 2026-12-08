@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 780" font-family="PingFang SC,Microsoft YaHei,Helvetica Neue,Arial,sans-serif" width="1120" height="780">
+<defs>
+  <style>
+    .title { font-size: 18px; font-weight: 700; fill: #1a1a2e; }
+    .subtitle { font-size: 11.5px; fill: #64748b; }
+    .badge-text { font-size: 11px; font-weight: 600; fill: #fff; }
+    .node-title { font-size: 12.5px; font-weight: 600; fill: #1e293b; }
+    .node-text { font-size: 11px; fill: #475569; }
+    .mono { font-family: Consolas,Menlo,monospace; font-size: 11px; fill: #334155; }
+    .section-title { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .arrow-label { font-size: 11px; font-weight: 600; }
+    .step-num { font-size: 11px; font-weight: 700; fill: #fff; }
+  </style>
+  <marker id="arrow-blue" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,4 L0,8 Z" fill="#3b82f6"/>
+  </marker>
+  <marker id="arrow-orange" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,4 L0,8 Z" fill="#ea580c"/>
+  </marker>
+  <marker id="arrow-violet" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,4 L0,8 Z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arrow-slate" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/>
+  </marker>
+  <marker id="arrow-teal" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,4 L0,8 Z" fill="#0d9488"/>
+  </marker>
+</defs>
+<rect width="1120" height="780" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="36" y="32" class="title">CED inference: half-depth prefill and full-depth decoding</text>
+<text x="36" y="52" class="subtitle">The causal encoder spans layers 1&#x2013;20. Decoder layers 21&#x2013;40 project global KV from the final encoder state.</text>
+<rect x="28" y="68" width="1064" height="118" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="48" y="92" class="section-title">One forward pass</text>
+<rect x="48" y="106" width="420" height="60" rx="8" fill="#fff" stroke="#60a5fa"/>
+<rect x="48" y="106" width="420" height="22" rx="8" fill="#dbeafe"/>
+<rect x="48" y="120" width="420" height="8" fill="#dbeafe"/>
+<text x="258" y="122" text-anchor="middle" class="node-title" fill="#1d4ed8">Causal Encoder &#xB7; L1&#x2013;L20</text>
+<text x="258" y="148" text-anchor="middle" class="node-text">Attention and SWA produce H20</text>
+<line x1="468" y1="136" x2="508" y2="136" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-violet)"/>
+<text x="488" y="124" text-anchor="middle" class="arrow-label" fill="#7c3aed">H&#x2082;&#x2080;</text>
+<rect x="508" y="106" width="200" height="60" rx="8" fill="#fff" stroke="#c4b5fd"/>
+<rect x="508" y="106" width="200" height="22" rx="8" fill="#ede9fe"/>
+<rect x="508" y="120" width="200" height="8" fill="#ede9fe"/>
+<text x="608" y="122" text-anchor="middle" class="node-title" fill="#6d28d9">Per-layer projection</text>
+<text x="608" y="148" text-anchor="middle" class="mono">C&#x2097; = H&#x2082;&#x2080; W&#x2097;</text>
+<line x1="708" y1="136" x2="748" y2="136" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)"/>
+<rect x="748" y="106" width="320" height="60" rx="8" fill="#fff" stroke="#fb923c"/>
+<rect x="748" y="106" width="320" height="22" rx="8" fill="#ffedd5"/>
+<rect x="748" y="120" width="320" height="8" fill="#ffedd5"/>
+<text x="908" y="122" text-anchor="middle" class="node-title" fill="#9a3412">Decoder &#xB7; L21&#x2013;L40</text>
+<text x="908" y="148" text-anchor="middle" class="node-text">Read global KV, write local SWA</text>
+<rect x="28" y="204" width="520" height="500" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="44" y="218" width="88" height="26" rx="13" fill="#2563eb"/>
+<text x="88" y="236" text-anchor="middle" class="badge-text">Prefill</text>
+<text x="146" y="236" class="section-title">8B active &#xB7; Prepare global KV with the encoder</text>
+<circle cx="58" cy="290" r="11" fill="#2563eb"/>
+<text x="58" y="294" text-anchor="middle" class="step-num">1</text>
+<rect x="78" y="262" width="448" height="64" rx="8" fill="#fff" stroke="#60a5fa"/>
+<rect x="78" y="262" width="448" height="22" rx="8" fill="#dbeafe"/>
+<rect x="78" y="276" width="448" height="8" fill="#dbeafe"/>
+<text x="302" y="278" text-anchor="middle" class="node-title" fill="#1d4ed8">Full prompt</text>
+<text x="302" y="306" text-anchor="middle" class="node-text">Long tool output or a cache miss</text>
+<line x1="58" y1="326" x2="58" y2="340" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<circle cx="58" cy="368" r="11" fill="#2563eb"/>
+<text x="58" y="372" text-anchor="middle" class="step-num">2</text>
+<rect x="78" y="340" width="448" height="64" rx="8" fill="#fff" stroke="#60a5fa"/>
+<rect x="78" y="340" width="448" height="22" rx="8" fill="#dbeafe"/>
+<rect x="78" y="354" width="448" height="8" fill="#dbeafe"/>
+<text x="302" y="356" text-anchor="middle" class="node-title" fill="#1d4ed8">Encoder layers 1&#x2013;20</text>
+<text x="302" y="384" text-anchor="middle" class="node-text">Global attention and local SWA KV</text>
+<line x1="58" y1="404" x2="58" y2="418" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<circle cx="58" cy="446" r="11" fill="#2563eb"/>
+<text x="58" y="450" text-anchor="middle" class="step-num">3</text>
+<rect x="78" y="418" width="448" height="64" rx="8" fill="#fff" stroke="#60a5fa"/>
+<rect x="78" y="418" width="448" height="22" rx="8" fill="#dbeafe"/>
+<rect x="78" y="432" width="448" height="8" fill="#dbeafe"/>
+<text x="302" y="434" text-anchor="middle" class="node-title" fill="#1d4ed8">Project H20</text>
+<text x="302" y="462" text-anchor="middle" class="node-text">Build decoder main KV and indexer keys</text>
+<line x1="58" y1="482" x2="58" y2="496" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<circle cx="58" cy="524" r="11" fill="#2563eb"/>
+<text x="58" y="528" text-anchor="middle" class="step-num">4</text>
+<rect x="78" y="496" width="448" height="64" rx="8" fill="#fff" stroke="#60a5fa"/>
+<rect x="78" y="496" width="448" height="22" rx="8" fill="#dbeafe"/>
+<rect x="78" y="510" width="448" height="8" fill="#dbeafe"/>
+<text x="302" y="512" text-anchor="middle" class="node-title" fill="#1d4ed8">Decoder SWA Bounded Replay</text>
+<text x="302" y="540" text-anchor="middle" class="node-text">Replay the last n_win tokens to recover local KV</text>
+<line x1="58" y1="560" x2="58" y2="574" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<circle cx="58" cy="602" r="11" fill="#2563eb"/>
+<text x="58" y="606" text-anchor="middle" class="step-num">5</text>
+<rect x="78" y="574" width="448" height="64" rx="8" fill="#fff" stroke="#60a5fa"/>
+<rect x="78" y="574" width="448" height="22" rx="8" fill="#dbeafe"/>
+<rect x="78" y="588" width="448" height="8" fill="#dbeafe"/>
+<text x="302" y="590" text-anchor="middle" class="node-title" fill="#1d4ed8">Global KV ready</text>
+<text x="302" y="618" text-anchor="middle" class="node-text">Skip full decoder prefill</text>
+<rect x="568" y="204" width="524" height="500" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+<rect x="584" y="218" width="88" height="26" rx="13" fill="#ea580c"/>
+<text x="628" y="236" text-anchor="middle" class="badge-text">Decode</text>
+<text x="686" y="236" class="section-title">16B active &#xB7; Each token runs all 40 layers</text>
+<circle cx="598" cy="290" r="11" fill="#ea580c"/>
+<text x="598" y="294" text-anchor="middle" class="step-num">1</text>
+<rect x="618" y="262" width="452" height="64" rx="8" fill="#fff" stroke="#fb923c"/>
+<rect x="618" y="262" width="452" height="22" rx="8" fill="#ffedd5"/>
+<rect x="618" y="276" width="452" height="8" fill="#ffedd5"/>
+<text x="844" y="278" text-anchor="middle" class="node-title" fill="#9a3412">New token</text>
+<text x="844" y="306" text-anchor="middle" class="node-text">Read the cached prefix</text>
+<line x1="598" y1="326" x2="598" y2="340" stroke="#ea580c" stroke-width="1.6" marker-end="url(#arrow-orange)"/>
+<circle cx="598" cy="368" r="11" fill="#ea580c"/>
+<text x="598" y="372" text-anchor="middle" class="step-num">2</text>
+<rect x="618" y="340" width="452" height="64" rx="8" fill="#fff" stroke="#fb923c"/>
+<rect x="618" y="340" width="452" height="22" rx="8" fill="#ffedd5"/>
+<rect x="618" y="354" width="452" height="8" fill="#ffedd5"/>
+<text x="844" y="356" text-anchor="middle" class="node-title" fill="#9a3412">Update layers 1&#x2013;20</text>
+<text x="844" y="384" text-anchor="middle" class="node-text">Append encoder KV and SWA</text>
+<line x1="598" y1="404" x2="598" y2="418" stroke="#ea580c" stroke-width="1.6" marker-end="url(#arrow-orange)"/>
+<circle cx="598" cy="446" r="11" fill="#ea580c"/>
+<text x="598" y="450" text-anchor="middle" class="step-num">3</text>
+<rect x="618" y="418" width="452" height="64" rx="8" fill="#fff" stroke="#fb923c"/>
+<rect x="618" y="418" width="452" height="22" rx="8" fill="#ffedd5"/>
+<rect x="618" y="432" width="452" height="8" fill="#ffedd5"/>
+<text x="844" y="434" text-anchor="middle" class="node-title" fill="#9a3412">Project the new H20</text>
+<text x="844" y="462" text-anchor="middle" class="node-text">Update the global decoder cache</text>
+<line x1="598" y1="482" x2="598" y2="496" stroke="#ea580c" stroke-width="1.6" marker-end="url(#arrow-orange)"/>
+<circle cx="598" cy="524" r="11" fill="#ea580c"/>
+<text x="598" y="528" text-anchor="middle" class="step-num">4</text>
+<rect x="618" y="496" width="452" height="64" rx="8" fill="#fff" stroke="#fb923c"/>
+<rect x="618" y="496" width="452" height="22" rx="8" fill="#ffedd5"/>
+<rect x="618" y="510" width="452" height="8" fill="#ffedd5"/>
+<text x="844" y="512" text-anchor="middle" class="node-title" fill="#9a3412">Read at layers 21&#x2013;40</text>
+<text x="844" y="540" text-anchor="middle" class="node-text">Read global KV and compute local Q and SWA</text>
+<line x1="598" y1="560" x2="598" y2="574" stroke="#ea580c" stroke-width="1.6" marker-end="url(#arrow-orange)"/>
+<circle cx="598" cy="602" r="11" fill="#ea580c"/>
+<text x="598" y="606" text-anchor="middle" class="step-num">5</text>
+<rect x="618" y="574" width="452" height="64" rx="8" fill="#fff" stroke="#fb923c"/>
+<rect x="618" y="574" width="452" height="22" rx="8" fill="#ffedd5"/>
+<rect x="618" y="588" width="452" height="8" fill="#ffedd5"/>
+<text x="844" y="590" text-anchor="middle" class="node-title" fill="#9a3412">Logits and next token</text>
+<text x="844" y="618" text-anchor="middle" class="node-text">Twice the depth for a single new token</text>
+<rect x="28" y="720" width="1064" height="42" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+<text x="560" y="746" text-anchor="middle" class="node-text">For prompts much longer than the local window, prefill approaches half the layer work. Input-heavy agents benefit most.</text>
+</svg>

@@ -1,21 +1,9 @@
-# ESS 论文图 — 手动截图收件箱
+# ESS paper figures
 
-将截好的图按命名放入本目录后，在仓库根执行安装（详见 [scripts/figures/ess/README.md](../../../../../scripts/figures/ess/README.md)）：
+> [← Atlas](../../../../README.md) · [Release history](../../../../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
 
-```bash
-python3 scripts/figures/ess/install_screenshot.py --inbox
-```
+These files reproduce the paper's experimental figures. Keep the original axis units, hardware description, workload and batch size with each result. Use the ESS experiment notes to interpret the curves. The extraction and screenshot utilities live in `scripts/figures/ess/`.
 
-## 命名
+## Related notes
 
-| 文件 | 文档位置 |
-|------|----------|
-| `fig-1.png` … `fig-9.png` | [ESS 论文梗概](../../../../versions/ess-paper-highlights.md) |
-| `table-1.png` `table-2.png` | 同上 Table 章节 |
-
-## 截图范围
-
-- **要**：原图 + 论文图注
-- **不要**：页眉、§ 小节标题、图注下方正文
-
-已安装的图记入 `../.manual-figures`，不会被 PDF 自动裁图覆盖。
+- [Reading the ESS experiments](../../../../versions/ess-paper-highlights.md)

@@ -1,22 +1,7 @@
-# ESS 论文插图维护
+# Maintaining ESS figures
 
-阅读正文见 [docs/versions/ess-paper-highlights.md](../../../docs/versions/ess-paper-highlights.md)。
+The [experiment notes](../../../docs/versions/ess-paper-highlights.md) use figures from the original paper. Include the figure and its caption, keeping the source axis labels intact.
 
-## 手动截图（推荐）
+Put crops named `fig-N.png` or `table-N.png` in the [screenshot inbox](../../../docs/figures/ess/paper/screenshots/). Run `python3 scripts/figures/ess/install_screenshot.py --inbox`. To install one crop, pass its identifier followed by the source path.
 
-1. 将裁剪好的 `fig-N.png` / `table-N.png` 放入 [docs/figures/ess/paper/screenshots/](../../../docs/figures/ess/paper/screenshots/)
-2. 安装到 `paper/`：
-
-```bash
-python3 scripts/figures/ess/install_screenshot.py --inbox
-# 或单张
-python3 scripts/figures/ess/install_screenshot.py fig-2 /path/to/shot.png
-```
-
-已登记 `.manual-figures` 的文件不会被 `extract_paper_figures.py` 覆盖。
-
-## PDF 自动裁图（备选）
-
-```bash
-python3 scripts/figures/ess/extract_paper_figures.py
-```
+The extraction script preserves the files listed in `.manual-figures`. Check page numbers and crop bounds if the source PDF changes.

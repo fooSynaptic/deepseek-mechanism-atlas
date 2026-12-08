@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""将 Markdown 中指向本仓 docs/、dsa/、diagrams/、《ds-技术报告》 的链接改为正确相对路径。"""
+"""Make links to the documentation, diagrams and book relative."""
 from __future__ import annotations
 
 import os
@@ -7,14 +7,14 @@ import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-BOOK = REPO / "《ds-技术报告》"
+BOOK = REPO / "book"
 HREF_RE = re.compile(r"(\[[^\]]*\]\()([^)#]+)(\)|\")|src=[\"']([^\"']+)[\"']")
-SKIP = {"", "#", "embeddings", "key", "query", "节点文档", "链接"}
+SKIP = {"", "#", "embeddings", "key", "query", "note", "link"}
 
 
 def resolve_repo(rel: str) -> Path | None:
     stem = rel.split("#")[0]
-    if not stem.startswith(("docs/", "docs/dsa/", "diagrams/", "《ds-技术报告》/")):
+    if not stem.startswith(("docs/", "docs/dsa/", "diagrams/", "book/")):
         return None
     for base in (REPO, BOOK):
         p = base / stem
@@ -35,7 +35,7 @@ def fix_href(md: Path, href: str) -> str | None:
         path_part, anchor = href.split("#", 1)
         anchor = "#" + anchor
 
-    # 剥前缀 ../ 得到仓内意图路径
+    # Strip leading parent directories to infer the target.
     rest = path_part
     while rest.startswith("../"):
         rest = rest[3:]
@@ -84,10 +84,10 @@ def main() -> None:
     n = 0
     for md in sorted(REPO.rglob("*.md")):
         if BOOK in md.parents and md != BOOK / "README.md":
-            # 书中副本由 build_book 生成，跳过源修复
+            # Skip the generated copy during source repairs.
             if str(md).startswith(str(BOOK)):
                 continue
-        if "《ds-技术报告》" in str(md) and md.parent != REPO:
+        if "book" in str(md) and md.parent != REPO:
             continue
         if process_md(md):
             n += 1

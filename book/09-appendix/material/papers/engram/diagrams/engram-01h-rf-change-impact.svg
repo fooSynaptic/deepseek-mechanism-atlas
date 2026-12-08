@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 448" width="920" height="448" font-family="Noto Sans CJK SC, sans-serif">
+  <defs>
+    <style>
+      .t{font-size:15px;font-weight:700;fill:#0f172a;text-anchor:middle;font-family:"Noto Sans CJK SC",sans-serif}
+      .s{font-size:9px;fill:#64748b;text-anchor:middle}
+      .rh{font-size:10px;font-weight:700;fill:#334155;text-anchor:middle}
+      .tag{font-size:8px;font-weight:600;text-anchor:middle}
+      .bl{font-size:8.5px;fill:#334155;text-anchor:start}
+    </style>
+  </defs>
+
+  <text x="460" y="26" class="t">From one position to ten</text>
+  <text x="460" y="44" class="s">Gated memory after step 6 &#xB7; width 4, dilation 3, span 10</text>
+
+  <rect x="28" y="54" width="420" height="22" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="472" y="54" width="420" height="22" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="238" y="69" class="tag" fill="#475569">Before step 7</text>
+  <text x="682" y="69" class="tag" fill="#475569">After short convolution</text>
+  <text x="460" y="69" class="tag" fill="#7c3aed">RF_seq: 1 -&gt; 10</text>
+
+  <text x="238" y="96" class="rh">1. Representation</text>
+  <rect x="28" y="104" width="420" height="76" rx="8" fill="#faf5ff" stroke="#d8b4fe"/>
+  <rect x="472" y="104" width="420" height="76" rx="8" fill="#faf5ff" stroke="#d8b4fe"/>
+  <text x="46" y="124" class="bl">Only v~_t</text>
+  <text x="46" y="140" class="bl">Independent values</text>
+  <text x="46" y="156" class="bl">No mixing</text>
+  <text x="46" y="172" class="bl" fill="#b45309">Weak phrase prior</text>
+  <text x="490" y="124" class="bl">v~ at t, t−3, t−6, t−9</text>
+  <text x="490" y="140" class="bl">Local phrases</text>
+  <text x="490" y="156" class="bl">SiLU(Conv)</text>
+  <text x="490" y="172" class="bl" fill="#15803d">Attention handles distance</text>
+
+  <text x="238" y="196" class="rh">2. Training</text>
+  <rect x="28" y="204" width="420" height="56" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <rect x="472" y="204" width="420" height="56" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="46" y="224" class="bl">Gradient at t only</text>
+  <text x="46" y="240" class="bl">Separate paths</text>
+  <text x="46" y="256" class="bl">No learned mixing</text>
+  <text x="490" y="224" class="bl">Gradients at four taps</text>
+  <text x="490" y="240" class="bl">Learned W_conv</text>
+  <text x="490" y="256" class="bl">O(w) depthwise work</text>
+
+  <text x="238" y="276" class="rh">3. Inference</text>
+  <rect x="28" y="284" width="420" height="56" rx="8" fill="#ecfdf5" stroke="#86efac"/>
+  <rect x="472" y="284" width="420" height="56" rx="8" fill="#ecfdf5" stroke="#86efac"/>
+  <text x="46" y="304" class="bl">No convolution</text>
+  <text x="46" y="320" class="bl">No value history</text>
+  <text x="46" y="336" class="bl" fill="#64748b">Skip step 7</text>
+  <text x="490" y="304" class="bl">O(1) lookup</text>
+  <text x="490" y="320" class="bl">Four taps, one lookup</text>
+  <text x="490" y="336" class="bl">Keep nine past values</text>
+
+  <text x="460" y="360" class="rh">4. Unchanged</text>
+  <rect x="28" y="368" width="864" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="46" y="388" class="bl">Input IDs determine O(1) lookup</text>
+  <text x="46" y="404" class="bl">Step 6 gates first</text>
+  <text x="480" y="388" class="bl">Attention and MoE handle global context</text>
+  <text x="480" y="404" class="bl" fill="#15803d">A ten-position span uses four taps</text>
+</svg>

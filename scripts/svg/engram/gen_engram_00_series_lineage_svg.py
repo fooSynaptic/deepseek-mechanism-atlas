@@ -56,22 +56,22 @@ def main() -> None:
     </style>
   </defs>
 
-  <text x="{W // 2}" y="22" class="t">Engram 系列演进关系</text>
+  <text x="{W // 2}" y="22" class="t">Engram research directions</text>
 
   <!-- root -->
 '''
     s += box(x0, y_mid - 4, w0, bh + 8, "#ede9fe", "#7c3aed", "1.4")
-    s += label(x0 + w0 // 2, y_mid + 10, "① Engram", "架构奠基", "2601.07372", bold=True)
+    s += label(x0 + w0 // 2, y_mid + 10, "① Engram", "Core design", "2601.07372", bold=True)
 
     papers = [
-        (ys[0], "② CXL Pooling", "多机内存池", "2603.10087", "#eff6ff", "#3b82f6"),
-        (ys[1], "③ Engram-Nine", "热层无碰撞实验", "2601.16531", "#ecfdf5", "#16a34a"),
-        (ys[2], "④ Tiny-Engram", "视觉模态", "2605.20309", "#fff7ed", "#ea580c"),
+        (ys[0], "② CXL Pooling", "Pooled memory", "2603.10087", "#eff6ff", "#3b82f6"),
+        (ys[1], "③ Engram-Nine", "Hot tier tests", "2601.16531", "#ecfdf5", "#16a34a"),
+        (ys[2], "④ Tiny-Engram", "Vision", "2605.20309", "#fff7ed", "#ea580c"),
     ]
     layers = [
-        (ys[0], "部署层", "SGLang + CXL Switch", "#f0fdf4", "#22c55e"),
-        (ys[1], "训练层", "碰撞 = 隐式正则", "#f8fafc", "#94a3b8"),
-        (ys[2], "应用层", "SD / DiT 概念注入", "#faf5ff", "#a78bfa"),
+        (ys[0], "Deployment", "SGLang + CXL Switch", "#f0fdf4", "#22c55e"),
+        (ys[1], "Training", "Collision effects", "#f8fafc", "#94a3b8"),
+        (ys[2], "Use cases", "SD / DiT concepts", "#faf5ff", "#a78bfa"),
     ]
 
     for y, t1, t2, t3, fill, stroke in papers:
@@ -87,7 +87,7 @@ def main() -> None:
         s += box(x2, y, w2, bh, fill, stroke)
         s += label(x2 + w2 // 2, y + 18, note, "", "")
 
-    s += f'''  <text x="{W // 2}" y="{H - 10}" class="s">奠基论文分出系统 / 训练 / 视觉三条线；虚线 = 各篇侧重层级</text>
+    s += f'''  <text x="{W // 2}" y="{H - 10}" class="s">Dashed links show the focus of each line of work</text>
 </svg>
 '''
     OUT.write_text(s, encoding="utf-8")

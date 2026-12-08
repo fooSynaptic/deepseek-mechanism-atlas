@@ -1,10 +1,3 @@
-# Engram SVG 生成器
+# Engram diagram generators
 
-输出目录：[docs/material/papers/engram/diagrams/](../../../docs/material/papers/engram/diagrams/)（**仅 `.svg`**）
-
-```bash
-python3 scripts/svg/engram/gen_engram_01d_svg.py
-python3 scripts/svg/check_svgs.py
-```
-
-辅助库：[reference/svg_math_helpers.py](reference/svg_math_helpers.py)
+Run `python3 scripts/svg/engram/gen_engram_01d_svg.py` to rebuild the multi-head hashing example. Check the output in the [diagram collection](../../../docs/material/papers/engram/diagrams/), then run `python3 scripts/svg/check_svgs.py`. The [math helpers](reference/svg_math_helpers.py) handle inline indices.

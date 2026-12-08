@@ -1067,7 +1067,7 @@ z
     </g>
    </g>
    <g id="text_15">
-    <!-- aux/CE: 0.95% → 3.28% -->
+    <!-- aux/CE: 0.95% &#x2192; 3.28% -->
     <g transform="translate(117.692896 12.118365) scale(0.12 -0.12)">
      <defs>
       <path id="DejaVuSans-3a" d="M 750 794 
@@ -1987,7 +1987,7 @@ z
     </g>
    </g>
    <g id="text_33">
-    <!-- max_frac: 0.957 → 0.217 -->
+    <!-- max_frac: 0.957 &#x2192; 0.217 -->
     <g transform="translate(476.859843 12.118365) scale(0.12 -0.12)">
      <use xlink:href="#DejaVuSans-6d"/>
      <use xlink:href="#DejaVuSans-61" x="97.412109"/>

@@ -11,10 +11,10 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 UNSAFE = re.compile(r"[₀₁₂₃₄₅₆₇₈₉Δαβ→–·≈×§]")
 
-# 手工精调、未接生成器的旧图：跳过布局启发式（仍做 XML / Markdown 校验）
+# Hand-positioned figures still need XML and Markdown validation.
 LEGACY_SKIP_LAYOUT: frozenset[str] = frozenset({"mla-forward-flow.svg"})
 
-IMG_SVG_RE = re.compile(r'<img[^>]+src="([^"]+\.svg)"', re.I)
+IMG_SVG_RE = re.compile(r'(?:<img[^>]+src="|!\[[^\]]*\]\()([^")]+\.svg)[")]', re.I)
 LINK_SVG_RE = re.compile(r"\]\(([^)]+\.svg)\)")
 
 FONT: dict[str, tuple[float, float]] = {
@@ -119,7 +119,7 @@ def _segment_crosses_rect_interior(
     rx: float, ry: float, rw: float, rh: float,
     pad: float = 4.0,
 ) -> bool:
-    """线段是否穿过矩形内部（非仅贴边连接）。"""
+    """Test whether the segment crosses the rectangle interior."""
     ix0, iy0, ix1, iy1 = rx + pad, ry + pad, rx + rw - pad, ry + rh - pad
     if ix1 <= ix0 or iy1 <= iy0:
         return False
@@ -143,7 +143,7 @@ def _segment_crosses_rect_interior(
 
 
 def check_svg_geometry(path: Path) -> list[str]:
-    """检测线段穿过图块、文字压在图块线上等几何遮挡。"""
+    """Detect intersections between lines, blocks and text."""
     root = ET.parse(path).getroot()
     rects = _rects(root, for_geometry=True)
     segs = _segments(root)
@@ -180,7 +180,7 @@ def check_svg_geometry(path: Path) -> list[str]:
                 ):
                     errs.append(f"text {t.text[:16]!r} overlaps rect#{j+1}")
             continue
-        # 中心在某 rect 内则跳过与其它 rect 的 bbox 交叉检查
+        # Skip checks against other boxes if the center lies inside a box.
 
     return errs
 
@@ -269,7 +269,7 @@ def check_svg_overlaps(path: Path) -> list[str]:
         for b in texts[i + 1 :]:
             if b.cls not in ("lb", "dt"):
                 continue
-            # 分列排版（双栏图）不判遮挡
+            # Ignore pairs in separate columns.
             if abs(a.x - b.x) > 150:
                 continue
             gap_key = (a.cls, b.cls)
@@ -332,7 +332,9 @@ def check_markdown_svg_refs(repo_root: Path | None = None) -> list[str]:
                 errs.append(
                     f"{md.relative_to(root)}: broken embed {ref} ({', '.join(struct)})"
                 )
-        for ref in LINK_SVG_RE.findall(body):
+        # Catalog rows link to standalone drawings. Check their targets above.
+        prose = "\n".join(line for line in body.splitlines() if not line.startswith("|"))
+        for ref in LINK_SVG_RE.findall(prose):
             resolved = _resolve_svg_ref(md, ref, root)
             if resolved and resolved not in img_resolved:
                 errs.append(

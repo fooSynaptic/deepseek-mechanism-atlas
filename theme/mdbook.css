@@ -14,3 +14,13 @@
 .katex {
   font-size: 1.09em;
 }
+
+/* Keep wide derivations scrollable without widening the reading column. */
+.content main .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35em 0;
+}
+.content main a {
+  overflow-wrap: anywhere;
+}

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""从 ESS 论文 PDF 裁剪 Fig.1–9 与 Table 1–2，输出到 docs/figures/ess/paper/。"""
+"""Extract ESS Figures 1–9 and Tables 1–2 into the paper directory."""
 from __future__ import annotations
 
 from pathlib import Path
 
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / \"svg\"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "svg"))
 from _paths import ESS  # noqa: E402
 
 import subprocess
@@ -21,13 +21,13 @@ PDF_URL = "https://arxiv.org/pdf/2512.10576.pdf"
 PDF_PATH = PAPER_DIR / "ess-2512.10576.pdf"
 DPI = 180
 
-# pdfimages 嵌入位图；fig-1 等可改用手动截图（见 install_screenshot.py）
+# Use pdfimages for embedded bitmaps or install manually cropped figures.
 EMBEDDED: dict[str, int] = {}
 
-# (page_1based, (x1, y1, x2, y2)) — 1530×1980 @ 180dpi；下边界避开图注后正文
+# One-based page and crop bounds at 180 dpi. Stop after the caption.
 CROPS: dict[str, tuple[int, tuple[int, int, int, int]]] = {
     "table-1.png": (2, (120, 175, 750, 435)),
-    "fig-2.png": (3, (115, 120, 1415, 535)),  # 含图注，不含 §2.2 正文
+    "fig-2.png": (3, (115, 120, 1415, 535)),  # Include the caption, stopping before section 2.2.
     "fig-3.png": (4, (115, 75, 1415, 1065)),
     "fig-4.png": (5, (115, 120, 1415, 665)),
     "fig-5.png": (5, (115, 700, 1415, 1280)),

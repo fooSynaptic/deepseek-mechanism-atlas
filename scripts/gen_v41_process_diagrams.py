@@ -103,22 +103,22 @@ def gen_ced() -> Path:
     L.extend(defs())
     L.append('<rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>')
 
-    L.append(f'<text x="36" y="32" class="title">{e("CED 推理过程：Prefill 半深备 KV · Decode 全深读投影")}</text>')
+    L.append(f'<text x="36" y="32" class="title">{e("CED inference: half-depth prefill and full-depth decoding")}</text>')
     L.append(
         f'<text x="36" y="52" class="subtitle">'
-        f'{e("40 层 = 因果 encoder(1–20) + decoder(21–40)；decoder 全局 KV 由 H₂₀ 经层相关投影得到")}</text>'
+        f'{e("The causal encoder spans layers 1–20. Decoder layers 21–40 project global KV from the final encoder state.")}</text>'
     )
 
     # Architecture spine (top)
     L.append('<rect x="28" y="68" width="1064" height="118" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>')
-    L.append(f'<text x="48" y="92" class="section-title">{e("网络骨架（一次前向的层分工）")}</text>')
+    L.append(f'<text x="48" y="92" class="section-title">{e("One forward pass")}</text>')
 
     # Encoder block
     L.append('<rect x="48" y="106" width="420" height="60" rx="8" fill="#fff" stroke="#60a5fa"/>')
     L.append('<rect x="48" y="106" width="420" height="22" rx="8" fill="#dbeafe"/>')
     L.append('<rect x="48" y="120" width="420" height="8" fill="#dbeafe"/>')
     L.append(f'<text x="258" y="122" text-anchor="middle" class="node-title" fill="#1d4ed8">{e("Causal Encoder · L1–L20")}</text>')
-    L.append(f'<text x="258" y="148" text-anchor="middle" class="node-text">{e("本层算 attention + SWA · 末层输出 H₂₀")}</text>')
+    L.append(f'<text x="258" y="148" text-anchor="middle" class="node-text">{e("Attention and SWA produce H20")}</text>')
 
     L.append('<line x1="468" y1="136" x2="508" y2="136" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-violet)"/>')
     L.append(f'<text x="488" y="124" text-anchor="middle" class="arrow-label" fill="#7c3aed">{e("H₂₀")}</text>')
@@ -127,7 +127,7 @@ def gen_ced() -> Path:
     L.append('<rect x="508" y="106" width="200" height="60" rx="8" fill="#fff" stroke="#c4b5fd"/>')
     L.append('<rect x="508" y="106" width="200" height="22" rx="8" fill="#ede9fe"/>')
     L.append('<rect x="508" y="120" width="200" height="8" fill="#ede9fe"/>')
-    L.append(f'<text x="608" y="122" text-anchor="middle" class="node-title" fill="#6d28d9">{e("层相关投影")}</text>')
+    L.append(f'<text x="608" y="122" text-anchor="middle" class="node-title" fill="#6d28d9">{e("Per-layer projection")}</text>')
     L.append(f'<text x="608" y="148" text-anchor="middle" class="mono">{e("Cₗ = H₂₀ Wₗ")}</text>')
 
     L.append('<line x1="708" y1="136" x2="748" y2="136" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)"/>')
@@ -137,21 +137,21 @@ def gen_ced() -> Path:
     L.append('<rect x="748" y="106" width="320" height="22" rx="8" fill="#ffedd5"/>')
     L.append('<rect x="748" y="120" width="320" height="8" fill="#ffedd5"/>')
     L.append(f'<text x="908" y="122" text-anchor="middle" class="node-title" fill="#9a3412">{e("Decoder · L21–L40")}</text>')
-    L.append(f'<text x="908" y="148" text-anchor="middle" class="node-text">{e("读投影全局 KV · 本层仍写 SWA")}</text>')
+    L.append(f'<text x="908" y="148" text-anchor="middle" class="node-text">{e("Read global KV, write local SWA")}</text>')
 
     # Prefill panel
     L.append('<rect x="28" y="204" width="520" height="500" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>')
     L.append('<rect x="44" y="218" width="88" height="26" rx="13" fill="#2563eb"/>')
     L.append(f'<text x="88" y="236" text-anchor="middle" class="badge-text">Prefill</text>')
-    L.append(f'<text x="146" y="236" class="section-title">{e("激活 ≈ 8B · 只跑前半网络备全局 KV")}</text>')
+    L.append(f'<text x="146" y="236" class="section-title">{e("8B active · Prepare global KV with the encoder")}</text>')
 
     py = 262
     steps_prefill = [
-        ("1", "输入 prompt 全序列", "工具回灌 / cache miss 触发的长 prefill"),
-        ("2", "Encoder L1–L20 前向", "每层：全局分支 + 本层 SWA KV"),
-        ("3", "取 H₂₀ → 投影填库", "为每个 decoder 层生成全局 KV（main / indexer）"),
-        ("4", "Decoder SWA Bounded Replay", "仅重放末 n_win token，近似重建 decoder SWA"),
-        ("5", "全局 KV 就绪，跳过 decoder 全深 prefill", "prompt 对 decoder 全局注意力几乎旁路"),
+        ("1", "Full prompt", "Long tool output or a cache miss"),
+        ("2", "Encoder layers 1–20", "Global attention and local SWA KV"),
+        ("3", "Project H20", "Build decoder main KV and indexer keys"),
+        ("4", "Decoder SWA Bounded Replay", "Replay the last n_win tokens to recover local KV"),
+        ("5", "Global KV ready", "Skip full decoder prefill"),
     ]
     for i, (num, title, body) in enumerate(steps_prefill):
         y = py + i * 78
@@ -173,14 +173,14 @@ def gen_ced() -> Path:
     L.append('<rect x="568" y="204" width="524" height="500" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>')
     L.append('<rect x="584" y="218" width="88" height="26" rx="13" fill="#ea580c"/>')
     L.append(f'<text x="628" y="236" text-anchor="middle" class="badge-text">Decode</text>')
-    L.append(f'<text x="686" y="236" class="section-title">{e("激活 ≈ 16B · 新 token 走全 40 层")}</text>')
+    L.append(f'<text x="686" y="236" class="section-title">{e("16B active · Each token runs all 40 layers")}</text>')
 
     steps_decode = [
-        ("1", "新生成 token 入网", "autoregressive；上下文已在全局 KV 库中"),
-        ("2", "Encoder L1–L20 更新", "追加本 token 的 encoder 侧 KV / SWA"),
-        ("3", "H₂₀ 再投影（或增量写）", "decoder 全局 KV 继续由 encoder 末隐状态驱动"),
-        ("4", "Decoder L21–L40 读库", "全局注意力读投影 KV；本层算 Q + SWA"),
-        ("5", "产出 logits / 下一 token", "相对 prefill：深度翻倍，但序列长 = 1"),
+        ("1", "New token", "Read the cached prefix"),
+        ("2", "Update layers 1–20", "Append encoder KV and SWA"),
+        ("3", "Project the new H20", "Update the global decoder cache"),
+        ("4", "Read at layers 21–40", "Read global KV and compute local Q and SWA"),
+        ("5", "Logits and next token", "Twice the depth for a single new token"),
     ]
     for i, (num, title, body) in enumerate(steps_decode):
         y = py + i * 78
@@ -202,7 +202,7 @@ def gen_ced() -> Path:
     L.append('<rect x="28" y="720" width="1064" height="42" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>')
     L.append(
         f'<text x="560" y="746" text-anchor="middle" class="node-text">'
-        f'{e("官方口径：序列 ≫ n_win 时 prefill 复杂度约 O(L) → O(L/2)；agent 输入重场景专门受益")}</text>'
+        f'{e("For prompts much longer than the local window, prefill approaches half the layer work. Input-heavy agents benefit most.")}</text>'
     )
 
     L.append("</svg>")
@@ -210,7 +210,7 @@ def gen_ced() -> Path:
 
 
 def gen_csa2() -> Path:
-    W, H = 1180, 860
+    W, H = 1236, 860
     L: list[str] = []
     L.append('<?xml version="1.0" encoding="UTF-8"?>')
     L.append(
@@ -220,22 +220,22 @@ def gen_csa2() -> Path:
     L.extend(defs())
     L.append('<rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>')
 
-    L.append(f'<text x="36" y="32" class="title">{e("CSA2 推理过程：三模式装配 + 解码侧候选池")}</text>')
+    L.append(f'<text x="36" y="32" class="title">{e("CSA2 inference: three modes and a decoder candidate pool")}</text>')
     L.append(
         f'<text x="36" y="52" class="subtitle">'
-        f'{e("每层仍算 main Q 与 SWA KV；差别只在 main KV / indexer K / Top-K 从哪来")}</text>'
+        f'{e("Every layer computes main Q and SWA KV. The modes differ in the source of main KV, indexer keys and the selection.")}</text>'
     )
 
     # Shared core assembly
     L.append('<rect x="28" y="68" width="1124" height="100" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>')
-    L.append(f'<text x="48" y="92" class="section-title">{e("单层 Core Attention 装配（三种模式共用）")}</text>')
+    L.append(f'<text x="48" y="92" class="section-title">{e("Inputs to core attention in all three modes")}</text>')
 
     boxes = [
-        (48, "main Q", "本层 hidden 投影"),
-        (268, "选中 main KV", "Top-K 稀疏条目"),
-        (508, "本层 SWA KV", "窗口内精确局部"),
+        (48, "main Q", "Local projection"),
+        (268, "Selected main KV", "Top-k entries"),
+        (508, "Local SWA KV", "Exact recent history"),
         (748, "Attention Out", "Q × (KV ∪ SWA)"),
-        (968, "FFN / MoE", "写回残差流"),
+        (968, "FFN / MoE", "Residual update"),
     ]
     for i, (x, title, body) in enumerate(boxes):
         L.append(f'<rect x="{x}" y="108" width="200" height="44" rx="8" fill="#fff" stroke="#4ade80"/>')
@@ -260,13 +260,13 @@ def gen_csa2() -> Path:
             "band": "#dbeafe",
             "title_fill": "#1d4ed8",
             "arrow": "arrow-blue",
-            "subtitle": "算全新全局状态",
+            "subtitle": "Build global state",
             "steps": [
-                ("算 main KV", "本层压缩 / 写入全局 cache"),
-                ("算 indexer Q", "本层 query 打分向量"),
-                ("indexer K ← main KV", "由 main KV 投影得到"),
-                ("全长（或压缩序列）打分", "产出新 Top-K"),
-                ("装配 Core Attention", "Q + Top-K KV + SWA"),
+                ("Compute main KV", "Compress and cache"),
+                ("Compute indexer Q", "Layer scoring query"),
+                ("indexer K ← main KV", "Project main KV"),
+                ("Score history", "New top-k"),
+                ("Run core attention", "Q + Top-K KV + SWA"),
             ],
         },
         {
@@ -279,13 +279,13 @@ def gen_csa2() -> Path:
             "band": "#ede9fe",
             "title_fill": "#6d28d9",
             "arrow": "arrow-violet",
-            "subtitle": "复用 KV · 重打分",
+            "subtitle": "Reuse KV, rescore",
             "steps": [
-                ("读最近 Full 的 main KV", "与对应 indexer K 一并复用"),
-                ("算本层 indexer Q", "层间选择可变化"),
-                ("在复用 K 上再打分", "decoder 深层限候选池，见下"),
-                ("产出本层新 Top-K", "main KV 仍共享"),
-                ("装配 Core Attention", "Q + 新 Top-K + SWA"),
+                ("Last Full layer KV", "Reuse indexer keys too"),
+                ("New indexer Q", "Layer-specific selection"),
+                ("Rescore shared keys", "Decoder pool below"),
+                ("New local top-k", "Shared main KV"),
+                ("Run core attention", "Q + new top-k + SWA"),
             ],
         },
         {
@@ -298,13 +298,13 @@ def gen_csa2() -> Path:
             "band": "#ffedd5",
             "title_fill": "#9a3412",
             "arrow": "arrow-orange",
-            "subtitle": "KV + Top-K 全复用",
+            "subtitle": "Reuse KV and top-k",
             "steps": [
-                ("读最近可用 main KV", "来自上游 Full / Reindex"),
-                ("直接取已有 Top-K", "本层 indexer 不参与"),
-                ("本层仍算 main Q", "查询向量层内独立"),
-                ("本层仍写 SWA KV", "局部窗口层内独立"),
-                ("装配 Core Attention", "最少 kernel（decode ~11）"),
+                ("Read shared KV", "From Full or Reindex"),
+                ("Read prior top-k", "Skip the indexer"),
+                ("Compute main Q", "Layer-specific query"),
+                ("Write SWA KV", "Layer-specific window"),
+                ("Run core attention", "About 11 decode kernels"),
             ],
         },
     ]
@@ -346,14 +346,14 @@ def gen_csa2() -> Path:
     L.append('<rect x="28" y="566" width="1124" height="226" rx="10" fill="#ecfeff" stroke="#67e8f9" stroke-width="1.5"/>')
     L.append('<rect x="44" y="580" width="210" height="26" rx="13" fill="#0891b2"/>')
     L.append(f'<text x="149" y="598" text-anchor="middle" class="badge-text">Hierarchical Sparse Indexer</text>')
-    L.append(f'<text x="268" y="598" class="section-title">{e("仅 CED decoder · 深层 indexer 与全长解耦")}</text>')
+    L.append(f'<text x="268" y="598" class="section-title">{e("CED decoder: a bounded search for later layers")}</text>')
 
     hier = [
-        (48, "① Decoder 首个 Full", "对可见上下文打分\n取 Top-512"),
-        (280, "② 块级候选", "每 8 token 一块\n块分 = 块内 max score"),
-        (512, "③ 候选池", "Top-2048 块\n≈ 16,384 位置"),
-        (744, "④ 后续 Reindex", "只在池内再打分\n取本层 Top-512"),
-        (976, "⑤ Reuse 层", "直接用上游 Top-K\n不再扩大搜索域"),
+        (48, "1. First Full layer", "Score visible context\nKeep top 512"),
+        (280, "2. Form blocks", "8 tokens per block\nTake the max score"),
+        (512, "3. Candidate pool", "Top 2,048 blocks\nAbout 16,384 positions"),
+        (744, "4. Later Reindex", "Rescore the pool\nKeep top 512"),
+        (976, "5. Reuse", "Read prior top-k\nNo wider search"),
     ]
     for i, (x, title, body) in enumerate(hier):
         lines = body.split("\n")
@@ -368,14 +368,14 @@ def gen_csa2() -> Path:
             L.append(f'<text x="{x + 106}" y="696" text-anchor="middle" class="node-text">{e(lines[1])}</text>')
         if i < len(hier) - 1:
             L.append(
-                f'<line x1="{x + 212}" y1="672" x2="{x + 280}" y2="672" stroke="#0891b2"'
+                f'<line x1="{x + 212}" y1="672" x2="{x + 230}" y2="672" stroke="#0891b2"'
                 ' stroke-width="1.6" marker-end="url(#arrow-teal)"/>'
             )
 
     L.append('<rect x="48" y="740" width="1084" height="36" rx="8" fill="#fff" stroke="#a5f3fc"/>')
     L.append(
         f'<text x="590" y="762" text-anchor="middle" class="node-text">'
-        f'{e("效果：深层 indexer 每 query 代价与上下文长度解耦（固定候选池）· 再叠 FP4 main KV → ≈ 890 B/token")}</text>'
+        f'{e("A fixed pool limits later indexer work per query. With FP4 main KV, global storage falls to about 890 bytes per token.")}</text>'
     )
 
     L.append("</svg>")
@@ -395,46 +395,46 @@ def gen_kv_types_core_attention() -> Path:
     L.extend(defs())
     L.append('<rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>')
 
-    L.append(f'<text x="36" y="32" class="title">{e("异构 KV：单层 Core Attention 里谁被读、谁只负责选块")}</text>')
+    L.append(f'<text x="36" y="32" class="title">{e("Heterogeneous KV: attention inputs and block selection")}</text>')
     L.append(
         f'<text x="36" y="52" class="subtitle">'
-        f'{e("同一 main Q 并行读两路记忆 — 全局压缩稀疏（main KV）+ 局部精确（SWA）；V4.1 全局侧为 CSA2 main KV")}</text>'
+        f'{e("One main query reads sparse global memory and an exact local window. V4.1 uses CSA2 for the global branch.")}</text>'
     )
 
     # --- Sequence axis ---
     L.append('<rect x="28" y="68" width="1104" height="118" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>')
-    L.append(f'<text x="48" y="90" class="section-title">{e("沿时间轴：历史 token 如何变成两类可被读的对象")}</text>')
+    L.append(f'<text x="48" y="90" class="section-title">{e("Two views of the same token history")}</text>')
 
     ax_y, ax_h = 102, 36
     L.append(f'<rect x="48" y="{ax_y}" width="620" height="{ax_h}" rx="6" fill="#dbeafe" stroke="#60a5fa"/>')
     L.append(
         f'<text x="358" y="{ax_y + 22}" text-anchor="middle" class="node-text">'
-        f'{e("远距历史 → 压成 main KV entry（V4：CSA 4:1 / HCA 128:1 · V4.1：CSA2 + FP4）")}</text>'
+        f'{e("Older tokens become main KV entries. V4 uses CSA 4:1 or HCA 128:1. V4.1 uses CSA2 and FP4.")}</text>'
     )
     L.append(f'<rect x="680" y="{ax_y}" width="300" height="{ax_h}" rx="6" fill="#ffedd5" stroke="#fb923c"/>')
     L.append(
         f'<text x="830" y="{ax_y + 22}" text-anchor="middle" class="node-text">'
-        f'{e("最近 n_win token → 每 token 一条 SWA K/V（不压缩）")}</text>'
+        f'{e("Last n_win tokens: one exact SWA entry per token")}</text>'
     )
     L.append(f'<rect x="992" y="{ax_y}" width="120" height="{ax_h}" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>')
     L.append(
-        f'<text x="1052" y="{ax_y + 22}" text-anchor="middle" class="node-text">{e("当前 token")}</text>'
+        f'<text x="1052" y="{ax_y + 22}" text-anchor="middle" class="node-text">{e("Query token")}</text>'
     )
     L.append(
         f'<text x="580" y="168" text-anchor="middle" class="node-text">'
-        f'{e("Tail：未凑满压缩块的尾巴先暂存，凑满后再进 main KV（V4 专名；V4.1 同理逻辑）")}</text>'
+        f'{e("The tail holds an incomplete group until the compressor can write a full main KV entry.")}</text>'
     )
 
     # --- Core attention flow (tall enough for merge box) ---
     L.append('<rect x="28" y="198" width="1104" height="390" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>')
-    L.append(f'<text x="48" y="222" class="section-title">{e("单层推理：main Q 分两路，最后在 Core Attention 合并")}</text>')
+    L.append(f'<text x="48" y="222" class="section-title">{e("One layer: two reads, one attention output")}</text>')
 
     # main Q source
     L.append('<rect x="480" y="238" width="200" height="48" rx="8" fill="#f5f3ff" stroke="#a78bfa"/>')
     L.append('<rect x="480" y="238" width="200" height="20" rx="8" fill="#ede9fe"/>')
     L.append('<rect x="480" y="250" width="200" height="8" fill="#ede9fe"/>')
     L.append(
-        f'<text x="580" y="252" text-anchor="middle" class="node-title" fill="#6d28d9">{e("本层 hidden")}</text>'
+        f'<text x="580" y="252" text-anchor="middle" class="node-title" fill="#6d28d9">{e("Layer state")}</text>'
     )
     L.append(f'<text x="580" y="274" text-anchor="middle" class="mono">{e("→ main Q")}</text>')
     L.append(
@@ -455,13 +455,13 @@ def gen_kv_types_core_attention() -> Path:
 
     # Global branch panel
     L.append('<rect x="48" y="318" width="520" height="180" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>')
-    L.append(f'<text x="68" y="340" class="section-title" fill="#1d4ed8">{e("全局 · 稀疏（main 分支）")}</text>')
+    L.append(f'<text x="68" y="340" class="section-title" fill="#1d4ed8">{e("Global sparse branch")}</text>')
 
     card = [
-        (68, 352, 220, 52, "main KV", "压缩后的全局 K/V 条目", "#dbeafe", "#1d4ed8"),
-        (308, 352, 220, 52, "indexer K", "由 main KV 投影（CSA2）", "#dbeafe", "#1d4ed8"),
-        (68, 414, 220, 52, "indexer Q", "本层打分 query", "#dbeafe", "#1d4ed8"),
-        (308, 414, 220, 52, "Top-K 索引", "选哪些 main entry 参与", "#dbeafe", "#1d4ed8"),
+        (68, 352, 220, 52, "main KV", "Compressed global KV", "#dbeafe", "#1d4ed8"),
+        (308, 352, 220, 52, "indexer K", "From main KV in CSA2", "#dbeafe", "#1d4ed8"),
+        (68, 414, 220, 52, "indexer Q", "Layer scoring query", "#dbeafe", "#1d4ed8"),
+        (308, 414, 220, 52, "Top-k indices", "Select main entries", "#dbeafe", "#1d4ed8"),
     ]
     for x, y, w, h, title, body, band, tf in card:
         L.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#fff" stroke="#60a5fa"/>')
@@ -475,12 +475,12 @@ def gen_kv_types_core_attention() -> Path:
     )
     L.append('<rect x="188" y="482" width="200" height="28" rx="8" fill="#2563eb"/>')
     L.append(
-        f'<text x="288" y="500" text-anchor="middle" class="badge-text">{e("main Q × 选中 main KV")}</text>'
+        f'<text x="288" y="500" text-anchor="middle" class="badge-text">{e("Main Q × selected KV")}</text>'
     )
 
     # SWA branch panel
     L.append('<rect x="592" y="318" width="520" height="180" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>')
-    L.append(f'<text x="612" y="340" class="section-title" fill="#9a3412">{e("局部 · SWA（单独一路）")}</text>')
+    L.append(f'<text x="612" y="340" class="section-title" fill="#9a3412">{e("Local SWA branch")}</text>')
 
     L.append('<rect x="632" y="356" width="440" height="70" rx="8" fill="#fff" stroke="#fb923c"/>')
     L.append('<rect x="632" y="356" width="440" height="22" rx="8" fill="#ffedd5"/>')
@@ -490,15 +490,15 @@ def gen_kv_types_core_attention() -> Path:
     )
     L.append(
         f'<text x="852" y="396" text-anchor="middle" class="node-text">'
-        f'{e("本层、窗口内、每 token 精确 K/V · 与 main 分池（State）")}</text>'
+        f'{e("Exact per-token KV in a separate local pool")}</text>'
     )
     L.append(
         f'<text x="852" y="414" text-anchor="middle" class="node-text">'
-        f'{e("不参与 Top-K；也不压成 4:1 / 128:1 entry")}</text>'
+        f'{e("No top-k selection or block compression")}</text>'
     )
     L.append('<rect x="692" y="440" width="320" height="28" rx="8" fill="#ea580c"/>')
     L.append(
-        f'<text x="852" y="458" text-anchor="middle" class="badge-text">{e("main Q × SWA KV（dense 局部）")}</text>'
+        f'<text x="852" y="458" text-anchor="middle" class="badge-text">{e("Main Q × all local KV")}</text>'
     )
 
     # Merge (inside middle panel)
@@ -510,22 +510,22 @@ def gen_kv_types_core_attention() -> Path:
     )
     L.append('<rect x="460" y="530" width="240" height="44" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>')
     L.append(
-        f'<text x="580" y="550" text-anchor="middle" class="node-title" fill="#047857">{e("Core Attention 输出")}</text>'
+        f'<text x="580" y="550" text-anchor="middle" class="node-title" fill="#047857">{e("Core attention output")}</text>'
     )
     L.append(
-        f'<text x="580" y="566" text-anchor="middle" class="node-text">{e("两路加权和 → 本层 attention 结果")}</text>'
+        f'<text x="580" y="566" text-anchor="middle" class="node-text">{e("Weighted sum of both branches")}</text>'
     )
 
     # --- Role cards ---
     L.append('<rect x="28" y="604" width="1104" height="118" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>')
-    L.append(f'<text x="48" y="628" class="section-title">{e("各对象职责（易混点）")}</text>')
+    L.append(f'<text x="48" y="628" class="section-title">{e("Roles and lifetimes")}</text>')
 
     roles = [
-        (48, "main KV", "被 attend 的全局记忆", "压缩 · 可 FP4 · 长驻 HBM/SSD"),
-        (248, "indexer K", "打分用的键", "CSA2：由 main KV 投影"),
-        (448, "Top-K", "稀疏索引", "告诉 Q 读哪几条 main entry"),
-        (648, "SWA KV", "被 attend 的局部记忆", "精确 · 短 TTL · V4.1 多不持久化 SSD"),
-        (848, "indexer Q", "本层打分 query", "Full/Reindex 才算；Reuse 可跳过"),
+        (48, "main KV", "Global memory", "Compressed, FP4, HBM or SSD"),
+        (248, "indexer K", "Scoring keys", "CSA2 projects main KV"),
+        (448, "Top-K", "Sparse indices", "Which main entries to read"),
+        (648, "SWA KV", "Local memory", "Exact, short-lived, rarely on SSD"),
+        (848, "indexer Q", "Layer scoring query", "Full and Reindex only"),
     ]
     for x, title, line1, line2 in roles:
         L.append(f'<rect x="{x}" y="640" width="188" height="68" rx="8" fill="#fff" stroke="#cbd5e1"/>')
@@ -535,18 +535,18 @@ def gen_kv_types_core_attention() -> Path:
 
     # Why SWA strip
     L.append('<rect x="28" y="738" width="1104" height="118" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>')
-    L.append(f'<text x="48" y="762" class="section-title" fill="#9a3412">{e("为何单独要 SWA？")}</text>')
+    L.append(f'<text x="48" y="762" class="section-title" fill="#9a3412">{e("Why keep a local window?")}</text>')
     L.append(
         f'<text x="48" y="786" class="node-text">'
-        f'{e("① 块压缩会丢 token 级细节，最近邻域对语法 / 指代 / 工具格式极敏感")}</text>'
+        f'{e("1. Compression loses detail. Nearby tokens carry syntax, references and tool-call formatting.")}</text>'
     )
     L.append(
         f'<text x="48" y="806" class="node-text">'
-        f'{e("② 远距用 main KV + Top-K 省算力与显存；近距用 SWA 保精度 — 互补，不能互相替代")}</text>'
+        f'{e("2. Sparse global reads reduce work and memory. Exact local reads preserve recent detail.")}</text>'
     )
     L.append(
         f'<text x="48" y="826" class="node-text">'
-        f'{e("③ 生命周期不同：全局 main 可 prefix 共享 + 落盘；SWA 短窗口、层内 state，V4.1 用 Bounded Replay 近似重建")}</text>'
+        f'{e("3. Global KV can be shared and saved. V4.1 uses bounded replay to restore the short-lived window.")}</text>'
     )
 
     L.append("</svg>")

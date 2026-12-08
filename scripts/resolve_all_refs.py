@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""迭代修复仓内全部 Markdown 本地链接直至零断链。"""
+"""Iterate over local Markdown links until they resolve."""
 from __future__ import annotations
 
 import os
@@ -7,10 +7,10 @@ import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-BOOK = REPO / "《ds-技术报告》"
+BOOK = REPO / "book"
 LINK_RE = re.compile(r"(\[[^\]]*\]\()([^)#]+)((?:#[^)]*)?\))")
 IMG_RE = re.compile(r'(<img[^>]+src=["\'])([^"\']+)(["\'])')
-SKIP_HREF = {"embeddings", "key", "query", "节点文档", "链接"}
+SKIP_HREF = {"embeddings", "key", "query", "note", "link"}
 
 
 def repo_targets(href: str) -> list[Path]:
@@ -30,12 +30,12 @@ def repo_targets(href: str) -> list[Path]:
         out.append(REPO / c)
         for p in prefixes:
             out.append(REPO / p / c.removeprefix(p))
-    # 兼容历史链接中的仓名前缀
+    # Recognize older repository names.
     for prefix in ("deepseek-mechanism-atlas/", "deepseek-everything/", "deepseek-ai/"):
         if prefix in norm:
             out.append(REPO / norm.split(prefix, 1)[1])
-    if "《ds-技术报告》/" in norm:
-        out.append(BOOK / norm.split("《ds-技术报告》/", 1)[1])
+    if "book/" in norm:
+        out.append(BOOK / norm.split("book/", 1)[1])
     return out
 
 
@@ -132,7 +132,7 @@ def main() -> None:
     for _ in range(5):
         total = 0
         for md in REPO.rglob("*.md"):
-            if "《ds-技术报告》" in str(md):
+            if "book" in str(md):
                 continue
             total += patch_file(md)
         print(f"pass fixed={total}")
@@ -141,7 +141,7 @@ def main() -> None:
 
     all_broken: list[tuple[str, str]] = []
     for md in REPO.rglob("*.md"):
-        if "《ds-技术报告》" in str(md):
+        if "book" in str(md):
             continue
         for h in broken(md):
             all_broken.append((str(md.relative_to(REPO)), h))

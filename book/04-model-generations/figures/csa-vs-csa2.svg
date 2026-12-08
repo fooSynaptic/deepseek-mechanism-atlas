@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" font-family="PingFang SC,Microsoft YaHei,Helvetica Neue,Arial,sans-serif" width="1080" height="620">
+<defs>
+  <style>
+    .title { font-size: 20px; font-weight: 700; fill: #1a1a2e; }
+    .subtitle { font-size: 12px; fill: #64748b; }
+    .badge-text { font-size: 11px; font-weight: 600; fill: #fff; }
+    .node-title { font-size: 13px; font-weight: 600; fill: #1e293b; }
+    .node-text { font-size: 11.5px; fill: #475569; }
+    .mono { font-family: Consolas,Menlo,monospace; font-size: 11px; fill: #334155; }
+    .section-title { font-size: 14px; font-weight: 700; fill: #1e293b; }
+    .arrow-label { font-size: 11px; font-weight: 600; fill: #7c3aed; }
+  </style>
+  <marker id="arrow-violet" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,4 L0,8 Z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arrow-blue" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,4 L0,8 Z" fill="#3b82f6"/>
+  </marker>
+  <marker id="arrow-orange" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,4 L0,8 Z" fill="#ea580c"/>
+  </marker>
+</defs>
+<rect width="1080" height="620" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="40" y="34" class="title">From CSA to CSA2</text>
+<text x="40" y="54" class="subtitle">V4 runs a full CSA path per layer. V4.1 shares state across layers and bounds the decoder search.</text>
+<rect x="28" y="72" width="470" height="470" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="44" y="86" width="72" height="26" rx="13" fill="#2563eb"/>
+<text x="80" y="104" text-anchor="middle" class="badge-text">CSA</text>
+<text x="130" y="104" class="section-title">V4 &#xB7; Compressed Sparse Attention</text>
+<rect x="48" y="128" width="430" height="56" rx="8" fill="#fff" stroke="#60a5fa"/>
+<rect x="48" y="128" width="430" height="22" rx="8" fill="#dbeafe"/>
+<rect x="48" y="142" width="430" height="8" fill="#dbeafe"/>
+<text x="263" y="144" text-anchor="middle" class="node-title" fill="#1d4ed8">Independent layers</text>
+<text x="263" y="170" text-anchor="middle" class="node-text">Local main KV and indexer</text>
+<line x1="263" y1="184" x2="263" y2="198" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="48" y="198" width="430" height="56" rx="8" fill="#fff" stroke="#60a5fa"/>
+<rect x="48" y="198" width="430" height="22" rx="8" fill="#dbeafe"/>
+<rect x="48" y="212" width="430" height="8" fill="#dbeafe"/>
+<text x="263" y="214" text-anchor="middle" class="node-title" fill="#1d4ed8">Sequence compression</text>
+<text x="263" y="240" text-anchor="middle" class="node-text">m = 4 &#xB7; overlap + abs PE</text>
+<line x1="263" y1="254" x2="263" y2="268" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="48" y="268" width="430" height="56" rx="8" fill="#fff" stroke="#60a5fa"/>
+<rect x="48" y="268" width="430" height="22" rx="8" fill="#dbeafe"/>
+<rect x="48" y="282" width="430" height="8" fill="#dbeafe"/>
+<text x="263" y="284" text-anchor="middle" class="node-title" fill="#1d4ed8">Indexer K</text>
+<text x="263" y="310" text-anchor="middle" class="node-text">Separate hidden-state path</text>
+<line x1="263" y1="324" x2="263" y2="338" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="48" y="338" width="430" height="56" rx="8" fill="#fff" stroke="#60a5fa"/>
+<rect x="48" y="338" width="430" height="22" rx="8" fill="#dbeafe"/>
+<rect x="48" y="352" width="430" height="8" fill="#dbeafe"/>
+<text x="263" y="354" text-anchor="middle" class="node-title" fill="#1d4ed8">Top-K + Core</text>
+<text x="263" y="380" text-anchor="middle" class="node-text">Selected KV + local SWA</text>
+<line x1="263" y1="394" x2="263" y2="408" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<rect x="48" y="408" width="430" height="56" rx="8" fill="#fff" stroke="#60a5fa"/>
+<rect x="48" y="408" width="430" height="22" rx="8" fill="#dbeafe"/>
+<rect x="48" y="422" width="430" height="8" fill="#dbeafe"/>
+<text x="263" y="424" text-anchor="middle" class="node-title" fill="#1d4ed8">Companion layer</text>
+<text x="263" y="450" text-anchor="middle" class="node-text">HCA 128:1 dense &#xB7; SWA</text>
+<line x1="510" y1="300" x2="560" y2="300" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow-violet)"/>
+<text x="535" y="284" text-anchor="middle" class="arrow-label">V4.1</text>
+<rect x="572" y="72" width="480" height="470" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+<rect x="588" y="86" width="84" height="26" rx="13" fill="#ea580c"/>
+<text x="630" y="104" text-anchor="middle" class="badge-text">CSA2</text>
+<text x="686" y="104" class="section-title">V4.1 &#xB7; Three modes and a hierarchical indexer</text>
+<rect x="592" y="128" width="140" height="70" rx="8" fill="#fff" stroke="#fb923c"/>
+<rect x="592" y="128" width="140" height="24" rx="8" fill="#ffedd5"/>
+<rect x="592" y="144" width="140" height="8" fill="#ffedd5"/>
+<text x="662" y="146" text-anchor="middle" class="mono">Full</text>
+<text x="662" y="176" text-anchor="middle" class="node-text">New KV and top-k</text>
+<rect x="742" y="128" width="140" height="70" rx="8" fill="#fff" stroke="#fb923c"/>
+<rect x="742" y="128" width="140" height="24" rx="8" fill="#fed7aa"/>
+<rect x="742" y="144" width="140" height="8" fill="#fed7aa"/>
+<text x="812" y="146" text-anchor="middle" class="mono">Reindex</text>
+<text x="812" y="176" text-anchor="middle" class="node-text">Reuse KV, rescore</text>
+<rect x="892" y="128" width="140" height="70" rx="8" fill="#fff" stroke="#fb923c"/>
+<rect x="892" y="128" width="140" height="24" rx="8" fill="#fdba74"/>
+<rect x="892" y="144" width="140" height="8" fill="#fdba74"/>
+<text x="962" y="146" text-anchor="middle" class="mono">Reuse</text>
+<text x="962" y="176" text-anchor="middle" class="node-text">Reuse KV and top-k</text>
+<line x1="812" y1="198" x2="812" y2="218" stroke="#ea580c" stroke-width="1.6" marker-end="url(#arrow-orange)"/>
+<rect x="592" y="222" width="440" height="56" rx="8" fill="#fff" stroke="#fb923c"/>
+<rect x="592" y="222" width="440" height="22" rx="8" fill="#ffedd5"/>
+<rect x="592" y="236" width="440" height="8" fill="#ffedd5"/>
+<text x="812" y="238" text-anchor="middle" class="node-title" fill="#9a3412">Simpler compression</text>
+<text x="812" y="264" text-anchor="middle" class="node-text">Disjoint blocks and keys projected from main KV</text>
+<line x1="812" y1="278" x2="812" y2="292" stroke="#ea580c" stroke-width="1.6" marker-end="url(#arrow-orange)"/>
+<rect x="592" y="292" width="440" height="56" rx="8" fill="#fff" stroke="#fb923c"/>
+<rect x="592" y="292" width="440" height="22" rx="8" fill="#ffedd5"/>
+<rect x="592" y="306" width="440" height="8" fill="#ffedd5"/>
+<text x="812" y="308" text-anchor="middle" class="node-title" fill="#9a3412">Cross-layer reuse</text>
+<text x="812" y="334" text-anchor="middle" class="node-text">Share main KV, indexer keys or top-k</text>
+<line x1="812" y1="348" x2="812" y2="362" stroke="#ea580c" stroke-width="1.6" marker-end="url(#arrow-orange)"/>
+<rect x="592" y="362" width="440" height="56" rx="8" fill="#fff" stroke="#fb923c"/>
+<rect x="592" y="362" width="440" height="22" rx="8" fill="#ffedd5"/>
+<rect x="592" y="376" width="440" height="8" fill="#ffedd5"/>
+<text x="812" y="378" text-anchor="middle" class="node-title" fill="#9a3412">Hierarchical Sparse Indexer</text>
+<text x="812" y="404" text-anchor="middle" class="node-text">Later decoder layers rescore the Full layer pool</text>
+<line x1="812" y1="418" x2="812" y2="432" stroke="#ea580c" stroke-width="1.6" marker-end="url(#arrow-orange)"/>
+<rect x="592" y="432" width="440" height="56" rx="8" fill="#fff" stroke="#fb923c"/>
+<rect x="592" y="432" width="440" height="22" rx="8" fill="#ffedd5"/>
+<rect x="592" y="446" width="440" height="8" fill="#ffedd5"/>
+<text x="812" y="448" text-anchor="middle" class="node-title" fill="#9a3412">With FP4</text>
+<text x="812" y="474" text-anchor="middle" class="node-text">Reported global KV: about 890 B/token</text>
+<rect x="28" y="556" width="1024" height="44" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+<text x="540" y="584" text-anchor="middle" class="node-text">CSA2 reduces entry size, sequence length and storage across layers. A decoder pool limits indexer work.</text>
+</svg>

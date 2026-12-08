@@ -83,29 +83,29 @@ def _outhead(cx: int, cy: int) -> str:
 
 def gen() -> None:
     s = ""
-    s += plain(W // 2, 22, "MTP draft 计算链：串行、非一次性；链深度递增", cls="t", anchor="middle")
+    s += plain(W // 2, 22, "MTP · a chain of dependent predictions", cls="t", anchor="middle")
     s += math_line(
         W // 2,
         40,
         [
-            '<tspan class="sn">K 次预测共用 1 个 OutHead；第 </tspan>',
+            '<tspan class="sn">K drafts share one head. Step </tspan>',
             t_var("k", "", italic=True),
-            '<tspan class="sn"> 步多融 1 个 </tspan>',
+            '<tspan class="sn">  adds one </tspan>',
             t_emb("t+k"),
-            '<tspan class="sn">，路径经过 </tspan>',
+            '<tspan class="sn"> through </tspan>',
             t_var("k", "", italic=True),
-            '<tspan class="sn"> 个 Fusion+TRM</tspan>',
+            '<tspan class="sn">  fusion blocks</tspan>',
         ],
         cls="s",
     )
 
-    s += phase(24, PANEL_Y, 872, PANEL_H, "细节计算图（位置 t；推理 draft 时 xt+k 为上一步 propose）")
+    s += phase(24, PANEL_Y, 872, PANEL_H, "Position t · a draft uses the previous proposal as input")
 
     # Row labels: chain depth
     depths = [
-        (0, "链深度 0", "0 个中间 Emb"),
-        (1, "链深度 1", "1 个 Emb"),
-        (2, "链深度 2", "2 个 Emb"),
+        (0, "Depth 0", "No extra lookup"),
+        (1, "Depth 1", "1 embedding"),
+        (2, "Depth 2", "2 embeddings"),
     ]
     ys = [118, 228, 338]
     for (d, title, note), y in zip(depths, ys):
@@ -139,7 +139,7 @@ def gen() -> None:
     s += line(330, y1 - 20, 330, y1 - 50, "arr-d")
     s += line(330, y1 - 50, 500, y1 - 50, "arr-d")
     s += line(500, y1 - 50, 500, y0 + 22, "arr-d")
-    s += plain(415, y1 - 58, "复用上一步 propose 的 token embed", cls="depth", anchor="middle")
+    s += plain(415, y1 - 58, "Embed the previous proposal", cls="depth", anchor="middle")
 
     # vertical chain link h^(0) down from row0
     s += line(220, y0 + 22, 220, y1 - 22, "arr-d")
@@ -168,7 +168,7 @@ def gen() -> None:
     # shared OutHead annotation
     s += box(680, 88, 160, 36, HEAD_FILL, HEAD_STROKE)
     s += plain(760, 102, "OutHead (shared)", cls="lb", anchor="middle")
-    s += plain(760, 116, "不是 K 个独立 LM 头", cls="depth", anchor="middle")
+    s += plain(760, 116, "One shared head", cls="depth", anchor="middle")
     for y in ys:
         s += line(760, 124, 710, y, "arr-d")
 
@@ -177,21 +177,21 @@ def gen() -> None:
     s += plain(
         W // 2,
         note_y1,
-        "NOT 一次性 K 路并行 softmax；每多猜 1 个 token = 多 1 步 Fusion+TRM + 多 1 次 Emb 注入",
+        "Each extra proposal needs another fusion step and one more token embedding",
         cls="st",
         anchor="middle",
     )
     s += (
         f'<text x="{W // 2}" y="{note_y2}" class="m" text-anchor="middle" font-size="10px">'
-        f"<tspan>第 </tspan>{t_var('k', '', italic=False)}"
-        f"<tspan> 个 MTP 步预测 </tspan>{t_var('x', 't+k+1')}"
+        f"<tspan>Step</tspan>{t_var('k', '', italic=False)}"
+        f"<tspan>  predicts </tspan>{t_var('x', 't+k+1')}"
         f"<tspan>；TRM</tspan>"
         f'<tspan baseline-shift="sub" font-size="0.72em">k</tspan>'
-        f"<tspan> 仍只有 </tspan>"
+        f"<tspan> has</tspan>"
         f'<tspan class="em">1</tspan>'
-        f"<tspan> Block，变长的是 </tspan>"
-        f'<tspan class="em">链</tspan>'
-        f"<tspan> 而非单层堆深</tspan></text>\n"
+        f"<tspan>  block. The </tspan>"
+        f'<tspan class="em"> chain</tspan>'
+        f"<tspan>  grows in length</tspan></text>\n"
     )
 
     content = f"""<?xml version="1.0" encoding="UTF-8"?>

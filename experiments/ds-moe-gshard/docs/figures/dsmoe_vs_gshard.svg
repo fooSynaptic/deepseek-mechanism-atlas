@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640"
+<svg width="1100" height="640" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640"
      font-family="Helvetica Neue,Arial,sans-serif">
 <defs>
   <style>
@@ -16,7 +16,7 @@
     <path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/>
   </marker>
 </defs>
-<rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect width="1100" height="640" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
 <text x="40" y="38" class="title">Paper 2B validation: GShard vs DeepSeekMoE</text>
 <text x="40" y="58" class="subtitle">Same total expert params (16x FFN) and same activated params (2x FFN). Layout is the only variable.</text>
 <rect x="40" y="74" width="1020" height="44" rx="10" fill="#eff6ff" stroke="#93c5fd"/>

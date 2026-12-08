@@ -110,8 +110,8 @@ def gen_version_quick() -> None:
     """README horizontal lineage: V3 -> V3.1 -> V3.2 -> V4; Index Share patch below V3.2."""
     w, h = 920, 260
     s = ""
-    s += txt(460, 22, "DeepSeek 版本快速对照", "t")
-    s += txt(460, 40, "主链: V3 -> V3.1 -> V3.2 -> V4  |  Index Share 为 V3.2 纯 infra 补丁", "st")
+    s += txt(460, 22, "DeepSeek at a glance", "t")
+    s += txt(460, 40, "V3 to V4 | Index sharing in V3.2", "st")
 
     bw, bh = 128, 64
     y_main = 68
@@ -119,8 +119,8 @@ def gen_version_quick() -> None:
 
     main = [
         (100, "DeepSeek-V3", ["MoE + MLA", "128K"], "#f8f9fc", "#c5cee0"),
-        (280, "V3.1 / Terminus", ["Hybrid 推理", "128K"], "#f8f9fc", "#c5cee0"),
-        (460, "V3.2", ["+ DSA 稀疏注意力"], "#eef4fc", "#4A90D9"),
+        (280, "V3.1 / Terminus", ["Hybrid mode", "128K"], "#f8f9fc", "#c5cee0"),
+        (460, "V3.2", ["+ sparse DSA"], "#eef4fc", "#4A90D9"),
         (780, "V4", ["CSA + HCA + mHC", "1M context"], "#fff8ee", "#E67E22"),
     ]
     for cx, title, lines, fill, stroke in main:
@@ -133,9 +133,9 @@ def gen_version_quick() -> None:
 
     patch_y = 168
     patch_cy = patch_y + bh // 2
-    s += node_auto(460, patch_cy, bw, "Index Share", ["IndexCache", "跨层复用"], "#f0faf0", "#27AE60")[0]
+    s += node_auto(460, patch_cy, bw, "Index Share", ["IndexCache", "Layer reuse"], "#f0faf0", "#27AE60")[0]
     s += line(460, y_main + bh, 460, patch_y, "arr-g")
-    s += txt(460, patch_y + bh + 20, "纯 infra 补丁", "an")
+    s += txt(460, patch_y + bh + 20, "Serving change", "an")
 
     write("deepseek-version-quick.svg", s, w, h, "dsq")
 
@@ -144,11 +144,11 @@ def gen_version_lineage() -> None:
   """Report full lineage: algorithm lane + infra patches."""
   w, h = 920, 448
   s = ""
-  s += txt(460, 22, "DeepSeek 版本时间线与关系", "t")
-  s += txt(460, 40, "算法演进 (上) 与基础设施补丁 (下)", "st")
+  s += txt(460, 22, "DeepSeek version history", "t")
+  s += txt(460, 40, "Model changes above, serving changes below", "st")
 
   algo_phase_y, algo_phase_h = 56, 228
-  s += phase(24, algo_phase_y, 872, algo_phase_h, "算法演进")
+  s += phase(24, algo_phase_y, 872, algo_phase_h, "Model changes")
 
   bw = 108
   algo_box_h = 78
@@ -158,8 +158,8 @@ def gen_version_lineage() -> None:
       (78, "V3", ["2024-12", "MoE + MLA", "128K"]),
       (198, "R1", ["2025-01", "V3-Base", "+ RLVR"]),
       (318, "V3.1-T", ["2025", "Hybrid", "128K"]),
-      (438, "V3.2-Exp", ["DeepSeek", "2025-09", "+ DSA 实验"]),
-      (558, "V3.2", ["2025-12", "DSA 正式版"]),
+      (438, "V3.2-Exp", ["DeepSeek", "2025-09", "DSA trial"]),
+      (558, "V3.2", ["2025-12", "DSA release"]),
       (698, "V4", ["2026", "CSA + HCA + mHC", "1M"]),
   ]
   algo_boxes: list[tuple[int, int, int, int]] = []
@@ -183,14 +183,14 @@ def gen_version_lineage() -> None:
   s += txt(248, branch_y - 10, "post-train / RLVR", "an")
 
   infra_phase_y, infra_phase_h = 300, 132
-  s += phase(24, infra_phase_y, 872, infra_phase_h, "基础设施补丁", "#8fbc8f")
+  s += phase(24, infra_phase_y, 872, infra_phase_h, "Serving changes", "#8fbc8f")
 
   infra_y = 362
   infra = [
-      (180, "Index Share", ["IndexCache", "V3.2 衍生"]),
-      (360, "ESS", ["Latent offload", "V3.2 衍生"]),
-      (540, "DSpark", ["V4 投机解码", "DeepSpec"]),
-      (720, "HiSparse", ["V4 异构 KV", "CPU + 磁盘"]),
+      (180, "Index Share", ["IndexCache", "From V3.2"]),
+      (360, "ESS", ["Latent offload", "From V3.2"]),
+      (540, "DSpark", ["V4 drafting", "DeepSpec"]),
+      (720, "HiSparse", ["V4 KV tiers", "CPU + disk"]),
   ]
   for cx, title, lines in infra:
       s += node_auto(cx, infra_y, 130, title, lines, "#f0faf0", "#27AE60")[0]
@@ -202,8 +202,8 @@ def gen_version_lineage() -> None:
   s += line(558, v32_bottom, 360, infra_top, "arr-g")
   s += line(698, v4_bottom, 540, infra_top, "arr-g")
   s += line(698, v4_bottom, 720, infra_top, "arr-g")
-  s += txt(400, infra_phase_y - 8, "V3.2 衍生", "an")
-  s += txt(620, infra_phase_y - 8, "V4 衍生", "an")
+  s += txt(400, infra_phase_y - 8, "From V3.2", "an")
+  s += txt(620, infra_phase_y - 8, "From V4", "an")
 
   write("deepseek-version-lineage.svg", s, w, h, "dsl")
 
@@ -214,7 +214,7 @@ def gen_bbpe_process_example() -> None:
     pf = "bbpe"
     fig_dir = os.path.join(os.path.dirname(OUT), "docs", "figures", "v1", "bbpe")
     s = ""
-    s += txt(460, 24, "BBPE 训练过程示例 (示意)", "t")
+    s += txt(460, 24, "Example BBPE training pass", "t")
     s += txt(460, 42, "DeepSeek V1: UTF-8 byte-level BPE + 100k merges", "st")
 
     # --- Step 1: input ---

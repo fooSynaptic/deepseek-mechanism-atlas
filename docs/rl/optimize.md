@@ -1,115 +1,33 @@
-# GRPO 长程任务局限
+# When group-relative rewards lose information
 
-> [← 中文导读](../README.md) · [← 仓库首页（EN）](../../README.md) · [← RL 笔记索引](./README.md) · [← RLVR · GRPO](../versions/rlvr.md#grpo) · [← 演进总览 §3.4 R1](../reports/deepseek-version-lineage-20260625.md#34-deepseek-r1) · [书中对应](../../《ds-技术报告》/03-后训练与R1/04-GRPO长程局限.md)
+> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
 
-**作者**：划水的青蛙 · [知乎原文](https://www.zhihu.com/question/2052108642686706557/answer/2052367150749427260) 
-**性质**：社区讨论整理；非 DeepSeek 官方文档。商业转载请联系原作者。
+Consider four agents trying to fix the same bug. A finishes in 4,000 tokens. B succeeds after 200,000 tokens, repeated tool calls and context compaction. C and D explore similarly long paths and fail.
 
----
+A binary test gives rewards of 1, 1, 0 and 0. Subtracting the group mean gives +0.5 to A and B and −0.5 to C and D. Standardizing these values rescales them but leaves both successful trajectories tied. The terminal reward says nothing about which detours helped.
 
-## 一句话
+![GRPO vs PPO](../figures/rl/grpo-vs-ppo.svg)
 
-**GRPO 仍是好算法**，但 R1 时代验证的是 **短程、可终局判分** 的任务；硬搬到 **长程 Agent / 编程** 时，会在 **吞吐、奖励稀疏、组内可比性** 上同时吃瘪——智谱、MiniMax、DeepSeek 的后续路线都在 **绕开或补 GRPO 的短板**。
+## Three assumptions to check
 
----
+1. **Comparable starting conditions.** Two agents can see the same prompt but encounter different tool states, flaky tests or unavailable resources. Reset the environment and log external failures.
+2. **Variation within the group.** If every attempt fails, the group provides no relative preference. A single accidental success can dominate a low-success group. Track how many groups have a useful reward spread.
+3. **Credit over time.** A final result has to explain decisions across many tool calls. After context compaction, the policy may no longer see an early observation that determined the outcome.
 
-## 背景：短程优化 vs 长程 Agent
+## What to measure
 
-| 阶段 | 代表 | 任务形态 |
-|------|------|----------|
-| 2024 末–2025 初 | DeepSeek R1、OpenAI O 系 | 数学、代码单测等 **短而可验证** |
-| 2025 下 | Sonnet 4.5、Opus + Claude Code 等 | **长程编程 / 多步 Agent** 真正可用 |
+Log verified success, tokens, tool calls, wall time and context resets per trajectory. Compare methods at a fixed rollout budget as well as a fixed number of prompts. A few long jobs can occupy the workers needed to sample more independent problems.
 
-R1 的 [RLVR + GRPO](../versions/rlvr.md) 针对的是 **同一 prompt、$G$ 条 rollout、终局 verifier 打分**——在短 CoT 上成立。长程任务把 **轨迹长度、上下文压缩、延迟归因** 拉进同一个组内比较，前提就被动摇了。
+Intermediate checks can reward a reproducible test or a valid patch. Validate each check against the final task. Otherwise a policy can learn to collect intermediate rewards without solving the problem.
 
----
+## Related notes
 
-## 核心结论
+- [How DeepSeek-R1 was trained](../material/papers/deepseek-r1/training-pipeline.md)
+- [Reading Raschka on V3 through V3.2](../reports/raschka-technical-deepseek-v3-v32-highlights.md)
+- [Reinforcement learning notes](README.md)
+- [DeepSeek Harness](../versions/ds-harness.md)
+- [Reinforcement learning with verifiable rewards](../versions/rlvr.md)
 
-| 维度 | 短程（R1 舒适区） | 长程（GRPO 吃力） |
-|------|-------------------|-------------------|
-| 奖励 | 终局 0/1 或规则分，相对稠密 | **极度稀疏**；整段 rollout 可能 **零信号** |
-| 吞吐 | 单题 rollout 短，组内 $G$ 条可并行收尾 | 长短任务 **混训** → 算力空转；**分阶段训** → 梯度震荡 |
-| 比较单位 | 同一题下 $G$ 次 **平行、完整** 作答 | 轨迹 **状态不一致**（压缩、工具调用、试错长度差几个数量级） |
+## Sources
 
----
-
-## 工程瓶颈：吞吐 vs 样本多样性
-
-长程 RL 要先解决 **怎么跑起来**，再谈算法：
-
-1. **先短后长**：课程从短任务切到长任务时，**梯度信号剧烈震荡**。
-2. **长短混训、同组打分**：短 rollout 先结束，长 rollout 还在跑 → 组内 advantage 汇总前 **大量 GPU 空转**。
-3. **全组长程失败**：一组任务跑数小时、$G$ 条全败 → **零 reward**，等于白烧资源（见下文「全败退化态」）。
-
----
-
-## GRPO 的三条前提
-
-社区归纳 GRPO / RLVR 能 work 的三条前提，以及长程下的裂缝：
-
-| 前提 | 短程下 | 长程下的问题 |
-|------|--------|--------------|
-| **同题可比较** | 同一 prompt 下 $G$ 条 **独立完整** 轨迹，比终局分即可 | 轨迹 **状态空间不一致**（见下例） |
-| **信号可验证** | 答案 / 单测 **终局可判** | 只有「整体不行」，**第几步错** 要几十步后才显现 |
-| **组内能降噪** | 看相对组均，滤掉绝对分噪声 | 稀疏 + 低成功率 → **全败** 或 **独赢** 两种退化（见下节） |
-
-### 同题可比较：A/B/C/D 反例
-
-同一长程 prompt 采样 $G=4$，终局成功 $=1$、失败 $=0$，组内均分 $\bar r = 0.5$：
-
-| 样本 | 轨迹特征 | 终局分 | 组内 advantage |
-|------|----------|--------|----------------|
-| **A** | 约 4k token，路径干净 | 1 | $+0.5$ |
-| **B** | 约 200k token，大量试错 + 工具调用 + **上下文压缩** | 1 | $+0.5$ |
-| **C** | 与 B 类似过程 | 0 | $-0.5$ |
-| **D** | 与 B 类似过程 | 0 | $-0.5$ |
-
-问题在于：
-
-- **同样的 $+0.5$**，A 与 B **不是一回事**：B 里大量 **冗余 token 也被正向奖励** → **per-token 信用分配不一致**。
-- B **后半段** 可能在 **摘要/压缩后的上下文** 上生成，与 A **全程单一状态** 的轨迹 **不可比**。
-- GRPO **只奖终局**：无法表达「前半段垃圾、后半段正确」这类 **过程结构**。
-
-### 信号可验证 → 延迟归因
-
-模型收到的是 **「这次整体不行」**，而不是 **「第 $X$ 步动作错了」**。错误可能要 **几十步之后** 才暴露，需要 **反传归因**——**critic / 过程奖励** 擅长，**纯组内终局比较** 不擅长。
-
-### 组内降噪 → 两种退化态
-
-| 退化态 | 现象 | 长程为何更致命 |
-|--------|------|----------------|
-| **$G$ 条全败** | 组内 advantage 全为 0 或无效更新 | 长 rollout **耗时极长**，**完全无信号** |
-| **仅 1 条成功** | 唯一成功轨迹获得 **巨大正 advantage** | 长任务 **基线成功率极低**，成功多半是 **偶然** → 高方差事件被当成 **强监督** 灌进梯度 → 训练 **死循环** |
-
-短程任务里「独赢」相对少见；长程里 **二者都更常出现**。
-
----
-
-## 业界应对
-
-| 方向 | 做法（原文归纳） | 本质 |
-|------|------------------|------|
-| **智谱** | **Critic 回归**，做 **token 级 advantage** | 恢复细粒度信用分配 |
-| **MiniMax** | **CISPO** + **复合奖励**（过程 / 时间 / 结果）+ **Forge** 调度 | 新算法 + 新 infra，不硬扛纯终局 GRPO |
-| **DeepSeek** | GRPO 训 **专家模型**，**On-Policy Distillation** 在探索时给监督 | 专家提供 **过程/行为** 信号，不全靠组内终局分 |
-
-三家路径不同，共同点：**承认 GRPO 直接硬上长程不够**，要在 **critic、过程奖励、蒸馏监督** 上补洞。
-
-与本地文档的对照：
-
-| 本地 | 关联 |
-|------|------|
-| [RLVR · GRPO](../versions/rlvr.md#grpo) | R1 **短程可验证** 场景下 GRPO 怎么工作 |
-| [R1 训练 pipeline](../material/papers/deepseek-r1/training-pipeline.md) | 四阶段 + R1-Zero；**非** 长程 Agent 专文 |
-| [Raschka §RLVR/GRPO](../reports/raschka-technical-deepseek-v3-v32-highlights.md#rlvr--grpo-要点326) | V3.2 如何在 GRPO 上叠 **生成式 RM / 混合奖励** |
-
----
-
-## 延伸阅读
-
-| 资源 | 说明 |
-|------|------|
-| [RLVR 详解](../versions/rlvr.md) | 可验证奖励 + GRPO 机制 |
-| [GRPO vs PPO 对照图](../figures/rl/grpo-vs-ppo.svg) | PPO（critic）vs GRPO（组内 baseline）对照图 |
-| [知乎原文](https://www.zhihu.com/question/2052108642686706557/answer/2052367150749427260) | 未删节的社区论述 |
+- [www.zhihu.com · 2052367150749427260](https://www.zhihu.com/question/2052108642686706557/answer/2052367150749427260)

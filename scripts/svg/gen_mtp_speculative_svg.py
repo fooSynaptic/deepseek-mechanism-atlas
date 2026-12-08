@@ -64,7 +64,7 @@ def gen_mtp_speculative() -> None:
     s += txt(460, 40, "training: shared emb/head + causal MTP chain  |  inference: native MTP vs external draft", "st")
 
     s += phase(24, P1_Y, 872, P1_H, "1  MTP training (V3 paper Figure 3 style)")
-    s += txt(460, P1_Y + 52, "hidden chain: Main Block L  then  MTP-1 Block  then  MTP-2 Block", "an")
+    s += txt(460, P1_Y + 52, "Hidden states: L to MTP-1 to MTP-2", "an")
 
     main_nodes = [
         ("Input", ["t1 t2 t3 t4"], MAIN_FILL, MAIN_STROKE),

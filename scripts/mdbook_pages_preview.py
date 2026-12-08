@@ -41,7 +41,7 @@ def main() -> None:
     if not OUT.is_dir():
         raise SystemExit(f"missing {OUT} — run: bash scripts/build_pages.sh")
     url = f"http://127.0.0.1:{PORT}{PREFIX}/"
-    svg = f"http://127.0.0.1:{PORT}{PREFIX}/05-DSA稀疏注意力/figures/ess-dual-cache.svg"
+    svg = f"http://127.0.0.1:{PORT}{PREFIX}/05-sparse-attention/figures/ess-dual-cache.svg"
     print(f"Serving {OUT}")
     print(f"  book: {url}")
     print(f"  svg:  {svg}")

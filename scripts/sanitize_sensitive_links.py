@@ -10,43 +10,43 @@ REPO = Path(__file__).resolve().parents[1]
 WIKI_REPLACEMENTS: list[tuple[str, str]] = [
     # scaling / V1 wiki -> in-repo qa or arXiv
     (
-        r"\[([^\]]*)\]\(\.\./docs/wiki/缩放定律\.md\)",
+        r"\[([^\]]*)\]\(\.\./docs/wiki/\u7f29\u653e\u5b9a\u5f8b\.md\)",
         r"[\1](./qa/v1-scaling-law-c-vs-md.md)",
     ),
     (
-        r"\[([^\]]*)\]\(\.\./\.\./docs/wiki/缩放定律\.md\)",
+        r"\[([^\]]*)\]\(\.\./\.\./docs/wiki/\u7f29\u653e\u5b9a\u5f8b\.md\)",
         r"[\1](../qa/v1-scaling-law-c-vs-md.md)",
     ),
     (
-        r"\[([^\]]*)\]\(\.\./docs/wiki/Scaling-Law选择性应用\.md(?:#[^)]+)?\)",
+        r"\[([^\]]*)\]\(\.\./docs/wiki/Scaling-Law\u9009\u62e9\u6027\u5e94\u7528\.md(?:#[^)]+)?\)",
         r"[\1](./qa/v1-scaling-law-c-vs-md.md)",
     ),
     (
-        r"\[([^\]]*)\]\(\.\./\.\./docs/wiki/Scaling-Law选择性应用\.md(?:#[^)]+)?\)",
+        r"\[([^\]]*)\]\(\.\./\.\./docs/wiki/Scaling-Law\u9009\u62e9\u6027\u5e94\u7528\.md(?:#[^)]+)?\)",
         r"[\1](../qa/v1-scaling-law-c-vs-md.md)",
     ),
     (
-        r"\[([^\]]*)\]\(\.\./docs/wiki/产品训练与Scaling-Law\.md\)",
+        r"\[([^\]]*)\]\(\.\./docs/wiki/\u4ea7\u54c1\u8bad\u7ec3\u4e0eScaling-Law\.md\)",
         r"[\1](./qa/v1-scaling-law-c-vs-md.md)",
     ),
     (
-        r"\[([^\]]*)\]\(\.\./\.\./docs/wiki/产品训练与Scaling-Law\.md\)",
+        r"\[([^\]]*)\]\(\.\./\.\./docs/wiki/\u4ea7\u54c1\u8bad\u7ec3\u4e0eScaling-Law\.md\)",
         r"[\1](../qa/v1-scaling-law-c-vs-md.md)",
     ),
     (
-        r"\[([^\]]*)\]\(\.\./docs/wiki/学习率调度\.md\)",
-        r"[\1](./v1.md#训练)",
+        r"\[([^\]]*)\]\(\.\./docs/wiki/\u5b66\u4e60\u7387\u8c03\u5ea6\.md\)",
+        r"[\1](./v1.md#training)",
     ),
     (
-        r"\[([^\]]*)\]\(\.\./\.\./docs/wiki/学习率调度\.md\)",
-        r"[\1](../v1.md#训练)",
+        r"\[([^\]]*)\]\(\.\./\.\./docs/wiki/\u5b66\u4e60\u7387\u8c03\u5ea6\.md\)",
+        r"[\1](../v1.md#training)",
     ),
     (
-        r"\[([^\]]*)\]\(\.\./docs/wiki/mla-详解\.md\)",
+        r"\[([^\]]*)\]\(\.\./docs/wiki/mla-\u8be6\u89e3\.md\)",
         r"[\1](./mla-latent-attention.md)",
     ),
     (
-        r"\[([^\]]*)\]\(\.\./docs/wiki/deepseek-全系列报告\.md\)",
+        r"\[([^\]]*)\]\(\.\./docs/wiki/deepseek-\u5168\u7cfb\u5217\u62a5\u544a\.md\)",
         r"[\1](../reports/deepseek-version-lineage-20260625.md)",
     ),
     (
@@ -67,7 +67,7 @@ WIKI_REPLACEMENTS: list[tuple[str, str]] = [
     ),
     (
         r"\[([^\]]*)\]\(\.\./docs/wiki/reports/deepseek-llm-v1/translation\.zh\.md\)",
-        r"[\1](./v1-technical-report.zh.md)",
+        r"[\1](./v1-technical-report.md)",
     ),
     (
         r"\[([^\]]*)\]\(\.\./docs/wiki/reports/deepseek-llm-v1/README\.md\)",
@@ -80,7 +80,7 @@ WIKI_REPLACEMENTS: list[tuple[str, str]] = [
     # Legacy private-wiki slug for the V1 scaling-law note (filename used a GPU SKU).
     # Match by suffix only so the product name is not spelled in this source file.
     (
-        r"\[([^\]]*)\]\(\.\./docs/wiki/[^)/\s]*Scaling-Law实验设计\.md\)",
+        r"\[([^\]]*)\]\(\.\./docs/wiki/[^)/\s]*Scaling-Law\u5b9e\u9a8c\u8bbe\u8ba1\.md\)",
         r"[\1](./qa/v1-scaling-law-c-vs-md.md)",
     ),
 ]
@@ -93,11 +93,11 @@ def fix_dsa(text: str) -> str:
 def fix_engram_readme(text: str) -> str:
     text = text.replace("../docs/reports/", "../reports/")
     text = text.replace("../docs/material/", "../material/")
-    text = text.replace("../《ds-技术报告》/", "../../《ds-技术报告》/")
-    if "← 中文导读" not in text[:1200]:
+    text = text.replace("../book/", "../../book/")
+    if "← Atlas" not in text[:1200]:
         block = (
-            "> [← 中文导读](../README.md) · [← 仓库首页（EN）](../../README.md) · "
-            "[← Engram 系列导读](../material/papers/engram/engram-series-overview.md)\n\n"
+            "> [← Atlas](../README.md) · [← Repository](../../README.md) · "
+            "[← Engram guide](../material/papers/engram/engram-series-overview.md)\n\n"
         )
         text = text.replace("<hr>\n\n", f"<hr>\n\n{block}", 1)
     return text
@@ -109,15 +109,15 @@ def fix_engram_material(text: str, path: Path) -> str:
     text = text.replace("docs/engram/engram_demo_v1.py", "../../../../engram/engram_demo_v1.py")
     # broken inject_backlinks
     text = re.sub(
-        r"> \[← 返回 [^\]]+\]\(\.\./\.\./engram-series-overview\.md\)[^\n]*\n\n",
+        r"> \[← Back to [^\]]+\]\(\.\./\.\./engram-series-overview\.md\)[^\n]*\n\n",
         "",
         text,
     )
-    if "qa" in path.parts and "← 返回" not in text[:500]:
+    if "qa" in path.parts and "← Back to" not in text[:500]:
         line = (
-            "> [← 返回 Engram 系列导读](../../engram-series-overview.md) · "
-            "[答疑目录](./README.md) · [← 中文导读](../../../../README.md) · "
-            "[← 仓库首页（EN）](../../../../../README.md)\n\n"
+            "> [← Back to Engram guide](../../engram-series-overview.md) · "
+            "[Question index](./README.md) · [← Atlas](../../../../README.md) · "
+            "[← Repository](../../../../../README.md)\n\n"
         )
         text = line + text
     return text
@@ -126,7 +126,7 @@ def fix_engram_material(text: str, path: Path) -> str:
 def main() -> None:
     n = 0
     for md in REPO.rglob("*.md"):
-        if "《ds-技术报告》" in md.parts:
+        if "book" in md.parts:
             continue
         raw = md.read_text(encoding="utf-8")
         new = raw

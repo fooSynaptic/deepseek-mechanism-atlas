@@ -52,7 +52,7 @@ def gen_architecture() -> Path:
     L.append('<rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>')
 
     # Title
-    L.append(f'<text x="40" y="36" class="title">{e("DeepSeek Harness · 整体设计架构")}</text>')
+    L.append(f'<text x="40" y="36" class="title">{e("DeepSeek Harness architecture")}</text>')
     L.append(
         f'<text x="40" y="58" class="subtitle">'
         f'{e("Everything is a plugin · Cordis ctx · Profile / Bundle / Patch")}</text>'
@@ -61,14 +61,14 @@ def gen_architecture() -> Path:
     # Layer 1: Surfaces / Profiles
     L.append('<rect x="28" y="78" width="1044" height="108" rx="10" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>')
     L.append('<rect x="44" y="90" width="92" height="26" rx="13" fill="#4f46e5"/>')
-    L.append(f'<text x="90" y="108" text-anchor="middle" class="badge-text">{e("入口层")}</text>')
+    L.append(f'<text x="90" y="108" text-anchor="middle" class="badge-text">{e("Entry points")}</text>')
     L.append(f'<text x="150" y="108" class="section-title">{e("Profiles / Surfaces")}</text>')
 
     profiles = [
-        (48, "web", e("浏览器 UI")),
-        (248, "headless", e("一次性 runner")),
+        (48, "web", e("Browser UI")),
+        (248, "headless", e("One-shot runner")),
         (448, "sdk / sdk-min", e("JSON-RPC")),
-        (648, "acp", e("自动化服务")),
+        (648, "acp", e("Automation")),
         (848, "desktop", e("Electron")),
     ]
     for x, name, desc in profiles:
@@ -85,23 +85,23 @@ def gen_architecture() -> Path:
     # Layer 2: Cordis core
     L.append('<rect x="28" y="218" width="1044" height="250" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>')
     L.append('<rect x="44" y="230" width="118" height="26" rx="13" fill="#059669"/>')
-    L.append(f'<text x="103" y="248" text-anchor="middle" class="badge-text">{e("Cordis 内核")}</text>')
+    L.append(f'<text x="103" y="248" text-anchor="middle" class="badge-text">{e("Cordis core")}</text>')
     L.append(
         f'<text x="180" y="248" class="section-title">'
-        f'{e("共享 ctx · services / events / reversible effects")}</text>'
+        f'{e("Shared context, services, events and reversible effects")}</text>'
     )
 
     cores = [
-        (48, 270, "#dbeafe", "#93c5fd", "#1d4ed8", "ctx.llm", e("模型适配")),
-        (220, 270, "#fce7f3", "#f9a8d4", "#be185d", "ctx.tools", e("工具注册 / 管线")),
-        (392, 270, "#fef3c7", "#fcd34d", "#b45309", "ctx.agentLoop", e("默认 driver")),
-        (564, 270, "#e0e7ff", "#a5b4fc", "#4338ca", "ctx.agents", e("Agent 注册表")),
+        (48, 270, "#dbeafe", "#93c5fd", "#1d4ed8", "ctx.llm", e("Model adapters")),
+        (220, 270, "#fce7f3", "#f9a8d4", "#be185d", "ctx.tools", e("Tool registry and hooks")),
+        (392, 270, "#fef3c7", "#fcd34d", "#b45309", "ctx.agentLoop", e("Default driver")),
+        (564, 270, "#e0e7ff", "#a5b4fc", "#4338ca", "ctx.agents", e("Agent registry")),
         (736, 270, "#dcfce7", "#86efac", "#166534", "ctx.sessions", e("SessionEvent log")),
-        (908, 270, "#ffedd5", "#fdba74", "#c2410c", "ctx.systemPrompt", e("Prompt 装配")),
-        (136, 360, "#ede9fe", "#c4b5fd", "#6d28d9", "ctx.sandbox", e("执行隔离")),
-        (348, 360, "#e0f2fe", "#7dd3fc", "#0369a1", "codeRuntime", e("Code Mode 沙箱")),
-        (560, 360, "#f1f5f9", "#cbd5e1", "#334155", "webhook / jobs", e("外部触发 / 后台")),
-        (772, 360, "#fae8ff", "#e879f9", "#a21caf", "UI / ACP", e("表面渲染")),
+        (908, 270, "#ffedd5", "#fdba74", "#c2410c", "ctx.systemPrompt", e("Prompt assembly")),
+        (136, 360, "#ede9fe", "#c4b5fd", "#6d28d9", "ctx.sandbox", e("Isolation")),
+        (348, 360, "#e0f2fe", "#7dd3fc", "#0369a1", "codeRuntime", e("Code Mode sandbox")),
+        (560, 360, "#f1f5f9", "#cbd5e1", "#334155", "webhook / jobs", e("Triggers and jobs")),
+        (772, 360, "#fae8ff", "#e879f9", "#a21caf", "UI / ACP", e("Rendering")),
     ]
     for x, y, band, stroke, title_fill, name, desc in cores:
         L.append(f'<rect x="{x}" y="{y}" width="156" height="70" rx="8" fill="#fff" stroke="{stroke}"/>')
@@ -114,7 +114,7 @@ def gen_architecture() -> Path:
 
     L.append(
         f'<text x="550" y="452" text-anchor="middle" class="node-text">'
-        f'{e("卸载插件 → 注册自动回滚；扩展 = 再挂一个插件")}</text>'
+        f'{e("Unloading a plugin undoes its registrations. Add a plugin to extend the runtime.")}</text>'
     )
 
     # Arrow down
@@ -124,13 +124,13 @@ def gen_architecture() -> Path:
     # Layer 3: Composition
     L.append('<rect x="28" y="500" width="680" height="120" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>')
     L.append('<rect x="44" y="512" width="118" height="26" rx="13" fill="#ea580c"/>')
-    L.append(f'<text x="103" y="530" text-anchor="middle" class="badge-text">{e("组合层")}</text>')
+    L.append(f'<text x="103" y="530" text-anchor="middle" class="badge-text">{e("Composition")}</text>')
     L.append(f'<text x="180" y="530" class="section-title">Bundle → profile patch → home → --patch</text>')
 
     steps = [
         (48, "1. bundles", "dsh-base + app"),
         (210, "2. profile patch", "cordis.patch.yml"),
-        (372, "3. home patch", e("用户级覆盖")),
+        (372, "3. home patch", e("User overrides")),
         (534, "4. --patch", e("CLI overlay")),
     ]
     for i, (x, title, sub) in enumerate(steps):
@@ -148,17 +148,17 @@ def gen_architecture() -> Path:
     L.append('<rect x="744" y="512" width="92" height="26" rx="13" fill="#c026d3"/>')
     L.append(f'<text x="790" y="530" text-anchor="middle" class="badge-text">Modes</text>')
     modes = [
-        (748, "Standard", e("全工具 agent")),
-        (908, "Code", e("TS 编排工具")),
-        (748, "Minimal", e("两工具基准")),
-        (908, "Creator", e("拼 preset")),
+        (748, "Standard", e("All tools")),
+        (908, "Code", e("TS tools")),
+        (748, "Minimal", e("Two-tool test")),
+        (908, "Creator", e("Build presets")),
     ]
     coords = [(748, 550), (908, 550), (748, 586), (908, 586)]
     labels = [
-        ("Standard", e("全工具")),
-        ("Code", e("TS 编排")),
-        ("Minimal", e("两工具测模型")),
-        ("Creator", e("拼 preset")),
+        ("Standard", e("All tools")),
+        ("Code", e("TS tools")),
+        ("Minimal", e("Two-tool test")),
+        ("Creator", e("Build presets")),
     ]
     for (x, y), (name, desc) in zip(coords, labels):
         L.append(f'<rect x="{x}" y="{y}" width="144" height="28" rx="6" fill="#fff" stroke="#f0abfc"/>')
@@ -168,7 +168,7 @@ def gen_architecture() -> Path:
     # Footer note line
     L.append(
         f'<text x="550" y="652" text-anchor="middle" class="subtitle">'
-        f'{e("事实源：append-only SessionEvent · 工具路径 pre-execute → execute → post-execute → result")}</text>'
+        f'{e("Append-only SessionEvent log · Tool stages: pre-execute, execute, post-execute, result")}</text>'
     )
     L.append(
         f'<text x="550" y="674" text-anchor="middle" class="subtitle">'
@@ -218,10 +218,10 @@ def gen_boost() -> Path:
     L.append("</defs>")
     L.append('<rect width="100%" height="100%" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>')
 
-    L.append(f'<text x="40" y="34" class="title">{e("Agent 运行时 ↔ 模型交互 · 能力增益")}</text>')
+    L.append(f'<text x="40" y="34" class="title">{e("How the runtime uses model capabilities")}</text>')
     L.append(
         f'<text x="40" y="54" class="subtitle">'
-        f'{e("左：dsh 循环 · 中：模型请求面 · 右：模型/推理特性如何抬升 harness 表现")}</text>'
+        f'{e("The runtime loop sends a request through an adapter. Changes in the model affect how well the loop performs.")}</text>'
     )
 
     # Shared vertical band for three columns
@@ -234,13 +234,13 @@ def gen_boost() -> Path:
         ' fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>'
     )
     L.append('<rect x="40" y="82" width="128" height="26" rx="13" fill="#2563eb"/>')
-    L.append(f'<text x="104" y="100" text-anchor="middle" class="badge-text">{e("Agent 运行时")}</text>')
+    L.append(f'<text x="104" y="100" text-anchor="middle" class="badge-text">{e("Agent runtime")}</text>')
     L.append(f'<text x="184" y="100" class="section-title">dsh</text>')
 
     left_cards = [
-        e("用户 / 外部触发"),
-        e("Turn / Step 循环"),
-        e("工具管线"),
+        e("User or external event"),
+        e("Turn and step loop"),
+        e("Tool pipeline"),
         "Code Mode",
         e("SessionEvent log"),
         e("Resume / Fork / Replay"),
@@ -249,9 +249,9 @@ def gen_boost() -> Path:
         "inbox · webhook · UI",
         "pre-step → request → stream",
         "pre → execute → post → result",
-        e("TS 程序 · tools.* 绑定"),
-        e("模型可见 = 已入账"),
-        e("同一事件流投影"),
+        e("TS with tools.* bindings"),
+        e("Only logged events"),
+        e("One event stream"),
     ]
     # First card below badge (badge ends ~108); card h=56, gap=14 → step 70
     left_y0, card_h, step = 118, 56, 70
@@ -276,12 +276,12 @@ def gen_boost() -> Path:
         ' fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>'
     )
     L.append('<rect x="406" y="122" width="118" height="26" rx="13" fill="#16a34a"/>')
-    L.append(f'<text x="465" y="140" text-anchor="middle" class="badge-text">{e("模型请求面")}</text>')
+    L.append(f'<text x="465" y="140" text-anchor="middle" class="badge-text">{e("Model request")}</text>')
 
     mid = [
-        ("ctx.llm adapter", e("消息 / 流式词汇表")),
-        ("Prompt + tool schema", e("systemPrompt 装配")),
-        (e("冻结请求历史"), "deriveMessages()"),
+        ("ctx.llm adapter", e("Messages and stream")),
+        ("Prompt + tool schema", e("Build systemPrompt")),
+        (e("Freeze history"), "deriveMessages()"),
     ]
     mid_y0 = 168
     for i, (title, sub) in enumerate(mid):
@@ -318,14 +318,14 @@ def gen_boost() -> Path:
         ' fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>'
     )
     L.append('<rect x="742" y="82" width="150" height="26" rx="13" fill="#d97706"/>')
-    L.append(f'<text x="817" y="100" text-anchor="middle" class="badge-text">{e("模型侧增益轴")}</text>')
+    L.append(f'<text x="817" y="100" text-anchor="middle" class="badge-text">{e("Model capabilities")}</text>')
 
     boosts = [
-        (e("工具 / Agent 后训练"), "V3.1+ Tool Use · SWE", e("更会调 tools / skills")),
-        (e("长上下文效率"), "DSA · CSA/HCA · 1M", e("更长 tool/trace 扛得住")),
-        (e("Decode 加速"), "DSpark · MTP", e("多轮 loop 更跟手")),
-        (e("KV / 显存层级"), "HiSparse · ESS · Prefix", e("同卡撑更长会话")),
-        (e("可验证推理"), "R1 · RLVR", e("短程硬任务更稳")),
+        (e("Agent training"), "V3.1+ Tool Use · SWE", e("Tool and skill use")),
+        (e("Long contexts"), "DSA · CSA/HCA · 1M", e("Longer tool traces")),
+        (e("Faster decode"), "DSpark · MTP", e("Faster turns")),
+        (e("KV placement"), "HiSparse · ESS · Prefix", e("Longer sessions")),
+        (e("Verified reasoning"), "R1 · RLVR", e("Short, difficult tasks")),
     ]
     # badge ends ~108; card h=72, gap=16 → step 88; 5×88=440 → last ends 118+440=558 < 630
     boost_y0, boost_h, boost_step = 118, 72, 88
@@ -358,11 +358,11 @@ def gen_boost() -> Path:
     # Footer below columns (col ends 630)
     L.append(
         f'<text x="560" y="660" text-anchor="middle" class="subtitle">'
-        f'{e("增益轴与 harness 正交可叠加：运行时编排不变，吞吐 / 上下文 / 工具能力随模型与 infer 栈提升")}</text>'
+        f'{e("The loop can stay the same as changes to the model improve throughput, context length and tool use.")}</text>'
     )
     L.append(
         f'<text x="560" y="682" text-anchor="middle" class="subtitle">'
-        f'{e("对照：Engram / MoE 路由改变权重稀疏形态；Harness 走 LLM adapter 调用已部署模型")}</text>'
+        f'{e("Engram and MoE change the network. Harness calls a deployed model through its LLM adapter.")}</text>'
     )
 
     L.append("</svg>")

@@ -1,3 +1,7 @@
+# Engram reference implementation
+
+> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+
 <!-- markdownlint-disable first-line-h1 -->
 <!-- markdownlint-disable html -->
 <!-- markdownlint-disable no-duplicate-header -->
@@ -6,10 +10,6 @@
  <img src="https://github.com/deepseek-ai/DeepSeek-V2/blob/main/figures/logo.svg?raw=true" width="60%" alt="DeepSeek-V3" />
 </div>
 <hr>
-
-> [← 中文导读](../README.md) · [← 仓库首页（EN）](../../README.md) · [← Engram 系列导读](../material/papers/engram/engram-series-overview.md)
-
-> [← 演进总览 §7 · 与本仓库其他专题的关系](../reports/deepseek-version-lineage-20260625.md#7-与本仓库其他专题的关系) · [Engram 系列导读](../material/papers/engram/engram-series-overview.md) · [书中 Engram 卷](../../《ds-技术报告》/07-Engram/01-Engram官方README.md)
 
 <div align="center" style="line-height: 1;">
  <a href="https://www.deepseek.com/"><img alt="Homepage"
@@ -44,7 +44,6 @@ This repository contains the official implementation for the paper: **[Condition
 - **Mechanistic Analysis:** Our analysis suggests that Engram relieves early layers from static pattern reconstruction, potentially preserving effective depth for complex reasoning.
 - **System Efficiency:** The module employs deterministic addressing, enabling the offloading of massive embedding tables to host memory with minimal inference overhead.
 
-
 ## 2. Architecture
 
 The Engram module augments the backbone by retrieving static $N$-gram memory and fusing it with dynamic hidden states. The architecture is shown below ([drawio provided](drawio/Engram.drawio)):
@@ -74,7 +73,6 @@ The Engram module augments the backbone by retrieving static $N$-gram memory and
  <img width="80%" src="figures/long_context_results.png" alt="Long Context Results">
 </p>
 
-
 ## 4. Case Study of Engram
 <p align="center">
  <img width="80%" src="figures/case.png" alt="Long Context Results">
@@ -93,7 +91,6 @@ python engram_demo_v1.py
 
 > ⚠️ **Note:** The provided code is a demonstration version intended to illustrate the data flow. It mocks standard components (like Attention/MoE/mHC) to focus on the Engram module.
 
-
 ## 6. License
 The use of Engram models is subject to [the Model License](LICENSE).
 
@@ -101,6 +98,6 @@ The use of Engram models is subject to [the Model License](LICENSE).
 
 If you have any questions, please raise an issue or contact us at [service@deepseek.com](mailto:service@deepseek.com).
 
-## 8. 延伸阅读
+## Related notes
 
-> [← 版本演进总览](../reports/deepseek-version-lineage-20260625.md#7-与本仓库其他专题的关系) · [《ds-技术报告》](../../《ds-技术报告》/01-总览/01-版本演进总览.md#7-与本仓库其他专题的关系) · [Engram 系列导读](../material/papers/engram/engram-series-overview.md)
+- [Engram and conditional memory](../material/papers/engram/engram-series-overview.md)

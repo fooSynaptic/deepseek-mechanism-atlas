@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""校验 Markdown 双向引用：顶栏回链 + 非 Hub 文档间的成对反向链接。"""
+"""Validate navigation and reciprocal links between notes."""
 from __future__ import annotations
 
 import re
@@ -9,10 +9,10 @@ from urllib.parse import unquote
 
 REPO = Path(__file__).resolve().parents[1]
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
-SKIP_HREF = {"embeddings", "key", "query", "节点文档", "链接"}
+SKIP_HREF = {"embeddings", "key", "query", "note", "link"}
 SKIP_EXT = {".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf", ".txt", ".py", ".otf", ".drawio"}
 
-# 不要求成对反向的源/目标（索引、总览、维护页）
+# Indexes, overviews and maintenance notes do not require reciprocal links.
 HUB_RELS = frozenset(
     {
         "docs/README.md",
@@ -36,7 +36,7 @@ SKIP_PREFIX = (
     "docs/figures/ess/paper/",
     "docs/material/papers/engram/diagrams/reference/",
 )
-# 顶栏回链豁免（自身即入口）
+# Entry pages have no parent.
 SKIP_BACK_BAR = frozenset({"docs/README.md"})
 
 
@@ -77,22 +77,7 @@ def has_hub_back_bar(text: str) -> bool:
     head = text[:1500]
     if "←" not in head:
         return False
-    markers = (
-        "← 算法线导读",
-        "← 基础设施线导读",
-        "← MoE 线导读",
-        "← 演进总览",
-        "← 全系列演进总览",
-        "← 中文导读",
-        "← 返回",
-        "← DSA",
-        "← RL",
-        "← Engram",
-        "← 报告目录",
-        "← 梗概",
-        "← 系列上下文",
-        "← 开发索引",
-    )
+    markers = ("← Atlas", "← DSA", "← RL", "← Engram")
     return any(m in head for m in markers)
 
 

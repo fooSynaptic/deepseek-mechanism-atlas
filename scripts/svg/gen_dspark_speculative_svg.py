@@ -38,7 +38,7 @@ def gen_dspark_speculative() -> None:
     s += txt(460, 40, "semi-autoregressive draft + confidence-scheduled verify  |  not a new base model", "st")
 
     p1_y, p1_h = 56, 200
-    s += phase(24, p1_y, 872, p1_h, "目标权重上的 DSpark 循环（V4 Flash / Pro + DSpark 模块）")
+    s += phase(24, p1_y, 872, p1_h, "DSpark on V4 Flash or Pro with a draft module")
 
     cy = p1_y + 108
     s += node_auto(170, cy, 200, "Semi-AR draft", [
@@ -59,7 +59,7 @@ def gen_dspark_speculative() -> None:
 
     p2_y = p1_y + p1_h + 18
     p2_h = 132
-    s += phase(24, p2_y, 872, p2_h, "DSpark 与其他草稿路径的关系")
+    s += phase(24, p2_y, 872, p2_h, "How draft paths relate")
 
     row_y = p2_y + 72
     s += node_auto(180, row_y, 200, "V3 MTP native", [

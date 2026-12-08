@@ -70,9 +70,9 @@ def main() -> None:
   <rect x="304" y="160" width="52" height="32" class="box hi"/>
   <text x="330" y="174" class="b">v~_t</text>
   <text x="330" y="186" class="s">w3</text>
-  <line x1="126" y1="168" x2="330" y2="168" class="tap"/>
-  <line x1="194" y1="168" x2="330" y2="168" class="tap"/>
-  <line x1="262" y1="168" x2="330" y2="168" class="tap"/>
+  <line x1="126" y1="192" x2="330" y2="200" class="tap"/>
+  <line x1="194" y1="192" x2="330" y2="200" class="tap"/>
+  <line x1="262" y1="192" x2="330" y2="200" class="tap"/>
   <text x="430" y="212" class="s">conv_out_t = w0&#42;v~_t-9 + w1&#42;v~_t-6 + w2&#42;v~_t-3 + w3&#42;v~_t</text>
   <text x="430" y="226" class="s">gap d=3 between taps (not consecutive positions)</text>
 

@@ -121,7 +121,7 @@ def _fuse_block(cx: int, cy: int, k: int) -> str:
 
 def gen() -> None:
     s = ""
-    s += plain(W // 2, 22, "MTP 中间 token 融合方案（V3 Eq.21-23）", cls="t", anchor="middle")
+    s += plain(W // 2, 22, "MTP · intermediate token fusion (V3, Eqs. 21–23)", cls="t", anchor="middle")
 
     s += math_line(
         W // 2,
@@ -137,7 +137,7 @@ def gen() -> None:
     )
 
     # --- A ---
-    s += phase(20, 64, W - 40, 178, "A  单步 decode（位置 t）：主网只跑 1 遍")
+    s += phase(20, 64, W - 40, 178, "A. One backbone pass at position t")
     s += _math_text(
         W // 2,
         88,
@@ -146,7 +146,7 @@ def gen() -> None:
             t_var("x", "1"),
             "<tspan> ... </tspan>",
             t_var("x", "t"),
-            "<tspan>  （已接受前缀）</tspan>",
+            "<tspan>  (accepted prefix)</tspan>",
         ],
         size="10px",
     )
@@ -166,7 +166,7 @@ def gen() -> None:
             "<tspan> layers)</tspan>",
         ],
     )
-    s += _box_math(235, y, 118, 52, MAIN_FILL, MAIN_STROKE, [t_supsub("h", "t", sup="(0)")], "主网 hidden")
+    s += _box_math(235, y, 118, 52, MAIN_FILL, MAIN_STROKE, [t_supsub("h", "t", sup="(0)")], "Hidden state")
     s += _box_math(365, y, 100, 48, HEAD_FILL, HEAD_STROKE, [t_outhead(), "<tspan> (shared)</tspan>"])
     s += _box_math(
         500,
@@ -186,11 +186,11 @@ def gen() -> None:
         W // 2,
         208,
         [
-            "<tspan>主网产出 </tspan>",
+            "<tspan>After </tspan>",
             t_supsub("h", "t", sup="(0)"),
-            "<tspan> 后，MTP 不再重跑 </tspan>",
+            "<tspan> , MTP skips the </tspan>",
             t_var("L", "", italic=True),
-            "<tspan> 层主 Transformer</tspan>",
+            "<tspan>  backbone layers</tspan>",
         ],
         cls="an",
         size="9px",
@@ -199,7 +199,7 @@ def gen() -> None:
         W // 2,
         224,
         [
-            "<tspan>每深度仅 </tspan>",
+            "<tspan>Per depth </tspan>",
             t_trm("k"),
             "<tspan>（1 Block）+ </tspan>",
             t_var("M", "k"),
@@ -209,7 +209,7 @@ def gen() -> None:
     )
 
     # --- B ---
-    s += phase(20, 254, W - 40, 302, "B  MTP 因果链：逐层融合 hidden + 中间 token embed")
+    s += phase(20, 254, W - 40, 302, "B. Fuse the hidden state with each intermediate embedding")
 
     chain_y = 336
     xs = [82, 286, 468, 568, 688]
@@ -286,31 +286,31 @@ def gen() -> None:
         [
             "<tspan>NOT </tspan>",
             t_softmax("<tspan>...</tspan>"),
-            "<tspan> 无依赖并行 </tspan>",
+            "<tspan> Parallel paths </tspan>",
             t_var("x", "t+1"),
             "<tspan>...</tspan>",
             t_var("x", "t+K"),
-            "<tspan>；NOT 主网跑 </tspan>",
+            "<tspan>. No repeated </tspan>",
             t_var("K", "", italic=True),
-            "<tspan> 遍</tspan>",
+            "<tspan> passes</tspan>",
         ],
         cls="st",
         size="9px",
     )
 
     # --- C ---
-    s += phase(20, 562, W - 40, 250, "C  中间 token 来源（训练 vs 推理 draft）")
+    s += phase(20, 562, W - 40, 250, "C. Where intermediate tokens come from")
 
     s += box(40, 592, 340, 200, MAIN_FILL, MAIN_STROKE)
-    s += plain(210, 610, "训练", cls="lb", anchor="middle")
+    s += plain(210, 610, "Training", cls="lb", anchor="middle")
     s += _math_text(
         210,
         632,
         [
-            "<tspan>主网 1 次前向 </tspan>",
+            "<tspan>One pass </tspan>",
             t_arrow(),
             t_supsub("h", "t", sup="(0)"),
-            "<tspan> 全体 </tspan>",
+            "<tspan>All</tspan>",
             t_var("t", "", italic=True),
         ],
         size="10px",
@@ -319,7 +319,7 @@ def gen() -> None:
         210,
         652,
         [
-            "<tspan>中间 token = teacher forcing </tspan>",
+            "<tspan>Teacher-forced tokens </tspan>",
             t_var("x", "t+1"),
             "<tspan>, </tspan>",
             t_var("x", "t+2"),
@@ -343,14 +343,14 @@ def gen() -> None:
     )
 
     s += box(400, 592, 340, 200, MTP_FILL, MTP_STROKE)
-    s += plain(570, 610, "推理（MTP 当 draft）", cls="lb", anchor="middle")
+    s += plain(570, 610, "Drafting", cls="lb", anchor="middle")
     s += _math_text(
         570,
         632,
         [
-            "<tspan>每轮：主网 1 次 verify + MTP 链 </tspan>",
+            "<tspan>One verification plus </tspan>",
             t_var("K", "", italic=True),
-            "<tspan> 小步</tspan>",
+            "<tspan> steps</tspan>",
         ],
         size="10px",
     )
@@ -358,7 +358,7 @@ def gen() -> None:
         570,
         652,
         [
-            "<tspan>中间 token = 上一步 </tspan>",
+            "<tspan>Prior proposal </tspan>",
             t_var("x", "t+k", italic=True),
             "<tspan>（</tspan>",
             t_emb("t+k"),

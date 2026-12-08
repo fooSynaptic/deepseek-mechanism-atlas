@@ -1,6 +1,9 @@
-# 投机解码自测加速比
+# Speculative decoding measurements
 
-> **全文已并入唯一入口**：[投机解码与 DSpark（DeepSeek 推理加速）](../versions/dspark-speculative-decoding.md) **§3 外挂 draft 自测**、**§2 MTP**、**§4 范式总览**。
-> [← V3 MTP](../versions/v3.md#三mtp-multi-token-predictionv3-新增顶层结构) · [← 演进总览 §3.3](./deepseek-version-lineage-20260625.md#33-deepseek-v3)
+> [← Atlas](../README.md) · [Release history](deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
 
-本文件仅保留 **重定向**，避免与 [投机解码与 DSpark](../versions/dspark-speculative-decoding.md) 内容重复维护。
+The experiments now live in [Speculative decoding and DSpark](../versions/dspark-speculative-decoding.md). That chapter separates the Qwen3 draft-model test from the V4 service-level measurements and explains why their speedup ratios answer different questions.
+
+## Related notes
+
+- [DeepSeek-V3](../versions/v3.md)

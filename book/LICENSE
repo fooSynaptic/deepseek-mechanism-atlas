@@ -1,0 +1,26 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 deepseek-mechanism-atlas contributors
+
+This license covers the original documentation, illustrations and reading
+edition in this repository. Third-party materials remain subject to their
+respective licenses, including Engram (Apache License 2.0) and upstream
+materials reproduced in docs/material/.
+
+You may copy and redistribute the material in any medium or format and
+remix, transform and build upon it. Give appropriate credit, provide a
+link to the license and indicate any changes. Do so in a reasonable way
+that does not suggest the licensor endorses you or your use.
+
+You may not impose additional legal terms or technological measures that
+legally restrict others from doing anything the license permits.
+
+Full legal terms: https://creativecommons.org/licenses/by/4.0/legalcode
+License summary: https://creativecommons.org/licenses/by/4.0/
+
+The Python and shell maintenance scripts in scripts/ are separately
+licensed under the MIT License (see LICENSE-MIT).
+
+For DeepSeek papers, model weights and official code, consult the original
+papers and official releases for their license terms. This independent
+guide grants no rights on behalf of DeepSeek.

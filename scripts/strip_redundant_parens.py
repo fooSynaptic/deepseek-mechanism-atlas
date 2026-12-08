@@ -10,23 +10,23 @@ DOCS = REPO / "docs"
 
 # Meta-only parentheticals (full-width or half-width parens).
 STRIP_RES = [
-    re.compile(r"[（(]论文[^）)]*[）)]"),
-    re.compile(r"[（(]原文[^）)]*[）)]"),
-    re.compile(r"[（(]社区[^）)]*[）)]"),
-    re.compile(r"[（(]已合并[）)]"),
-    re.compile(r"[（(]非阅读入口[）)]"),
-    re.compile(r"[（(]对应原文[^）)]*[）)]"),
-    re.compile(r"[（(]Raschka 整理[）)]"),
-    re.compile(r"/ Raschka 整理"),
-    re.compile(r"[（(]DeepSeek 推理加速 · 唯一入口[）)]"),
+    re.compile(r"[（(]\u8bba\u6587[^）)]*[）)]"),
+    re.compile(r"[（(]\u539f\u6587[^）)]*[）)]"),
+    re.compile(r"[（(]\u793e\u533a[^）)]*[）)]"),
+    re.compile(r"[（(]\u5df2\u5408\u5e76[）)]"),
+    re.compile(r"[（(]\u975e\u9605\u8bfb\u5165\u53e3[）)]"),
+    re.compile(r"[（(]\u5bf9\u5e94\u539f\u6587[^）)]*[）)]"),
+    re.compile(r"[（(]Raschka \u6574\u7406[）)]"),
+    re.compile(r"/ Raschka \u6574\u7406"),
+    re.compile(r"[（(]DeepSeek \u63a8\u7406\u52a0\u901f · \u552f\u4e00\u5165\u53e3[）)]"),
     re.compile(r"[（(]arXiv:[^）)]*[）)]"),  # in titles when redundant
 ]
 
-# Keep substantive parens: math, links, short disambiguation like （非xxx） with 非
+# Keep substantive parens: math, links, short disambiguation like （\u975exxx） with \u975e
 KEEP_HINT = re.compile(
     r"[（(]"
-    r"(?:非(?!论文)|约 |仅 |可选|Classical|State|inactive|PD |GPU|CPU|EN\)|"
-    r"0\\s*\\le|k\{|\\$|§\d|见 |含 |相对 |对照 |Figure \d+ —)"
+    r"(?:\u975e(?!\u8bba\u6587)|\u7ea6 |\u4ec5 |\u53ef\u9009|Classical|State|inactive|PD |GPU|CPU|EN\)|"
+    r"0\\s*\\le|k\{|\\$|§\d|\u89c1 |\u542b |\u76f8\u5bf9 |\u5bf9\u7167 |Figure \d+ —)"
 )
 
 

@@ -12,7 +12,7 @@ SKIP_PARTS = {
     "png",
     "__pycache__",
     "node_modules",
-    "《ds-技术报告》",  # book mirrors — skip duplicates
+    "book",  # book mirrors — skip duplicates
 }
 # Canonical SVG roots (avoid duplicate exports from docs/figures copies)
 CANONICAL_ROOTS = (

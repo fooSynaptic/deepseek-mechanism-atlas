@@ -1,9 +1,9 @@
 [book]
 title = "DeepSeek Mechanism Atlas"
 authors = ["fooSynaptic"]
-description = "DeepSeek 机制图谱 — MLA / MoE / DSA / DSpark / V4 infra，非官方 mdBook"
-language = "zh-Hans"
-src = "《ds-技术报告》"
+description = "An independent illustrated guide to DeepSeek architecture, post-training and inference systems."
+language = "en"
+src = "book"
 
 [build]
 build-dir = "mdbook-out"
@@ -28,3 +28,6 @@ level = 1
 
 [output.html.playground]
 editable = false
+
+[preprocessor.protect-math]
+command = "python3 scripts/protect_math.py"

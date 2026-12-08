@@ -134,7 +134,7 @@ def write(name: str, body: str, w: int, h: int, prefix: str, *, math: bool = Fal
         f.write(content)
     ET.parse(p)
     print("OK", name)
-    # 布局 + 结构校验（生成器产出必过）
+    # Check structure and layout before writing.
     import sys
 
     sys.path.insert(0, os.path.join(OUT, "..", "..", "diagrams"))
@@ -143,7 +143,7 @@ def write(name: str, body: str, w: int, h: int, prefix: str, *, math: bool = Fal
     layout_errs = validate_svg(Path(p))
     if layout_errs:
         raise SystemExit(f"FAIL {name}: {', '.join(layout_errs)}")
-    # docs/versions 引用副本
+    # Copies referenced from docs/versions
     if name == "ess-dual-cache.svg":
         fig = os.path.join(OUT, "..", "..", "docs", "figures", "ess", name)
         os.makedirs(os.path.dirname(fig), exist_ok=True)
@@ -155,14 +155,14 @@ def write(name: str, body: str, w: int, h: int, prefix: str, *, math: bool = Fal
 def gen_dsa_pipeline() -> None:
     w, h = 920, 320
     s = ""
-    s += txt(460, 22, "DSA 两阶段稀疏注意力与异构 Cache", "t")
-    s += txt(460, 40, "Indexer O(L^2) 轻量全扫 -> Top-k=2048 -> Core MLA O(Lk)", "st")
+    s += txt(460, 22, "Two-stage sparse attention and the DSA cache", "t")
+    s += txt(460, 40, "Light O(L²) scan → top 2,048 → O(Lk) core MLA", "st")
 
     y = 100
-    s += node(120, y, 130, 72, "Query h_t", ["当前 token"], "#eef4fc", "#4A90D9")
-    s += node(300, y, 150, 72, "Lightning Indexer", ["廉价点积打分", "O(L^2) 小常数"], "#fff8ee", "#E67E22")
-    s += node(500, y, 130, 72, "Top-k", ["k = 2048", "index 集 I"], "#f0faf0", "#27AE60")
-    s += node(720, y, 150, 72, "Core MLA Attn", ["仅 I 内 latent", "O(Lk)"], "#eef4fc", "#4A90D9")
+    s += node(120, y, 130, 72, "Query h_t", ["Query token"], "#eef4fc", "#4A90D9")
+    s += node(300, y, 150, 72, "Lightning Indexer", ["Cheap dot products", "Small O(L²) factor"], "#fff8ee", "#E67E22")
+    s += node(500, y, 130, 72, "Top-k", ["k = 2048", "Indices I"], "#f0faf0", "#27AE60")
+    s += node(720, y, 150, 72, "Core MLA Attn", ["Latents in I", "O(Lk)"], "#eef4fc", "#4A90D9")
 
     s += line(185, y, 225, y)
     s += line(375, y, 435, y)
@@ -171,23 +171,23 @@ def gen_dsa_pipeline() -> None:
     cy = 230
     s += box(60, cy - 40, 200, 80, "#fff0f0", "#e8a0a0")
     s += txt(160, cy - 22, "Indexer-Cache", "lb")
-    s += txt(160, cy - 4, "~16.8%  GPU 常驻", "dt")
-    s += txt(160, cy + 12, "每步全算 indexer", "dt")
+    s += txt(160, cy - 4, "~16.8% on GPU", "dt")
+    s += txt(160, cy + 12, "Scan every step", "dt")
 
     s += box(360, cy - 40, 200, 80, "#f0f4ff", "#a0b8e8")
     s += txt(460, cy - 22, "Latent-Cache", "lb")
-    s += txt(460, cy - 4, "~83.2%  可 ESS offload", "dt")
-    s += txt(460, cy + 12, "仅 top-k entry 进主 attn", "dt")
+    s += txt(460, cy - 4, "~83.2% offloadable", "dt")
+    s += txt(460, cy + 12, "Top-k in attention", "dt")
 
     s += box(660, cy - 40, 200, 80, "#f0faf0", "#8fbc8f")
     s += txt(760, cy - 22, "Index Share", "lb")
-    s += txt(760, cy - 4, "infra 补丁 (后文)", "dt")
-    s += txt(760, cy + 12, "跨层复用 top-k index", "dt")
+    s += txt(760, cy - 4, "Serving changes", "dt")
+    s += txt(760, cy + 12, "Reuse top-k across layers", "dt")
 
     s += line(300, y + 36, 160, cy - 40, "arr-b")
     s += line(500, y + 36, 460, cy - 40, "arr-b")
     s += line(720, y + 36, 760, cy - 40, "arr-g")
-    s += txt(400, 290, "双 Cache 是 Index Share 与 ESS 的结构基础", "an")
+    s += txt(400, 290, "Separate caches enable both Index Share and ESS", "an")
 
     write("dsa-pipeline.svg", s, w, h, "dp")
 
@@ -195,17 +195,17 @@ def gen_dsa_pipeline() -> None:
 def gen_index_share_fffs() -> None:
     w, h = 920, 280
     s = ""
-    s += txt(460, 22, "Index Share: FFFS 跨层 index 复用", "t")
-    s += txt(460, 40, "每 4 层 3 次 indexer + 1 次复用 -> 减 75% indexer 计算", "st")
+    s += txt(460, 22, "Index Share · the FFFS schedule", "t")
+    s += txt(460, 40, "Three fresh selections and one reuse save 25% of indexer calls", "st")
 
     bw, bh = 88, 56
     y = 120
     layers = [
-        (120, "L1", "F", "算 indexer", "#eef4fc", "#4A90D9"),
-        (260, "L2", "F", "算 indexer", "#eef4fc", "#4A90D9"),
-        (400, "L3", "F", "算 indexer", "#eef4fc", "#4A90D9"),
-        (540, "L4", "S", "复用 L3", "#f0faf0", "#27AE60"),
-        (680, "L5", "F", "算 indexer", "#eef4fc", "#4A90D9"),
+        (120, "L1", "F", "Compute", "#eef4fc", "#4A90D9"),
+        (260, "L2", "F", "Compute", "#eef4fc", "#4A90D9"),
+        (400, "L3", "F", "Compute", "#eef4fc", "#4A90D9"),
+        (540, "L4", "S", "Reuse L3", "#f0faf0", "#27AE60"),
+        (680, "L5", "F", "Compute", "#eef4fc", "#4A90D9"),
         (820, "L6", "F", "...", "#f8f9fc", "#c5cee0"),
     ]
     for cx, lid, role, note, fill, stroke in layers:
@@ -223,8 +223,8 @@ def gen_index_share_fffs() -> None:
     s += line(540, y - bh // 2 - 20, 540, y - bh // 2, "arr-g")
     s += txt(470, y - 52, "cached indices", "an")
 
-    s += txt(460, 210, "模式 F F F S 周期重复  |  零额外显存", "st")
-    s += txt(460, 248, "仅适用于 DSA 系 (V3.2 / GLM-5)  |  与 ESS offload 正交", "an")
+    s += txt(460, 210, "Repeat F F F S  |  No extra memory", "st")
+    s += txt(460, 248, "DSA models (V3.2 / GLM-5)  |  Compatible with ESS", "an")
 
     write("index-share-fffs.svg", s, w, h, "is")
 
@@ -254,15 +254,15 @@ def polyline(points, cls="arr-g"):
 
 
 def gen_ess_dual_cache() -> None:
-    """MLA decode 一步: Indexer vs Latent-Cache 分工 (tspan math, svg-diagram-math.mdc)."""
+    """One MLA decode step with separate indexer and latent caches."""
     w, h = 920, 780
     s = ""
-    s += plain(w // 2, 22, "DSA + MLA Decode 一步示例 (token t)", cls="t", anchor="middle")
+    s += plain(w // 2, 22, "One DSA + MLA decode step (token t)", cls="t", anchor="middle")
     s += math_line(
         w // 2,
         40,
         [
-            "<tspan class='s' font-family='system-ui,sans-serif' font-size='11px' fill='#666'>例: </tspan>",
+            "<tspan class='s' font-family='system-ui,sans-serif' font-size='11px' fill='#666'>Example</tspan>",
             t_var("L", "", italic=True),
             "<tspan class='s' font-family='system-ui,sans-serif' font-size='11px' fill='#666'>=32K | top-</tspan>",
             t_var("k", "", italic=False),
@@ -280,11 +280,11 @@ def gen_ess_dual_cache() -> None:
         [t_var("h", "t"), "<tspan> [5120]</tspan>"],
         cls="m",
     )
-    s += plain(460, 88, "当前 decode 隐状态", cls="an", anchor="middle")
+    s += plain(460, 88, "Hidden state", cls="an", anchor="middle")
 
     qy = 108
     s += box(40, qy, 840, 58, "#eff6ff", "#93c5fd")
-    s += plain(460, qy + 18, "MLA Query (每步现算, 不进 KV cache)", cls="lb", anchor="middle")
+    s += plain(460, qy + 18, "MLA query (recomputed each step)", cls="lb", anchor="middle")
     s += math_txt(
         280,
         qy + 40,
@@ -310,7 +310,7 @@ def gen_ess_dual_cache() -> None:
             "<tspan> 192]</tspan>",
         ],
     )
-    s += plain(680, qy + 40, "供 Indexer 打分 + Core Attn", cls="dt", anchor="middle")
+    s += plain(680, qy + 40, "Indexer and attention", cls="dt", anchor="middle")
     s += line(460, 100, 460, qy, "arr-b")
 
     py, ph, pw = 180, 408, 430
@@ -318,9 +318,9 @@ def gen_ess_dual_cache() -> None:
     lcx, rcx = lx + pw // 2, rx + pw // 2
     gutter = (lx + pw + rx) // 2
 
-    s += panel(lx, py, pw, ph, "Indexer 做什么", "#fff7ed", "#fdba74")
-    s += plain(lcx, py + 32, "Indexer-Cache (GPU 常驻 ~16.8%)", cls="dt", anchor="middle")
-    s += plain(lcx, py + 48, "存全长 L 个 indexer 轻量向量 (打分用, 非 MLA 主 KV)", cls="dt", anchor="middle")
+    s += panel(lx, py, pw, ph, "Indexer", "#fff7ed", "#fdba74")
+    s += plain(lcx, py + 32, "Indexer cache (~16.8% on GPU)", cls="dt", anchor="middle")
+    s += plain(lcx, py + 48, "L compact keys for scoring", cls="dt", anchor="middle")
 
     y1 = py + 64
     s += box(lx + 14, y1, pw - 28, 58, "#ffedd5", "#f97316")
@@ -345,9 +345,9 @@ def gen_ess_dual_cache() -> None:
             t_var("O", "L", italic=False),
             "<tspan>; </tspan>",
             t_var("q", "t"),
-            "<tspan>=当前 query, </tspan>",
+            "<tspan>= query, </tspan>",
             t_var("k", "s"),
-            "<tspan>=历史 token </tspan>",
+            "<tspan>= past slot </tspan>",
             t_var("s", "", italic=True),
         ],
         size="9px",
@@ -355,30 +355,30 @@ def gen_ess_dual_cache() -> None:
 
     y2 = y1 + 68
     s += box(lx + 14, y2, pw - 28, 44, "#f0fdf4", "#22c55e")
-    s += plain(lcx, y2 + 18, "Top-k 选择", cls="lb", anchor="middle")
+    s += plain(lcx, y2 + 18, "Top-k", cls="lb", anchor="middle")
     s += math_txt(
         lcx,
         y2 + 34,
         [
             t_var("q", "t"),
-            "<tspan> 从 </tspan>",
+            "<tspan>Of</tspan>",
             t_var("L", "", italic=True),
-            "<tspan> 条历史取 top </tspan>",
+            "<tspan>  slots, take </tspan>",
             t_var("k", "", italic=False),
-            "<tspan>=2048 个下标 </tspan>",
+            "<tspan>=2048 indices </tspan>",
             t_var("s", "", italic=True),
         ],
     )
 
     y3 = y2 + 54
     s += box(lx + 14, y3, pw - 28, 56, "#dcfce7", "#16a34a")
-    s += plain(lcx, y3 + 18, "输出 index 集合 I", cls="lb", anchor="middle")
+    s += plain(lcx, y3 + 18, "Return indices I", cls="lb", anchor="middle")
     s += math_txt(
         lcx,
         y3 + 34,
         [
             t_var("I", "", italic=True),
-            "<tspan> = {12, 45, 891, ...}  共 2048 个历史下标 </tspan>",
+            "<tspan> = {12, 45, 891, ...}  ·  2,048 positions </tspan>",
             t_var("s", "", italic=True),
         ],
     )
@@ -386,7 +386,7 @@ def gen_ess_dual_cache() -> None:
         lcx,
         y3 + 48,
         [
-            "<tspan>只决定 attend 哪些历史 token, 不读 </tspan>",
+            "<tspan>Selects positions without reading </tspan>",
             t_c("KV"),
         ],
         size="9px",
@@ -394,29 +394,29 @@ def gen_ess_dual_cache() -> None:
 
     y4 = y3 + 66
     s += box(lx + 14, y4, pw - 28, 82, "#fff0f0", "#e8a0a0")
-    s += plain(lcx, y4 + 18, "Indexer 不做的事", cls="lb", anchor="middle")
-    s += plain(lcx, y4 + 34, "x 不升维 latent  |  x 不算 softmax", cls="dt", anchor="middle")
-    s += plain(lcx, y4 + 48, "x 不 offload (每步必须全长扫)", cls="dt", anchor="middle")
+    s += plain(lcx, y4 + 18, "Excluded work", cls="lb", anchor="middle")
+    s += plain(lcx, y4 + 34, "No expansion or softmax", cls="dt", anchor="middle")
+    s += plain(lcx, y4 + 48, "Always on GPU for the scan", cls="dt", anchor="middle")
     s += math_txt(
         lcx,
         y4 + 62,
-        ["<tspan>x 不存 512 维 </tspan>", t_c("KV")],
+        ["<tspan>No 512-D </tspan>", t_c("KV")],
         size="9px",
     )
 
-    s += panel(rx, py, pw, ph, "Latent-Cache 做什么", "#eff6ff", "#93c5fd")
-    s += plain(rcx, py + 32, "Latent-Cache (~83.2%, ESS 可 offload)", cls="dt", anchor="middle")
+    s += panel(rx, py, pw, ph, "Latent storage", "#eff6ff", "#93c5fd")
+    s += plain(rcx, py + 32, "Latents (~83.2%, ESS can offload)", cls="dt", anchor="middle")
     s += math_txt(
         rcx,
         py + 48,
         [
-            "<tspan>存每历史 </tspan>",
+            "<tspan>Store per </tspan>",
             t_var("s", "", italic=True),
             "<tspan>: </tspan>",
             t_c("KV", "s"),
             "<tspan> [512] + </tspan>",
             t_supsub("k", "", sup="R"),
-            "<tspan>; Decode 只读 </tspan>",
+            "<tspan>. Read </tspan>",
             t_var("s", "", italic=True),
             t_in(),
             t_var("I", "", italic=True),
@@ -430,20 +430,20 @@ def gen_ess_dual_cache() -> None:
         rcx,
         r1 + 18,
         [
-            "<tspan>ESS Prefetch (仅 </tspan>",
+            "<tspan>ESS fetch ( </tspan>",
             t_var("I", "", italic=True),
-            "<tspan> 内 entry)</tspan>",
+            "<tspan>  only)</tspan>",
         ],
         cls="lb",
     )
-    s += plain(rcx, r1 + 34, "GPU 热池命中直接用  |  miss 则 FlashTrans 拉回", cls="dt", anchor="middle")
+    s += plain(rcx, r1 + 34, "Use GPU hits and fetch misses via FlashTrans", cls="dt", anchor="middle")
     s += math_txt(
         rcx,
         r1 + 48,
         [
-            "<tspan>656B/entry  |  相邻 step 的 </tspan>",
+            "<tspan>656 B/entry | adjacent </tspan>",
             t_var("I", "", italic=True),
-            "<tspan> 重叠高</tspan>",
+            "<tspan> overlap</tspan>",
         ],
         size="9px",
     )
@@ -454,7 +454,7 @@ def gen_ess_dual_cache() -> None:
         rcx,
         r2 + 18,
         [
-            "<tspan>升维 (仅 </tspan>",
+            "<tspan>Expand ( </tspan>",
             t_var("s", "", italic=True),
             t_in(),
             t_var("I", "", italic=True),
@@ -480,7 +480,7 @@ def gen_ess_dual_cache() -> None:
         ],
         size="9px",
     )
-    s += plain(rcx, r2 + 48, "2048 个历史 token x 128 头, 现场展开", cls="dt", anchor="middle")
+    s += plain(rcx, r2 + 48, "2,048 positions × 128 heads", cls="dt", anchor="middle")
 
     r3 = r2 + 68
     s += box(rx + 14, r3, pw - 28, 58, "#eef4fc", "#4A90D9")
@@ -515,14 +515,14 @@ def gen_ess_dual_cache() -> None:
             t_var("O", "Lk", italic=False),
             "<tspan>  </tspan>",
             t_var("k", "", italic=False),
-            "<tspan>=2048  |  精度敏感主算子</tspan>",
+            "<tspan>=2048 | precision-sensitive</tspan>",
         ],
         size="9px",
     )
 
     r4 = r3 + 68
     s += box(rx + 14, r4, pw - 28, 64, "#f0f4ff", "#a0b8e8")
-    s += plain(rcx, r4 + 18, "输出", cls="lb", anchor="middle")
+    s += plain(rcx, r4 + 18, "Output", cls="lb", anchor="middle")
     s += math_txt(
         rcx,
         r4 + 34,
@@ -539,9 +539,9 @@ def gen_ess_dual_cache() -> None:
         rcx,
         r4 + 48,
         [
-            "<tspan>本步新 </tspan>",
+            "<tspan>New</tspan>",
             t_c("KV", "t"),
-            "<tspan> 写回 cache (D2H 可 offload)</tspan>",
+            "<tspan> cache write (optional D2H)</tspan>",
         ],
         size="9px",
     )
@@ -567,30 +567,30 @@ def gen_ess_dual_cache() -> None:
 
     by = 604
     s += box(80, by, 760, 92, "#f8fafc", "#64748b")
-    s += plain(460, by + 20, "ESS: Latent-Cache 分层存储", cls="lb", anchor="middle")
+    s += plain(460, by + 20, "ESS storage tiers", cls="lb", anchor="middle")
     s += math_txt(
         260,
         by + 42,
-        ["<tspan>GPU Sparse Memory Pool (LRU 热 </tspan>", t_c("KV"), "<tspan>)</tspan>"],
+        ["<tspan>GPU sparse pool (hot </tspan>", t_c("KV"), "<tspan>)</tspan>"],
     )
-    s += plain(660, by + 42, "CPU 冷 latent 池 (DRAM)", cls="dt", anchor="middle")
-    s += plain(460, by + 60, "Indexer-Cache 始终在 GPU  |  仅 Latent-Cache 走 offload", cls="dt", anchor="middle")
-    s += plain(460, by + 76, "Layer-wise DA/DBA overlap 掩盖 prefetch 延迟", cls="dt", anchor="middle")
+    s += plain(660, by + 42, "CPU pool (cold)", cls="dt", anchor="middle")
+    s += plain(460, by + 60, "Indexer keys stay on GPU. Only latents move.", cls="dt", anchor="middle")
+    s += plain(460, by + 76, "Overlap DA/DBA layers with prefetch", cls="dt", anchor="middle")
     s += line(rcx, r4 + 64, 460, by, "arr-g")
 
     s += math_txt(
         460,
         758,
         [
-            "<tspan>当前 </tspan>",
+            "<tspan>Now</tspan>",
             t_var("q", "t"),
-            "<tspan> 选历史 top-</tspan>",
+            "<tspan> Take top-</tspan>",
             t_var("k", "", italic=False),
-            "<tspan> 下标 </tspan>",
+            "<tspan> indices</tspan>",
             t_var("I", "", italic=True),
-            "<tspan> + Latent-Cache 仅对 </tspan>",
+            "<tspan> . MLA reads </tspan>",
             t_var("I", "", italic=True),
-            "<tspan> 内 token 做 MLA</tspan>",
+            "<tspan>  only</tspan>",
         ],
         cls="an",
     )
@@ -603,16 +603,16 @@ def blt(x, y, s):
 
 
 def gen_lightning_indexer_forward() -> None:
-    """Decode 一步 Indexer 前向: 固定 t 遍历 s, 输入输出 (tspan math)."""
+    """One decode step of the indexer with fixed t and varying s."""
     w, h = 920, 660
     s = ""
     s += math_txt(
         460,
         22,
         [
-            t_cn("Lightning Indexer: Decode 一步前向 ("),
+            t_cn("Lightning Indexer at decode ("),
             t_var("t"),
-            t_cn(" 固定, 遍历 "),
+            t_cn("  fixed, scan "),
             t_var("s"),
             t_cn(")"),
         ],
@@ -622,13 +622,13 @@ def gen_lightning_indexer_forward() -> None:
         460,
         40,
         [
-            t_cn("例 "),
+            t_cn("Example"),
             t_loss(),
-            t_cn("=8 已生成 | 当前 "),
+            t_cn("=8 past tokens | now "),
             t_var("t", "9"),
-            t_cn(" | 实际 "),
+            t_cn(" | in practice "),
             t_loss(),
-            t_cn(" 可达 128K, "),
+            t_cn("  up to 128K, "),
             t_var("k", "", italic=False),
             t_cn("=2048"),
         ],
@@ -640,23 +640,23 @@ def gen_lightning_indexer_forward() -> None:
     lx, mx, ox = 24, 312, 624
     lcx, mcx, ocx = lx + pw // 2, mx + pw // 2, ox + pw // 2
 
-    # --- 输入 ---
+    # Inputs
     s += panel(lx, py, pw, ph, "", "#eff6ff", "#93c5fd")
     s += math_txt(
         lcx,
         py + 16,
-        [t_cn("输入 (decode step "), t_var("t", "9"), t_cn(")")],
+        [t_cn("Input (decode step "), t_var("t", "9"), t_cn(")")],
         cls="fm lb",
     )
     y = py + 36
     s += box(lx + 12, y, pw - 24, 44, "#dbeafe", "#2563eb")
     s += math_txt(lcx, y + 18, [t_var("h", "9"), t_cn("  [5120]")], cls="fm lb")
-    s += plain(lcx, y + 34, "当前 token 隐状态 (本步唯一新算)", cls="dt", anchor="middle")
+    s += plain(lcx, y + 34, "Current hidden state (new this step)", cls="dt", anchor="middle")
     y += 54
     s += math_txt(
         lcx,
         y,
-        [t_cn("Indexer-Cache (GPU, 全长 "), t_loss(), t_cn(" 行)")],
+        [t_cn("Indexer cache (GPU, all "), t_loss(), t_cn(" rows)")],
         cls="fm lb",
     )
     y += 16
@@ -672,14 +672,14 @@ def gen_lightning_indexer_forward() -> None:
                 t_var("k", rk),
                 t_cn("  ["),
                 t_var("d", "I"),
-                t_cn("]  (indexer key, 已缓存)"),
+                t_cn("]  (cached key)"),
             ],
         )
         ry += 22
     s += math_txt(
         lcx,
         y + 152,
-        [t_cn("每行 = 历史 token "), t_var("s"), t_cn(" 的 indexer "), t_var("K", "", italic=False)],
+        [t_cn("Row for token "), t_var("s"), t_cn("  · key "), t_var("K", "", italic=False)],
         cls="fm dt",
         size="9px",
     )
@@ -688,13 +688,13 @@ def gen_lightning_indexer_forward() -> None:
     s += math_txt(
         lcx,
         y + 18,
-        [t_var("K", "", italic=False), t_cn(" 从哪来? (历史 write)")],
+        [t_var("K", "", italic=False), t_cn(" Origin (earlier write)")],
         cls="fm lb",
     )
     s += blt_math(
         lx + 22,
         y + 36,
-        [t_cn("- token "), t_var("s"), t_cn(" 当时算完 "), t_var("h", "s")],
+        [t_cn("- token "), t_var("s"), t_cn(" After computing "), t_var("h", "s")],
     )
     s += blt_math(
         lx + 22,
@@ -706,33 +706,33 @@ def gen_lightning_indexer_forward() -> None:
             t_w("IK"),
             t_cn(" proj("),
             t_var("h", "s"),
-            t_cn(")  append 第 "),
+            t_cn(") append at "),
             t_var("s"),
-            t_cn(" 行"),
+            t_cn("row"),
         ],
     )
     s += blt_math(
         lx + 22,
         y + 64,
         [
-            t_cn("- 本步 "),
+            t_cn(" · now "),
             t_var("t", "9"),
-            t_cn(" 只读, 不重算 "),
+            t_cn(" Read only "),
             t_var("k", "1"),
             t_cn(".."),
             t_var("k", "8"),
         ],
     )
 
-    # --- 前向 ---
+    # Forward pass
     s += panel(mx, py, pw, ph, "", "#fff7ed", "#fdba74")
     s += math_txt(
         mcx,
         py + 16,
         [
-            t_cn("Indexer 前向 (固定 "),
+            t_cn("Indexer pass (fix "),
             t_var("t"),
-            t_cn(", 遍历 "),
+            t_cn(", scan "),
             t_var("s"),
             t_cn(")"),
         ],
@@ -743,7 +743,7 @@ def gen_lightning_indexer_forward() -> None:
     s += math_txt(
         mcx,
         y + 18,
-        [t_cn("Step A: 算当前 "), t_var("Q", "", italic=False)],
+        [t_cn("A. Compute current "), t_var("Q", "", italic=False)],
         cls="fm lb",
     )
     s += math_txt(
@@ -769,7 +769,7 @@ def gen_lightning_indexer_forward() -> None:
     s += math_txt(
         mcx,
         y + 48,
-        [t_cn("仅 query 侧现算; "), t_var("K", "", italic=False), t_cn(" 全在 cache")],
+        [t_cn("New query only "), t_var("K", "", italic=False), t_cn("  cached")],
         cls="fm dt",
         size="9px",
     )
@@ -778,7 +778,7 @@ def gen_lightning_indexer_forward() -> None:
     s += math_txt(
         mcx,
         y + 18,
-        [t_cn("Step B: 对每个历史 "), t_var("s"), t_cn(" 打分")],
+        [t_cn("B. For each prior "), t_var("s"), t_cn(" score")],
         cls="fm lb",
     )
     s += blt_math(
@@ -802,12 +802,12 @@ def gen_lightning_indexer_forward() -> None:
     s += blt_math(
         mx + 34,
         y + 68,
-        [t_cn("固定 "), t_var("t", "9"), t_cn(", "), t_var("s"), t_cn(" 从 1 扫到 "), t_loss()],
+        [t_cn("Fix"), t_var("t", "9"), t_cn(", "), t_var("s"), t_cn("  from 1 to "), t_loss()],
     )
     s += math_txt(
         mcx,
         y + 88,
-        [t_loss(), t_cn("=8 次点积 "), t_arrow(), t_cn(" 8 个标量")],
+        [t_loss(), t_cn("=8 dots "), t_arrow(), t_cn(" 8 scalars")],
         cls="fm dt",
         size="9px",
     )
@@ -816,11 +816,11 @@ def gen_lightning_indexer_forward() -> None:
         y + 102,
         [
             t_var("q", "9"),
-            t_cn(" 选 "),
+            t_cn("Select"),
             t_var("k", "s"),
-            t_cn(", 不是 "),
+            t_cn(", not "),
             t_var("k", "s"),
-            t_cn(" 选 "),
+            t_cn("Select"),
             t_var("q", "9"),
         ],
         cls="fm an",
@@ -838,11 +838,11 @@ def gen_lightning_indexer_forward() -> None:
         mcx,
         y + 34,
         [
-            t_cn("取 "),
+            t_cn("Take"),
             t_idx("9,s"),
-            t_cn(" 最高的 "),
+            t_cn(" top"),
             t_var("k", "", italic=False),
-            t_cn("=2048 个下标 "),
+            t_cn("=2048 indices "),
             t_var("s"),
         ],
         cls="fm",
@@ -868,7 +868,7 @@ def gen_lightning_indexer_forward() -> None:
     )
     y += 54
     s += box(mx + 12, y, pw - 24, 56, "#fff0f0", "#e8a0a0")
-    s += plain(mcx, y + 18, "Indexer 不算", cls="lb", anchor="middle")
+    s += plain(mcx, y + 18, "Indexer skips", cls="lb", anchor="middle")
     s += math_txt(
         mcx,
         y + 34,
@@ -876,17 +876,17 @@ def gen_lightning_indexer_forward() -> None:
         cls="fm",
         size="9px",
     )
-    s += plain(mcx, y + 48, "Latent-Cache 升维在 Core MLA", cls="dt", anchor="middle")
+    s += plain(mcx, y + 48, "Core MLA expands latent KV", cls="dt", anchor="middle")
 
-    # --- 输出 ---
+    # Outputs
     s += panel(ox, py, pw, ph, "", "#f0fdf4", "#86efac")
-    s += plain(ocx, py + 16, "输出", cls="lb", anchor="middle")
+    s += plain(ocx, py + 16, "Output", cls="lb", anchor="middle")
     y = py + 36
     s += box(ox + 12, y, pw - 24, 64, "#dcfce7", "#16a34a")
     s += math_txt(
         ocx,
         y + 18,
-        [t_cn("分数向量 (长度 "), t_loss(), t_cn(")")],
+        [t_cn("Scores (length "), t_loss(), t_cn(")")],
         cls="fm lb",
     )
     s += math_txt(
@@ -910,9 +910,9 @@ def gen_lightning_indexer_forward() -> None:
         [
             t_cn("shape ["),
             t_loss(),
-            t_cn("], 每个 "),
+            t_cn("], one per "),
             t_var("s"),
-            t_cn(" 一个 "),
+            t_cn("position"),
             t_idx("t,s"),
         ],
         cls="fm",
@@ -923,7 +923,7 @@ def gen_lightning_indexer_forward() -> None:
     s += math_txt(
         ocx,
         y + 18,
-        [t_cn("index 集 "), t_var("I", "", italic=True)],
+        [t_cn("Index set "), t_var("I", "", italic=True)],
         cls="fm lb",
     )
     s += math_txt(
@@ -933,7 +933,7 @@ def gen_lightning_indexer_forward() -> None:
             t_var("I", "", italic=True),
             t_cn(" = {3, 5, 8, ...}  ("),
             t_var("k", "", italic=False),
-            t_cn(" 个历史下标 "),
+            t_cn("  past slots "),
             t_var("s"),
             t_cn(")"),
         ],
@@ -944,9 +944,9 @@ def gen_lightning_indexer_forward() -> None:
         ocx,
         y + 50,
         [
-            t_cn("例 "),
+            t_cn("Example"),
             t_loss(),
-            t_cn("=8 时 "),
+            t_cn("=8 case "),
             t_var("k", "", italic=False),
             t_cn("=min(2048,"),
             t_loss(),
@@ -957,16 +957,16 @@ def gen_lightning_indexer_forward() -> None:
     )
     y += 74
     s += box(ox + 12, y, pw - 24, 72, "#eff6ff", "#93c5fd")
-    s += plain(ocx, y + 18, "交给 Core MLA", cls="lb", anchor="middle")
+    s += plain(ocx, y + 18, "To core MLA", cls="lb", anchor="middle")
     s += math_txt(
         ocx,
         y + 34,
         [
-            t_cn("只读 Latent-Cache 中 "),
+            t_cn("Read only latent "),
             t_var("s"),
             t_in(),
             t_var("I", "", italic=True),
-            t_cn(" 的行"),
+            t_cn(" rows"),
         ],
         cls="fm",
         size="9px",
@@ -974,36 +974,36 @@ def gen_lightning_indexer_forward() -> None:
     s += math_txt(
         ocx,
         y + 48,
-        [t_cn("升维 "), t_var("K", "", italic=False), t_cn("/"), t_var("V"), t_cn(" + softmax attention")],
+        [t_cn("Expand"), t_var("K", "", italic=False), t_cn("/"), t_var("V"), t_cn(" + softmax attention")],
         cls="fm",
         size="9px",
     )
     s += math_txt(
         ocx,
         y + 62,
-        [t_cn("输出 "), t_var("u", "9"), t_arrow(), t_cn(" 下一层 / 写 "), t_c("KV", "9")],
+        [t_cn("Output"), t_var("u", "9"), t_arrow(), t_cn(" Next layer / write "), t_c("KV", "9")],
         cls="fm",
         size="9px",
     )
     y += 86
     s += box(ox + 12, y, pw - 24, 56, "#f8fafc", "#64748b")
-    s += plain(ocx, y + 18, "本步同时写入 (非 Indexer 输出)", cls="lb", anchor="middle")
+    s += plain(ocx, y + 18, "Concurrent cache writes", cls="lb", anchor="middle")
     s += math_txt(
         ocx,
         y + 34,
-        [t_var("k", "9"), t_cn(" "), t_arrow(), t_cn(" Indexer-Cache 第 9 行")],
+        [t_var("k", "9"), t_cn(" "), t_arrow(), t_cn(" Indexer row 9")],
         cls="fm",
         size="9px",
     )
     s += math_txt(
         ocx,
         y + 48,
-        [t_c("KV", "9"), t_arrow(), t_cn(" Latent-Cache 第 9 行")],
+        [t_c("KV", "9"), t_arrow(), t_cn(" Latent row 9")],
         cls="fm",
         size="9px",
     )
 
-    # --- 箭头 ---
+    # Arrows
     s += line(lx + pw, py + 70, mx, py + 70, "arr-b")
     s += line(lx + pw, py + 160, mx, py + 160, "arr-b")
     arrow_y = py + 120
@@ -1012,13 +1012,13 @@ def gen_lightning_indexer_forward() -> None:
     label_w = 48
     s += math_label_bg(gap_cx - label_w // 2, arrow_y - 11, label_w, 22, [t_idx("t,s")])
 
-    # --- 底栏 ---
+    # Footer
     by = 508
     s += box(40, by, 840, 88, "#f8fafc", "#94a3b8")
     s += math_txt(
         460,
         by + 18,
-        [t_var("t"), t_cn(" 与 "), t_var("s"), t_cn(" 分工 (一层 decode 步)")],
+        [t_var("t"), t_cn("and"), t_var("s"), t_cn("  roles in decode")],
         cls="fm lb",
     )
     s += math_txt(
@@ -1026,9 +1026,9 @@ def gen_lightning_indexer_forward() -> None:
         by + 40,
         [
             t_var("t"),
-            t_cn(" = 当前步 (1 个 "),
+            t_cn(" = step (one "),
             t_var("h", "t"),
-            t_cn(", 1 个 "),
+            t_cn(", one "),
             t_var("q", "t"),
             t_cn(")"),
         ],
@@ -1040,11 +1040,11 @@ def gen_lightning_indexer_forward() -> None:
         by + 40,
         [
             t_var("s"),
-            t_cn(" = 历史槽位 ("),
+            t_cn(" = past slot ("),
             t_loss(),
-            t_cn(" 个 "),
+            t_cn(" entries"),
             t_var("k", "s"),
-            t_cn(" 已在 cache)"),
+            t_cn("  cached)"),
         ],
         cls="fm",
         size="9px",
@@ -1053,17 +1053,17 @@ def gen_lightning_indexer_forward() -> None:
         460,
         by + 58,
         [
-            t_cn("操作: 固定 "),
+            t_cn("Fix "),
             t_var("t"),
             t_cn(", for "),
             t_var("s"),
             t_cn(" in 1.."),
             t_loss(),
-            t_cn(" 得 "),
+            t_cn(" to get"),
             t_idx("t,s"),
-            t_cn("; Top-k 得 "),
+            t_cn(". Top-k yields "),
             t_var("I", "", italic=True),
-            t_cn("; Core MLA 用 "),
+            t_cn(". MLA reads "),
             t_var("I", "", italic=True),
         ],
         cls="fm",
@@ -1073,39 +1073,39 @@ def gen_lightning_indexer_forward() -> None:
         460,
         by + 74,
         [
-            t_cn("Prefill 同理: 当前行 "),
+            t_cn("Prefill row "),
             t_var("t"),
-            t_cn(" 对 "),
+            t_cn(" scores"),
             t_var("s"),
             t_cn("<"),
             t_var("t"),
-            t_cn(" 打分; 每行结束 append "),
+            t_cn(" . Append after each row "),
             t_var("k", "t"),
         ],
         cls="fm an",
         size="9px",
     )
 
-    s += plain(460, 638, "完整 MLA+Latent 分工见 ess-dual-cache.svg", cls="an", anchor="middle")
+    s += plain(460, 638, "See ess-dual-cache.svg for MLA and latent storage", cls="an", anchor="middle")
 
     write("lightning-indexer-forward.svg", s, w, h, "lif", math=True)
 
 
 def gen_lightning_indexer_t_s_direction() -> None:
-    """§3 位置 t/s、Top-k 方向示意（原 ASCII 图）。"""
+    """Query position, key positions and the direction of top-k selection."""
     w, h = 920, 340
     s = ""
     s += math_txt(
         460,
         22,
         [
-            t_cn("位置 "),
+            t_cn("Position"),
             t_var("t"),
             t_cn(" / "),
             t_var("s"),
-            t_cn(" 与 Top-"),
+            t_cn("  and top-"),
             t_var("k", "", italic=False),
-            t_cn(" 方向"),
+            t_cn(" direction"),
         ],
         cls="fm t",
     )
@@ -1113,18 +1113,18 @@ def gen_lightning_indexer_t_s_direction() -> None:
         460,
         40,
         [
-            t_cn("固定当前 "),
+            t_cn("Fix query "),
             t_var("q", "t"),
-            t_cn("，对每条历史 "),
+            t_cn(", score each "),
             t_var("k", "s"),
-            t_cn(" 打分 -> Top-"),
+            t_cn("  → top-"),
             t_var("k", "", italic=False),
         ],
         cls="fm st",
         size="10px",
     )
 
-    # 历史 cache 行
+    # Previous cache rows
     y_row = 88
     slots = [(120, "1"), (220, "2"), (320, "3"), (420, "..."), (520, "L")]
     for cx, lab in slots:
@@ -1139,54 +1139,54 @@ def gen_lightning_indexer_t_s_direction() -> None:
             s += txt(cx, y_row + 24, "...", "lb")
 
     s += txt(620, y_row + 18, "Indexer-Cache", "an")
-    s += txt(620, y_row + 34, "历史行", "dt")
+    s += txt(620, y_row + 34, "Past", "dt")
 
-    # 当前 t
+    # Current position t
     s += box(760, y_row, 100, 52, "#eef4fc", "#4A90D9")
-    s += math_txt(810, y_row + 20, [t_cn("当前 "), t_var("t")], cls="fm lb")
+    s += math_txt(810, y_row + 20, [t_cn("Now"), t_var("t")], cls="fm lb")
     s += math_txt(810, y_row + 38, [t_var("q", "t")], cls="fm dt", size="9px")
 
-    # 打分方向箭头 q_t -> 各 k_s
+    # Scoring direction from q_t to each k_s
     s += line(712, y_row + 26, 556, y_row + 26, "arr-b")
-    s += math_txt(680, y_row + 14, [t_var("q", "t"), t_cn(" 打分")], cls="fm an", size="9px")
+    s += math_txt(680, y_row + 14, [t_var("q", "t"), t_cn(" score")], cls="fm an", size="9px")
 
     # Top-k
     y_topk = 178
     s += line(320, y_row + 52, 320, y_topk - 28, "arr")
     s += line(520, y_row + 52, 520, y_topk - 28, "arr")
-    s += node(460, y_topk, 200, 48, "Top-k Selector", ["取分数最高的 k 个历史下标 s"], "#f0faf0", "#27AE60")
+    s += node(460, y_topk, 200, 48, "Top-k Selector", ["Take the k highest-scoring positions s"], "#f0faf0", "#27AE60")
 
     y_out = 248
     s += line(460, y_topk + 24, 460, y_out - 28, "arr-g")
     s += math_txt(
         460,
         y_out,
-        [t_cn("index 集 "), t_var("I", "", italic=False), t_cn("（"), t_var("k", "", italic=False), t_cn(" 个 "), t_var("s", "", italic=False), t_cn("）")],
+        [t_cn("Index set "), t_var("I", "", italic=False), t_cn("（"), t_var("k", "", italic=False), t_cn(" entries"), t_var("s", "", italic=False), t_cn("）")],
         cls="fm lb",
     )
     s += math_txt(
         460,
         y_out + 18,
-        [t_cn("Core MLA 只 attend 这 "), t_var("k", "", italic=False), t_cn(" 个历史位置")],
+        [t_cn("Core MLA reads these "), t_var("k", "", italic=False), t_cn("  positions")],
         cls="fm dt",
         size="9px",
     )
 
-    # 多头 j（与 s 无关）
+    # Heads j, independent of s
     y_head = 300
     s += box(40, y_head - 20, 840, 36, "#fffbeb", "#f59e0b", rx=4)
     s += math_txt(
         460,
         y_head + 2,
         [
-            t_cn("多头 indexer："),
+            t_cn("Multi-head indexer"),
             t_supsub("q", "t,1"),
             t_cn(", …, "),
             t_supsub("q", "t,j"),
             t_cn(", … — "),
             t_var("j", "", italic=False),
-            t_cn(" 是头编号，"),
-            t_cn("≠ 历史下标 "),
+            t_cn("  is a head,"),
+            t_cn(" ≠ position "),
             t_var("s"),
         ],
         cls="fm dt",
@@ -1197,33 +1197,33 @@ def gen_lightning_indexer_t_s_direction() -> None:
 
 
 def gen_dsa_three_stage() -> None:
-    """每层三阶段竖向数据流（对应 dsa-sparse-attention.md 表下 ASCII 图）。"""
+    """The three stages of a sparse attention layer."""
     w, h = 920, 320
     cx = 460
     s = ""
-    s += txt(cx, 22, "DSA 每层三阶段数据流", "t")
-    s += txt(cx, 40, "Query + 全长历史 -> Indexer -> Top-k -> Core MLA", "st")
+    s += txt(cx, 22, "Three stages of a DSA layer", "t")
+    s += txt(cx, 40, "Query and history → indexer → top-k → core MLA", "st")
 
     y_idx = 78
-    s += node(200, y_idx, 128, 56, "Query h_t", ["当前 token"], "#eef4fc", "#4A90D9")
-    s += node(cx, y_idx, 168, 56, "Lightning Indexer", ["对全长历史打分"], "#fff8ee", "#E67E22")
-    s += node(720, y_idx, 148, 56, "全长 latent 历史", ["Indexer-Cache"], "#f0f4ff", "#a0b8e8")
+    s += node(200, y_idx, 128, 56, "Query h_t", ["Query token"], "#eef4fc", "#4A90D9")
+    s += node(cx, y_idx, 168, 56, "Lightning Indexer", ["Score history"], "#fff8ee", "#E67E22")
+    s += node(720, y_idx, 148, 56, "All latents", ["Indexer-Cache"], "#f0f4ff", "#a0b8e8")
     s += line(264, y_idx, 376, y_idx)
     s += line(544, y_idx, 646, y_idx)
 
     y_topk = 168
     s += line(cx, y_idx + 28, cx, y_topk - 26, "arr")
     s += txt(cx + 72, 148, "top-k (2048)", "an")
-    s += node(cx, y_topk, 168, 52, "Top-k Selector", ["index 集 I"], "#f0faf0", "#27AE60")
+    s += node(cx, y_topk, 168, 52, "Top-k Selector", ["Indices I"], "#f0faf0", "#27AE60")
 
     y_core = 228
     s += line(cx, y_topk + 26, cx, y_core - 28, "arr")
-    s += node(cx, y_core, 180, 56, "Core MLA Attention", ["仅 I 内 latent"], "#eef4fc", "#4A90D9")
+    s += node(cx, y_core, 180, 56, "Core MLA Attention", ["Latents in I"], "#eef4fc", "#4A90D9")
     s += line(cx + 90, y_core, 800, y_core, "arr-g")
-    s += txt(850, y_core + 4, "输出", "lb")
+    s += txt(850, y_core + 4, "Output", "lb")
 
     y_lat = 298
-    s += node(cx, y_lat, 200, 48, "Latent-Cache", ["被选中的 entries"], "#f0f4ff", "#a0b8e8")
+    s += node(cx, y_lat, 200, 48, "Latent-Cache", ["Selected entries"], "#f0f4ff", "#a0b8e8")
     s += line(cx, y_lat - 24, cx, y_core + 28, "arr-b")
 
     write("dsa-three-stage.svg", s, w, h, "dts")

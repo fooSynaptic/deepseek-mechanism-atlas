@@ -1,6 +1,9 @@
-# DeepSeek-LLM V1 技术报告精读
+# DeepSeek LLM reading notes
 
-> **已并入** [DeepSeek-LLM V1](../versions/v1.md)（含 Figure 2–5 / Table 3–4 插图）
-> [← V1→V3 演进](./deepseek-v1-to-v3-lineage.md) · [← 演进总览 §3.1 V1](./deepseek-version-lineage-20260625.md#31-deepseek-llm-v1)
+> [← Atlas](../README.md) · [Release history](deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
 
-请阅读 [DeepSeek-LLM V1](../versions/v1.md) 全文。
+The V1 material is organized around three questions. [The model overview](../versions/v1.md) describes the dense baseline. [The technical report](../versions/v1-technical-report.md) walks through the scaling experiments and training choices. [The tokenizer note](../versions/v1-bbpe-tokenizer.md) shows how the vocabulary turns raw bytes into the units used in those experiments.
+
+## Related notes
+
+- [From dense V1 to sparse V3](deepseek-v1-to-v3-lineage.md)

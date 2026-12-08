@@ -8,7 +8,7 @@ This work seeks to reproduce those paper claims on a convenient open mix ([`data
 
 Product DeepSeek-V2/V3 training (236B / 671B) and starting from a pretrained checkpoint are **out of scope**. Absolute paper Pile CE is out of scope as a target.
 
-Schematic: [`figures/dsmoe_vs_gshard.svg`](figures/dsmoe_vs_gshard.svg).
+![DeepSeekMoE and GShard architectures](figures/dsmoe_vs_gshard.svg)
 
 **Parallelism (locked):** data parallel only — full MoE replica per rank; no expert parallel; no token dropping. Closed 10B recipe: `WORLD=20` → ~4M-token global batch (changing `world_size` changes the batch). CPU / single-GPU checks: [`REPRODUCE.md`](REPRODUCE.md).
 
@@ -66,7 +66,7 @@ Shared across both MoE arms:
 | Layers | 9 | 9 |
 | $d_\mathrm{model}$ | 1280 | 1280 |
 | Heads | 10 × 128 | 10 × 128 |
-| Block | not fully specified | V1 block: Pre-Norm RMSNorm, SwiGLU $8/3\,d$, RoPE, MHA (same as [ds-v1-isoflop](../../v1-isoflop/docs/EXPERIMENT_DESIGN.md); intro: [README](../../v1-isoflop/README.md)) |
+| Block | not fully specified | V1 block: Pre-Norm RMSNorm, SwiGLU $8/3\,d$, RoPE, MHA (same as the V1 IsoFLOP reference run) |
 | MoE placement | every FFN | every FFN |
 | Total expert params | 16× dense FFN | 16× dense FFN |
 | Activated expert params | 2× dense FFN | 2× dense FFN |
@@ -176,9 +176,9 @@ Not in this work: aux-loss-free (V3), Hash MoE (V4), expert parallel, MTP, MLA.
 
 ## 8. Implementation notes
 
-Fork the IsoFLOP trainer ([ds-v1-isoflop](../../v1-isoflop/README.md)) rather than Megatron:
+Fork the IsoFLOP trainer (the V1 reference implementation) rather than Megatron:
 
-- Same training stack, same `data_l2`, same data-parallel recipe (block lock: [v1 DESIGN](../../v1-isoflop/docs/EXPERIMENT_DESIGN.md)).
+- Same training stack, same `data_l2`, same data-parallel recipe (keeping the V1 block fixed).
 - New `src/moe.py`: GShard Top-2 and DeepSeekMoE shared+Top-7 on top of the V1 `Block`.
 - Log per-step: loss, tok/s, `max_expert_frac`, `balance_loss`.
 - Checkpoint `last.pt` periodically; stop with SIGTERM (no `kill -9`).

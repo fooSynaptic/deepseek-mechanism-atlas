@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""从 Thinking with Visual Primitives PDF 截取 Figure / Table 到 docs/figures/papers/."""
+"""Extract figures and tables from Thinking with Visual Primitives."""
 from __future__ import annotations
 
 from pathlib import Path

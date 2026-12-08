@@ -39,10 +39,11 @@
   <text x="707" y="118" class="tc">v~_t-3</text>
   <rect x="739" y="100" width="36" height="28" class="box" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3"/>
   <text x="757" y="118" class="tc">v~_t</text>
-  <line x1="607" y1="114" x2="757" y2="126" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
-  <line x1="657" y1="114" x2="757" y2="126" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
-  <line x1="707" y1="114" x2="757" y2="126" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
-  <line x1="757" y1="114" x2="757" y2="126" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+  <line x1="607" y1="128" x2="805" y2="142" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+  <line x1="657" y1="128" x2="805" y2="142" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+  <line x1="707" y1="128" x2="805" y2="142" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+  <line x1="757" y1="128" x2="805" y2="142" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+  <line x1="805" y1="142" x2="805" y2="128" stroke="#94a3b8"/>
   <rect x="785" y="104" width="40" height="24" class="box" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
   <text x="805" y="120" class="tc">Y_t</text>
   <text x="682" y="162" class="s">SiLU(Conv)+residual; phrase-level local memory</text>

@@ -7,9 +7,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 
-HOMEPAGE_ZH = "[← 中文导读](../README.md)"
-HOMEPAGE_EN = "[← 仓库首页（EN）](../../README.md)"
-HOMEPAGE_EN_FROM_REPORTS = "[← 仓库首页（EN）](../../README.md)"
+HOMEPAGE_ZH = "[← Atlas](../README.md)"
+HOMEPAGE_EN = "[← Repository](../../README.md)"
+HOMEPAGE_EN_FROM_REPORTS = "[← Repository](../../README.md)"
 
 # qa file -> parent article path (relative from qa file)
 QA_PARENTS: dict[str, str] = {
@@ -19,16 +19,16 @@ QA_PARENTS: dict[str, str] = {
 }
 
 DSA_BACK = (
-    "> [← 中文导读](../README.md) · [← 仓库首页（EN）](../../README.md) · "
-    "[← DSA 系列导读](./README.md) · [← 演进总览 §3.6](../reports/deepseek-version-lineage-20260625.md#36-deepseek-v32--v32-exp)"
+    "> [← Atlas](../README.md) · [← Repository](../../README.md) · "
+    "[← DSA guide](./README.md) · [← Release history §3.6](../reports/deepseek-version-lineage-20260625.md#36-deepseek-v32--v32-exp)"
 )
 RL_BACK = (
-    "> [← 中文导读](../README.md) · [← 仓库首页（EN）](../../README.md) · "
-    "[← RL 笔记索引](./README.md) · [← RLVR](../versions/rlvr.md)"
+    "> [← Atlas](../README.md) · [← Repository](../../README.md) · "
+    "[← RL notes](./README.md) · [← RLVR](../versions/rlvr.md)"
 )
 ENGRAM_BACK = (
-    "> [← 中文导读](../README.md) · [← 仓库首页（EN）](../../README.md) · "
-    "[← Engram 官方 README](./README.md) · [← Engram 系列导读](../material/papers/engram/engram-series-overview.md)"
+    "> [← Atlas](../README.md) · [← Repository](../../README.md) · "
+    "[← Engram reference](./README.md) · [← Engram guide](../material/papers/engram/engram-series-overview.md)"
 )
 
 TOPIC_HEADERS: dict[Path, str] = {
@@ -40,7 +40,7 @@ TOPIC_HEADERS: dict[Path, str] = {
 
 
 def has_back_link(text: str) -> bool:
-    return "← 中文导读" in text or "← 返回" in text
+    return "← Atlas" in text or "← Back to" in text
 
 
 def inject_after_title(path: Path, block: str) -> bool:
@@ -61,11 +61,11 @@ def inject_qa(path: Path, parent_rel: str) -> bool:
     if has_back_link(raw[:400]):
         return False
     parent_name = parent_rel.split("/")[-1].split("#")[0]
-    back = f"[← 返回 {parent_name}]({parent_rel})"
+    back = f"[← Back to {parent_name}]({parent_rel})"
     idx = "./README.md" if (path.parent / "README.md").exists() else None
     parts = [back]
     if idx:
-        parts.append(f"[答疑目录]({idx})")
+        parts.append(f"[Question index]({idx})")
     parts.extend([HOMEPAGE_ZH.replace("../README", "../../README"), HOMEPAGE_EN])
     line = "> " + " · ".join(parts) + "\n\n"
     new = line + raw

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""修复 deepseek-mechanism-atlas 仓内全部本地链接，确保无断链、无项目外引用。"""
+"""Repair broken and out-of-repository links."""
 from __future__ import annotations
 
 import os
@@ -10,15 +10,15 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 REPO_ROOT = REPO.resolve()
 EXT = REPO / "docs/material"
-BOOK = REPO / "《ds-技术报告》"
+BOOK = REPO / "book"
 
 LINK_RE = re.compile(r"(\[[^\]]*\]\()([^)#]+)((?:#[^)]*)?\))")
 IMG_RE = re.compile(r'(<img[^>]+src=["\'])([^"\']+)(["\'])')
 
-# 文内批量替换（长模式优先）
+# Apply longer patterns first.
 BULK_REPLACEMENTS: list[tuple[str, str]] = [
     ("../deepseek-mechanism-atlas/docs/", "../../../docs/"),
-    ("../deepseek-mechanism-atlas/《ds-技术报告》/", "../../../《ds-技术报告》/"),
+    ("../deepseek-mechanism-atlas/book/", "../../../book/"),
     ("../deepseek-mechanism-atlas/dsa/", "docs/dsa/"),
     ("../reports/deepseek-", "../../../docs/reports/deepseek-"),
     ("../reports/README.md", "../../../docs/reports/README.md"),
@@ -51,7 +51,7 @@ def resolve_href(from_md: Path, href: str) -> str | None:
 
     norm = href.replace("\\", "/")
 
-    # 仓名前缀剥离（兼容旧链 deepseek-ai / deepseek-everything）
+    # Strip repository prefixes used in earlier editions.
     for prefix in (
         "deepseek-mechanism-atlas/",
         "deepseek-everything/",
@@ -63,14 +63,14 @@ def resolve_href(from_md: Path, href: str) -> str | None:
             if target.exists():
                 return os.path.relpath(target, from_md.parent).replace("\\", "/") + anchor
 
-    # 《ds-技术报告》绝对仓内路径
-    if "《ds-技术报告》/" in norm:
-        sub = norm.split("《ds-技术报告》/", 1)[1]
+    # Repository-relative book paths
+    if "book/" in norm:
+        sub = norm.split("book/", 1)[1]
         target = (BOOK / sub).resolve()
         if target.exists():
             return os.path.relpath(target, from_md.parent).replace("\\", "/") + anchor
 
-    # 常见 repo 根路径
+    # Common paths relative to the repository
     for root in ("docs/", "docs/dsa/", "diagrams/", "docs/engram/", "docs/rl/"):
         if norm.startswith(root) or norm.startswith("./" + root):
             clean = norm.removeprefix("./")
@@ -88,15 +88,15 @@ def apply_bulk(text: str) -> str:
 
 
 def fix_book_link_depths(text: str, from_md: Path) -> str:
-    """修正过多的 ../《ds-技术报告》/ 层级。"""
-    if "《ds-技术报告》/" not in text:
+    """Normalize excess parent directory traversal in book links."""
+    if "book/" not in text:
         return text
 
     def repl(m: re.Match[str]) -> str:
         prefix, href, suffix = m.group(1), m.group(2), m.group(3)
-        if "《ds-技术报告》/" not in href:
+        if "book/" not in href:
             return m.group(0)
-        sub = href.split("《ds-技术报告》/", 1)[1]
+        sub = href.split("book/", 1)[1]
         target = BOOK / sub.split("#")[0]
         if not target.exists():
             return m.group(0)
@@ -136,13 +136,13 @@ def fix_file(md: Path) -> bool:
 def find_broken() -> list[tuple[Path, str]]:
     broken: list[tuple[Path, str]] = []
     for md in REPO.rglob("*.md"):
-        if "《ds-技术报告》" in str(md):
+        if "book" in str(md):
             continue
         for m in LINK_RE.finditer(md.read_text(encoding="utf-8", errors="replace")):
             href = m.group(2).split("#")[0]
             if not href or href.startswith(("http://", "https://", "mailto:")):
                 continue
-            if href in ("embeddings", "key", "query", "节点文档", "链接") or "..." in href:
+            if href in ("embeddings", "key", "query", "note", "link") or "..." in href:
                 continue
             if not (md.parent / href).resolve().exists():
                 broken.append((md, href))
@@ -174,7 +174,7 @@ def _escapes_repo(md: Path, href: str) -> bool:
 def find_outside_refs() -> list[tuple[Path, str]]:
     outside: list[tuple[Path, str]] = []
     for md in REPO.rglob("*.md"):
-        if "《ds-技术报告》" in str(md):
+        if "book" in str(md):
             continue
         text = md.read_text(encoding="utf-8", errors="replace")
         for m in LINK_RE.finditer(text):
@@ -198,7 +198,7 @@ def find_outside_refs() -> list[tuple[Path, str]]:
 def main() -> None:
     changed = 0
     for md in REPO.rglob("*.md"):
-        if "《ds-技术报告》" in str(md):
+        if "book" in str(md):
             continue
         if fix_file(md):
             changed += 1

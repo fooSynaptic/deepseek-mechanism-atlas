@@ -87,8 +87,8 @@ def main() -> None:
   <text x="555" y="278" class="tag-cxl" text-anchor="middle">cxl2vram_copy</text>
 
   <line x1="260" y1="260" x2="298" y2="260" class="arr"/>
-  <line x1="260" y1="246" x2="478" y2="246" class="ov"/>
-  <text x="368" y="238" class="tag-cxl">path B (preferred): CXL load/store + PCIe P2P</text>
+  <path d="M260 246 H280 V218 H462 V246 H478" class="ov" fill="none"/>
+  <text x="368" y="212" text-anchor="middle" class="tag-cxl">Path B: CXL and PCIe P2P</text>
   <line x1="440" y1="260" x2="478" y2="260" class="arr"/>
 
   <!-- Step 3 -->

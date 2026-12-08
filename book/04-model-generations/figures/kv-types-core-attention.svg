@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 880" font-family="PingFang SC,Microsoft YaHei,Helvetica Neue,Arial,sans-serif" width="1160" height="880">
+<defs>
+  <style>
+    .title { font-size: 18px; font-weight: 700; fill: #1a1a2e; }
+    .subtitle { font-size: 11.5px; fill: #64748b; }
+    .badge-text { font-size: 11px; font-weight: 600; fill: #fff; }
+    .node-title { font-size: 12.5px; font-weight: 600; fill: #1e293b; }
+    .node-text { font-size: 11px; fill: #475569; }
+    .mono { font-family: Consolas,Menlo,monospace; font-size: 11px; fill: #334155; }
+    .section-title { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .arrow-label { font-size: 11px; font-weight: 600; }
+    .step-num { font-size: 11px; font-weight: 700; fill: #fff; }
+  </style>
+  <marker id="arrow-blue" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,4 L0,8 Z" fill="#3b82f6"/>
+  </marker>
+  <marker id="arrow-orange" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,4 L0,8 Z" fill="#ea580c"/>
+  </marker>
+  <marker id="arrow-violet" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,4 L0,8 Z" fill="#7c3aed"/>
+  </marker>
+  <marker id="arrow-slate" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/>
+  </marker>
+  <marker id="arrow-teal" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,4 L0,8 Z" fill="#0d9488"/>
+  </marker>
+</defs>
+<rect width="1160" height="880" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="36" y="32" class="title">Heterogeneous KV: attention inputs and block selection</text>
+<text x="36" y="52" class="subtitle">One main query reads sparse global memory and an exact local window. V4.1 uses CSA2 for the global branch.</text>
+<rect x="28" y="68" width="1104" height="118" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="48" y="90" class="section-title">Two views of the same token history</text>
+<rect x="48" y="102" width="620" height="36" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+<text x="358" y="124" text-anchor="middle" class="node-text">Older tokens become main KV entries. V4 uses CSA 4:1 or HCA 128:1. V4.1 uses CSA2 and FP4.</text>
+<rect x="680" y="102" width="300" height="36" rx="6" fill="#ffedd5" stroke="#fb923c"/>
+<text x="830" y="124" text-anchor="middle" class="node-text">Last n_win tokens: one exact SWA entry per token</text>
+<rect x="992" y="102" width="120" height="36" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="1052" y="124" text-anchor="middle" class="node-text">Query token</text>
+<text x="580" y="168" text-anchor="middle" class="node-text">The tail holds an incomplete group until the compressor can write a full main KV entry.</text>
+<rect x="28" y="198" width="1104" height="390" rx="10" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="48" y="222" class="section-title">One layer: two reads, one attention output</text>
+<rect x="480" y="238" width="200" height="48" rx="8" fill="#f5f3ff" stroke="#a78bfa"/>
+<rect x="480" y="238" width="200" height="20" rx="8" fill="#ede9fe"/>
+<rect x="480" y="250" width="200" height="8" fill="#ede9fe"/>
+<text x="580" y="252" text-anchor="middle" class="node-title" fill="#6d28d9">Layer state</text>
+<text x="580" y="274" text-anchor="middle" class="mono">&#x2192; main Q</text>
+<line x1="580" y1="286" x2="580" y2="304" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-violet)"/>
+<line x1="580" y1="304" x2="320" y2="304" stroke="#3b82f6" stroke-width="1.8"/>
+<line x1="580" y1="304" x2="840" y2="304" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="320" y1="304" x2="320" y2="318" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+<line x1="840" y1="304" x2="840" y2="318" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arrow-orange)"/>
+<rect x="48" y="318" width="520" height="180" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="68" y="340" class="section-title" fill="#1d4ed8">Global sparse branch</text>
+<rect x="68" y="352" width="220" height="52" rx="8" fill="#fff" stroke="#60a5fa"/>
+<rect x="68" y="352" width="220" height="20" rx="8" fill="#dbeafe"/>
+<rect x="68" y="364" width="220" height="8" fill="#dbeafe"/>
+<text x="178.0" y="366" text-anchor="middle" class="node-title" fill="#1d4ed8">main KV</text>
+<text x="178.0" y="390" text-anchor="middle" class="node-text">Compressed global KV</text>
+<rect x="308" y="352" width="220" height="52" rx="8" fill="#fff" stroke="#60a5fa"/>
+<rect x="308" y="352" width="220" height="20" rx="8" fill="#dbeafe"/>
+<rect x="308" y="364" width="220" height="8" fill="#dbeafe"/>
+<text x="418.0" y="366" text-anchor="middle" class="node-title" fill="#1d4ed8">indexer K</text>
+<text x="418.0" y="390" text-anchor="middle" class="node-text">From main KV in CSA2</text>
+<rect x="68" y="414" width="220" height="52" rx="8" fill="#fff" stroke="#60a5fa"/>
+<rect x="68" y="414" width="220" height="20" rx="8" fill="#dbeafe"/>
+<rect x="68" y="426" width="220" height="8" fill="#dbeafe"/>
+<text x="178.0" y="428" text-anchor="middle" class="node-title" fill="#1d4ed8">indexer Q</text>
+<text x="178.0" y="452" text-anchor="middle" class="node-text">Layer scoring query</text>
+<rect x="308" y="414" width="220" height="52" rx="8" fill="#fff" stroke="#60a5fa"/>
+<rect x="308" y="414" width="220" height="20" rx="8" fill="#dbeafe"/>
+<rect x="308" y="426" width="220" height="8" fill="#dbeafe"/>
+<text x="418.0" y="428" text-anchor="middle" class="node-title" fill="#1d4ed8">Top-k indices</text>
+<text x="418.0" y="452" text-anchor="middle" class="node-text">Select main entries</text>
+<line x1="288" y1="466" x2="288" y2="482" stroke="#3b82f6" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+<rect x="188" y="482" width="200" height="28" rx="8" fill="#2563eb"/>
+<text x="288" y="500" text-anchor="middle" class="badge-text">Main Q &#xD7; selected KV</text>
+<rect x="592" y="318" width="520" height="180" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+<text x="612" y="340" class="section-title" fill="#9a3412">Local SWA branch</text>
+<rect x="632" y="356" width="440" height="70" rx="8" fill="#fff" stroke="#fb923c"/>
+<rect x="632" y="356" width="440" height="22" rx="8" fill="#ffedd5"/>
+<rect x="632" y="370" width="440" height="8" fill="#ffedd5"/>
+<text x="852" y="372" text-anchor="middle" class="node-title" fill="#9a3412">SWA KV</text>
+<text x="852" y="396" text-anchor="middle" class="node-text">Exact per-token KV in a separate local pool</text>
+<text x="852" y="414" text-anchor="middle" class="node-text">No top-k selection or block compression</text>
+<rect x="692" y="440" width="320" height="28" rx="8" fill="#ea580c"/>
+<text x="852" y="458" text-anchor="middle" class="badge-text">Main Q &#xD7; all local KV</text>
+<line x1="288" y1="510" x2="580" y2="530" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<line x1="852" y1="468" x2="580" y2="530" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-slate)"/>
+<rect x="460" y="530" width="240" height="44" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+<text x="580" y="550" text-anchor="middle" class="node-title" fill="#047857">Core attention output</text>
+<text x="580" y="566" text-anchor="middle" class="node-text">Weighted sum of both branches</text>
+<rect x="28" y="604" width="1104" height="118" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="48" y="628" class="section-title">Roles and lifetimes</text>
+<rect x="48" y="640" width="188" height="68" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<text x="142" y="660" text-anchor="middle" class="mono">main KV</text>
+<text x="142" y="678" text-anchor="middle" class="node-text">Global memory</text>
+<text x="142" y="694" text-anchor="middle" class="node-text">Compressed, FP4, HBM or SSD</text>
+<rect x="248" y="640" width="188" height="68" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<text x="342" y="660" text-anchor="middle" class="mono">indexer K</text>
+<text x="342" y="678" text-anchor="middle" class="node-text">Scoring keys</text>
+<text x="342" y="694" text-anchor="middle" class="node-text">CSA2 projects main KV</text>
+<rect x="448" y="640" width="188" height="68" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<text x="542" y="660" text-anchor="middle" class="mono">Top-K</text>
+<text x="542" y="678" text-anchor="middle" class="node-text">Sparse indices</text>
+<text x="542" y="694" text-anchor="middle" class="node-text">Which main entries to read</text>
+<rect x="648" y="640" width="188" height="68" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<text x="742" y="660" text-anchor="middle" class="mono">SWA KV</text>
+<text x="742" y="678" text-anchor="middle" class="node-text">Local memory</text>
+<text x="742" y="694" text-anchor="middle" class="node-text">Exact, short-lived, rarely on SSD</text>
+<rect x="848" y="640" width="188" height="68" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<text x="942" y="660" text-anchor="middle" class="mono">indexer Q</text>
+<text x="942" y="678" text-anchor="middle" class="node-text">Layer scoring query</text>
+<text x="942" y="694" text-anchor="middle" class="node-text">Full and Reindex only</text>
+<rect x="28" y="738" width="1104" height="118" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+<text x="48" y="762" class="section-title" fill="#9a3412">Why keep a local window?</text>
+<text x="48" y="786" class="node-text">1. Compression loses detail. Nearby tokens carry syntax, references and tool-call formatting.</text>
+<text x="48" y="806" class="node-text">2. Sparse global reads reduce work and memory. Exact local reads preserve recent detail.</text>
+<text x="48" y="826" class="node-text">3. Global KV can be shared and saved. V4.1 uses bounded replay to restore the short-lived window.</text>
+</svg>

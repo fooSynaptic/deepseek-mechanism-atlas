@@ -40,13 +40,13 @@ INLINE_BLOCK = re.compile(
     r'(?:<!-- inline: [^ ]+\.svg -->\s*\n)?'
     r'<svg[\s\S]*?</svg>\s*\n+'
     r'</div>\s*\n+'
-    r'(?:\[图示详情\]\((?P<link>[^)]+)\)\s*\n*)?',
+    r'(?:\[Open diagram\]\((?P<link>[^)]+)\)\s*\n*)?',
     re.MULTILINE,
 )
 
 IMG_STUB = re.compile(
     r'<img src="(?P<src>[^"]+)" alt="(?P<alt>[^"]*)"\s+width="(?P<width>\d+)"/>\s*\n+'
-    r'\[图示详情\]\((?P<link>[^)]+)\)',
+    r'\[Open diagram\]\((?P<link>[^)]+)\)',
     re.MULTILINE,
 )
 
@@ -93,7 +93,7 @@ def diagram_img_block(svg_rel: str, alt: str, width: int = 920, *, use_png: bool
   src = svg_rel.replace(".svg", ".png") if use_png else svg_rel
   return (
     f'<img src="{src}" alt="{alt}" width="{width}"/>\n\n'
-    f"[图示详情]({svg_rel})\n"
+    f"[Open diagram]({svg_rel})\n"
   )
 
 
@@ -110,10 +110,10 @@ def strip_inline_to_img(md_path: Path, *, use_png: bool = False) -> bool:
       return ""
     name = Path(link).name
     alt = {
-      "engram-01e-residual-step78.svg": "Step 7-8 残差与 backbone 写回",
-      "engram-01f-rf10-train-infer.svg": "RF 1 vs 10 训练与推理",
-      "engram-01g-rf-one-position.svg": "位置 t 感受野 1 到 10",
-      "engram-01h-rf-change-impact.svg": "感受野 1 到 10 影响总览",
+      "engram-01e-residual-step78.svg": "Steps 7 and 8 in the residual stream",
+      "engram-01f-rf10-train-infer.svg": "RF 1 vs 10 in training and decoding",
+      "engram-01g-rf-one-position.svg": "Receptive field at position t",
+      "engram-01h-rf-change-impact.svg": "Changing the receptive field",
     }.get(name, name)
     w = 920 if "01f" in name or "01h" in name else 860
     svg_path = (md_dir / link).resolve()

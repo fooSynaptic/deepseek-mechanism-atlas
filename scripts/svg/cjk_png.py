@@ -58,7 +58,7 @@ def setup_fontconfig() -> None:
 
 
 def prepare_svg_for_png(text: str) -> str:
-    """Inject CJK font stack so cairo/librsvg can render 中文 labels."""
+    """Set fallback fonts for multilingual figures rendered by Cairo or librsvg."""
     if "Noto Sans CJK SC" not in text:
         text = text.replace(
             "system-ui, -apple-system, sans-serif",

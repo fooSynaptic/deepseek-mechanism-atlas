@@ -1,17 +1,17 @@
 # DeepSeek Mechanism Atlas
 
-> An **atlas of DeepSeek mechanisms** — architecture, sparse attention, speculative decoding, MoE routing, and adjacent inference infra — organized as a bidirectional wiki + mdBook.
->
-> Unofficial. Not affiliated with DeepSeek.
+How does a model decide which parts of a long prompt to read, which experts to activate and when to accept a draft token? This independent guide follows those decisions from DeepSeek LLM through V4.1-Flash, with diagrams, worked examples and links to the papers.
 
-**[Read online (mdBook)](https://fooSynaptic.github.io/deepseek-mechanism-atlas/)** · **[中文导读 / Chinese README](docs/README.md)**
+**[Read the atlas](https://foosynaptic.github.io/deepseek-mechanism-atlas/)** · [Browse the source notes](docs/README.md) · [Follow the release history](docs/reports/deepseek-version-lineage-20260625.md)
 
-If this atlas helps you, please **Star** to bookmark for later.
+## Where to start
 
-> **New · Agent runtime thread:** [DeepSeek Harness (`dsh`)](docs/versions/ds-harness.md) — Cordis plugins · Code Mode · session log. Fourth narrative beside algorithm / infrastructure / MoE.
->
-> **New · V4.1-Flash:** [KV cache compression notes](docs/versions/v4-1-flash.md) — CED · CSA2 · FP4 main KV · SWA Bounded Replay.
----
+- **Architecture** · Trace a token through [MLA](docs/versions/mla-latent-attention.md) and [DeepSeekMoE](docs/versions/deepseek-moe.md).
+- **Post-training** · Compare [R1 and R1-Zero](docs/material/papers/deepseek-r1/training-pipeline.md), then examine [how rewards change on long tasks](docs/rl/optimize.md).
+- **Inference** · Follow a cache entry through [sparse attention](docs/dsa/README.md), [offload](docs/versions/ess-latent-cache-offload.md) and [V4.1-Flash](docs/versions/v4-1-flash.md).
+- **Agent runtime** · See how [DeepSeek Harness](docs/versions/ds-harness.md) assembles a request and records tool results.
+
+Maintained by **fooSynaptic**. This project is independent of DeepSeek.
 
 ## Paper catalog
 
@@ -34,11 +34,7 @@ If this atlas helps you, please **Star** to bookmark for later.
 | **CSA / HCA** | [Mixed compression attention](docs/versions/csa-hca-mixed-attention.md) | 4:1 sparse + 128:1 dense |
 | **Hash MoE** | [Hash MoE + FP4](docs/versions/hash-moe-fp4.md) | hash routing, FP4 quantization |
 
-**Full index:** [Chinese docs home · article list](docs/README.md#文章) · [Version index](docs/versions/README.md) · [Online book](https://fooSynaptic.github.io/deepseek-mechanism-atlas/)
-
-**Search keywords:** `DeepSeek paper` · `DeepSeek-V2` · `DeepSeek-V3` · `DeepSeek-V4` · `DeepSeek-V4.1-Flash` · `DeepSeek R1` · `reasoning model` · `sparse attention` · `CSA2` · `DSpark` · `MLA` · `MoE` · `DeepSeek Harness` · `agent runtime` · `Code Mode` · `llm-papers` · `paper explanation`
-
----
+**Full index:** [Reading guide](docs/README.md) · [Version index](docs/versions/README.md) · [Online book](https://fooSynaptic.github.io/deepseek-mechanism-atlas/)
 
 ## Diagrams
 
@@ -62,106 +58,35 @@ Figures live under [`diagrams/`](diagrams/) and are linked from articles. Prefer
 
 ## Recommended reading
 
-These notes form a **bidirectional wiki** — every article links back at the top and forward in the body. To get the most out of that navigation, use one of these (not GitHub’s in-repo blob preview):
-
-| Mode | When | Navigation |
-|------|------|------------|
-| **IDE Preview** (VS Code / Cursor) | Cloned repo, deep reading or editing | Click `←` back-links and in-text links; split preview or preview history — **best for forward / back references** |
-| **[GitHub Pages (mdBook)](https://fooSynaptic.github.io/deepseek-mechanism-atlas/)** | Online, no clone | Same math/diagram rendering as the IDE; use the browser **Back / Forward** buttons to retrace your reading path |
-
-**Either IDE Preview or Pages works.** Edit and PR in `docs/` as usual.
-
-### Why an online book (not GitHub Preview)?
-
-**Local IDE Preview** (VS Code / Cursor) and **GitHub’s in-repo `.md` Preview** use different Markdown + math renderers — blockquotes, `$...$` / `$$...$$`, and inline math inside links often look wrong on GitHub even when they look fine in the IDE. Source Markdown is **not rewritten** to chase GitHub Preview; instead, `docs/` is built into an **[mdBook site on GitHub Pages](https://fooSynaptic.github.io/deepseek-mechanism-atlas/)** (KaTeX, same `$...$` source as the IDE). Use that for online reading; use the repo for editing and PRs.
-
----
-
-## What this repo is
-
-This project follows DeepSeek's open-model line **V1 → V2 → V3 → R1 / V3.2 → V4**, and unpacks **most** (not every) major technical reports into readable walkthroughs: architecture changes, training/inference tricks, formulas, and how versions relate.
-
-**Differentiation** — vs scattered blog posts: unified layout, bidirectional wiki navigation, SVG formula diagrams, per-paper takeaway sections, and a living mdBook mirror.
-
-Coverage includes:
-
-- **Core DeepSeek releases** — MLA, MoE routing, MTP, DSA, CSA/HCA, mHC, Hash MoE, V4 KV layout, etc.
-- **V4 inference stack** — **[DSpark](docs/versions/dspark-speculative-decoding.md)** speculative decoding, HiSparse, disk prefix cache.
-- **Agent runtime** — **[DeepSeek Harness](docs/versions/ds-harness.md)** (`dsh`): Cordis plugin coding agent; a fourth narrative thread beside algorithm / infrastructure / MoE.
-- **Adjacent infra work** layered on DeepSeek checkpoints — **[Index Share / IndexCache](docs/versions/index-share.md)** (Tsinghua + Zhipu) and **[ESS](docs/versions/ess-latent-cache-offload.md)** latent-cache offload (Baidu BaiGe), with a dedicated **infrastructure** thread alongside algorithm and MoE.
-
-Organized as wiki-style articles, SVG diagrams, and a book-style layout under [《ds-技术报告》/](《ds-技术报告》/01-总览/01-版本演进总览.md). For full Chinese navigation and article list, use the **[Chinese README](docs/README.md)** or the **[online mdBook](https://fooSynaptic.github.io/deepseek-mechanism-atlas/)**.
-
-### Why reading here feels smooth
-
-This repo is built for **bidirectional navigation**: every article, deep-dive, and Q&A page links **back** to where you came from — the Chinese home, this English homepage, the evolution hub, or the parent section. Follow a link into DSA logic, MTP fusion, or Engram notes; when you are done, one click returns you to the article or index you started from. No dead ends, no guessing how to resume the thread.
-
-In **[IDE Preview](#recommended-reading)**, click links to jump; on **[Pages](https://fooSynaptic.github.io/deepseek-mechanism-atlas/)**, use browser Back / Forward for the same effect.
-
-> **Work in progress.** Summaries, mirroring, links, and diagrams are still being updated. Prefer arXiv / official PDFs cited at the top of each article. Broken links or errors — **issues welcome**.
-
----
-
-## Start here
-
-| | |
-|--|--|
-| **Online book (Pages)** | **[fooSynaptic.github.io/deepseek-mechanism-atlas](https://fooSynaptic.github.io/deepseek-mechanism-atlas/)** — or clone and use **IDE Preview** |
-| **Chinese README** | [docs/README.md](docs/README.md) |
-| **Evolution hub** | [Version lineage overview](docs/reports/deepseek-version-lineage-20260625.md) — algorithm / infrastructure / MoE / agent-runtime threads |
-| **Book mirror (repo)** | [《ds-技术报告》/01-总览/01-版本演进总览.md](《ds-技术报告》/01-总览/01-版本演进总览.md) |
-
----
+The [online edition](https://foosynaptic.github.io/deepseek-mechanism-atlas/) includes full-text search, typeset equations and a sidebar with the reading order. The [source guide](docs/README.md) links to the same notes by topic. Use the source files to edit a chapter or inspect a diagram at its original size.
 
 ## Repository layout
 
 | Path | Role |
 |------|------|
 | [`docs/`](docs/) | **Source of truth** — edit articles here |
-| [`docs/README.md`](docs/README.md) | **Chinese README / docs home** |
-| [`《ds-技术报告》/`](《ds-技术报告》/) | **Book mirror** — generated by `build_book.py` (do not hand-edit) |
+| [`docs/README.md`](docs/README.md) | Reading guide |
+| [`book/`](book/) | **Book mirror** — generated by `build_book.py` (do not hand-edit) |
 | [`book.toml`](book.toml) + [`theme/`](theme/) | mdBook config & CSS for GitHub Pages |
 | [`scripts/build_pages.sh`](scripts/build_pages.sh) | `build_book` → `SUMMARY.md` → `mdbook build` |
 | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | Deploy mdBook to GitHub Pages on push to `main` |
 
-**Reading:** [Recommended reading](#recommended-reading) — **IDE Preview** or **[GitHub Pages mdBook](https://fooSynaptic.github.io/deepseek-mechanism-atlas/)**; not GitHub blob preview. See [Why an online book](#why-an-online-book-not-github-preview) for rendering details.
 
 ---
 
-## Contributing & book layout
+## Contributing
 
-**Source of truth is `docs/`.** The folder [《ds-技术报告》/](《ds-技术报告》/) is a **generated book mirror** — do not edit those Markdown files by hand; they are overwritten by `build_book.py`.
+Edit the files in `docs/`. The [book builder](book/build_book.py) generates `book/` from those sources. Register new chapters in `CHAPTER_MAP` and `READING_ORDER`, then check that the new pages link back to their parent notes. See the [maintenance guide](scripts/README.md) for figure generation and link checks.
 
-When you add or move content:
-
-1. **Write the article** under `docs/` (e.g. `docs/versions/`, `docs/dsa/`, `docs/reports/`, `docs/versions/qa/`).
-2. **Register it for the book** in [`《ds-技术报告》/build_book.py`](《ds-技术报告》/build_book.py):
-   - `CHAPTER_MAP` — map `docs/...` → book chapter path;
-   - `READING_ORDER` — prev/next chapter navigation;
-   - `QA_DESTINATIONS` — if it is a Q&A page (may mirror to multiple book folders);
-   - `ASSET_MAP` — only if new figures need copying into the book tree.
-3. **Add navigation** — blockquote top bar with `←` links back to the parent section / index (see existing articles); link the new page from the relevant overview or index.
-4. **Add a takeaway section** at the top of each new paper article (3–5 bullet points; Chinese articles use `## 核心结论摘要`).
-5. **Rebuild & check** (from repo root):
+Use Python 3.10 or later and mdBook 0.4.40 to reproduce the published edition.
 
 ```bash
-python3 《ds-技术报告》/build_book.py
-python3 scripts/validate_refs.py
-python3 scripts/validate_backlinks.py
-```
-
-Or run the full gate: `bash scripts/doc_series_gate.sh`.
-
-To preview the **mdBook site** locally (requires [mdBook](https://rust-lang.github.io/mdBook/)):
-
-```bash
+bash scripts/doc_series_gate.sh
 bash scripts/build_pages.sh
-# open mdbook-out/index.html
+python3 scripts/mdbook_pages_preview.py
 ```
 
-Wiki-style reading in `docs/` works without the book step; run `build_book.py` when the chapter should appear in [《ds-技术报告》](《ds-技术报告》/01-总览/01-版本演进总览.md) with rewritten links and chapter nav. Push to `main` rebuilds GitHub Pages automatically.
-
----
+Open the address printed by the preview server. A push to `main` rebuilds the book and deploys it to GitHub Pages.
 
 ## License
 
