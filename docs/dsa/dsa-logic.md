@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../README.md)
 
-The V3.2-Exp continuation started from V3.1-Terminus. The sparse attention path changes which historical positions participate in full MLA. The 671B mixture-of-experts backbone remains the reference point. The experimental release arrived in September 2025, followed by V3.2 in December.
+The DeepSeek-V3.2-Exp continuation started from DeepSeek-V3.1-Terminus. The sparse attention path changes which historical positions participate in full MLA. The 671B mixture-of-experts backbone remains the reference point. The experimental release arrived in September 2025, followed by DeepSeek-V3.2 in December.
 
 ![DSA pipeline](./diagrams/dsa-pipeline.svg)
 

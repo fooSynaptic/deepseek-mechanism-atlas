@@ -98,6 +98,27 @@ def resolve_relative(href: str, page_dir: PurePosixPath) -> str | None:
     return site_href("/".join(parts)) + frag
 
 
+# Old bookmarks still point to headings that used abbreviated model names.
+MODEL_HEADING_ALIASES = {
+    "a-technical-reading-of-v3-r1-and-v32": "a-technical-reading-of-deepseek-v3-deepseek-r1-and-deepseek-v32",
+    "from-v3-to-v31": "from-deepseek-v3-to-deepseek-v31",
+    "what-v32-exp-isolates": "what-deepseek-v32-exp-isolates",
+    "v32-and-its-variants": "deepseek-v32-and-its-variants",
+    "reading-raschka-on-v3-through-v32": "reading-raschka-on-deepseek-v3-through-deepseek-v32",
+    "where-r1-uses-verification": "where-deepseek-r1-uses-verification",
+    "r1-zero": "deepseek-r1-zero",
+    "four-stages-of-r1": "four-stages-of-deepseek-r1",
+    "v4-kv-layout": "deepseek-v4-kv-layout",
+    "disk-prefix-caching-in-v4": "disk-prefix-caching-in-deepseek-v4",
+    "byte-level-bpe-and-the-v1-vocabulary": "byte-level-bpe-and-the-deepseek-llm-vocabulary",
+    "deepseek-v31-and-terminus": "deepseek-v31-and-deepseek-v31-terminus",
+    "what-does-the-v4-indexer-cache-hold": "what-does-the-deepseek-v4-indexer-cache-hold",
+    "fp8-scaling-and-accumulation-in-v3": "fp8-scaling-and-accumulation-in-deepseek-v3",
+    "from-dense-v1-to-sparse-v3": "from-deepseek-llm-to-deepseek-v3",
+    "testing-the-deepseek-v1-scaling-law": "testing-the-deepseek-llm-v1-scaling-law"
+}
+
+
 def patch_html(path: Path) -> None:
     page_dir = PurePosixPath(path.relative_to(OUT).parent.as_posix())
     if page_dir.parts == (".",):
@@ -120,6 +141,10 @@ def patch_html(path: Path) -> None:
 
     text = path.read_text(encoding="utf-8")
     text = ATTR_RE.sub(repl, text)
+    if path.name != "print.html":
+        for old, new in MODEL_HEADING_ALIASES.items():
+            if f'id="{new}"' in text and f'id="{old}"' not in text:
+                text = re.sub(rf'(<h[1-6] id="{new}">)', rf'\1<span id="{old}" aria-hidden="true"></span>', text, count=1)
     if path.name == "02-guide.html":
         text = text.replace('<h2 id="deepseek-model-family">', '<h2 id="deepseek-model-family"><span id="find-a-model"></span>')
     text = PATH_TO_ROOT_RE.sub(f'var path_to_root = "{SITE_URL}";', text)

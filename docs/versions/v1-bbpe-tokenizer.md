@@ -1,10 +1,10 @@
-# Byte-level BPE and the V1 vocabulary
+# Byte-level BPE and the DeepSeek LLM vocabulary
 
 > [← Atlas contents](../README.md)
 
-The V1 tokenizer has **100,015 valid IDs** and the model allocates **102,400 embedding rows**. Those numbers answer different questions. The tokenizer defines the symbols a text can produce. The embedding matrix reserves additional rows for alignment and future use.
+The DeepSeek LLM tokenizer has **100,015 valid IDs** and the model allocates **102,400 embedding rows**. Those numbers answer different questions. The tokenizer defines the symbols a text can produce. The embedding matrix reserves additional rows for alignment and future use.
 
-![V1 data pipeline](../figures/v1/bbpe/v1-data-pipeline.svg)
+![DeepSeek LLM data pipeline](../figures/v1/bbpe/v1-data-pipeline.svg)
 
 ## Learning the vocabulary
 
@@ -20,7 +20,7 @@ The pre-tokenizer groups characters by class and separates digits. Convert each 
 
 ![BBPE encode flow](../figures/v1/bbpe/bbpe-encode-flow.svg)
 
-V2 inherited this vocabulary from the 67B model. When comparing releases, check the tokenizer files, special-token mapping and chat template separately. A shared vocabulary alone does not imply that the same conversation becomes the same input sequence.
+DeepSeek-V2 inherited this vocabulary from the 67B model. When comparing releases, check the tokenizer files, special-token mapping and chat template separately. A shared vocabulary alone does not imply that the same conversation becomes the same input sequence.
 
 ## Sources
 

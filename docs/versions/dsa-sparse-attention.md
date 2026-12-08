@@ -8,7 +8,7 @@ DSA asks two questions about a long prefix. Which positions deserve a full atten
 
 ## Two costs per query
 
-For a query at position $t$, the indexer reads a compact key for every visible position $s$. It ranks them and returns at most 2,048 indices in the V3.2 configuration. Core attention then gathers the corresponding latent records. The number of selected **positions** is independent of the number of attention heads.
+For a query at position $t$, the indexer reads a compact key for every visible position $s$. It ranks them and returns at most 2,048 indices in the DeepSeek-V3.2 configuration. Core attention then gathers the corresponding latent records. The number of selected **positions** is independent of the number of attention heads.
 
 ![DSA three stage](../dsa/diagrams/dsa-three-stage.svg)
 

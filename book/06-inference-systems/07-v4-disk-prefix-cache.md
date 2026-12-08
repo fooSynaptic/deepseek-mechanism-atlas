@@ -1,10 +1,10 @@
-# Disk prefix caching in V4
+# Disk prefix caching in DeepSeek-V4
 
 > [← Atlas contents](../00-introduction/02-guide.md)
 
 Two requests share a million-token prefix and then ask different questions. A prefix hit can reuse completed compression blocks. The difficult part is recovering the exact sliding-window state at the point of divergence.
 
-![V4 hetero KV](../01-overview/figures/v4/v4-hetero-kv.svg)
+![Compressed and local KV records in DeepSeek-V4](../01-overview/figures/v4/v4-hetero-kv.svg)
 
 ## What belongs on disk?
 

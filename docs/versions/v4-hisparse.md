@@ -4,7 +4,7 @@
 
 At a 4:1 compression ratio, a million-token context still leaves a quarter of a million CSA entries. Each decode step uses a much smaller selected set. HiSparse exploits the gap between what the model may need eventually and what it needs now.
 
-![V4 hetero KV](../figures/v4/v4-hetero-kv.svg)
+![Compressed and local KV records in DeepSeek-V4](../figures/v4/v4-hetero-kv.svg)
 
 ## A decode step
 
@@ -18,7 +18,7 @@ Only inactive compressed records are candidates for this path. HCA already reads
 
 The approximately threefold KV capacity gain described in the deployment notes measures the amount of context that can fit under a memory budget. A workload with poor locality can spend that gain on transfer stalls. Report hit rate, bytes transferred, batch occupancy and time per generated token alongside capacity.
 
-ESS uses a similar idea for V3.2, where the movable unit is one MLA latent. Applying the same policy to V4 requires the two-pool allocator and a mapping from selected positions to compressed blocks.
+ESS uses a similar idea for DeepSeek-V3.2, where the movable unit is one MLA latent. Applying the same policy to DeepSeek-V4 requires the two-pool allocator and a mapping from selected positions to compressed blocks.
 
 ## Sources
 

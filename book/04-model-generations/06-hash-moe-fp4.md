@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../00-introduction/02-guide.md)
 
-V4 changes two different parts of a routed layer. A deterministic lookup selects experts in early layers. Lower-precision storage reduces the cost of accessing routed expert weights. Either change can be examined independently.
+DeepSeek-V4 changes two different parts of a routed layer. A deterministic lookup selects experts in early layers. Lower-precision storage reduces the cost of accessing routed expert weights. Either change can be examined independently.
 
 ![Hash MoE routing](figures/v4/hash-moe-routing.svg)
 

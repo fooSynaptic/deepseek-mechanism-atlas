@@ -22,6 +22,6 @@ The first-order expression shows why a long chain can retain the effects of many
 
 ## Two independent controls
 
-Local activation and weight scales protect the inputs before multiplication. Periodic promotion limits the length of the reduced-precision addition chain. In the V3 kernel, a partial result covering 128 reduction elements is rescaled and accumulated into FP32 registers. The tensor-core accumulator can then begin the next segment.
+Local activation and weight scales protect the inputs before multiplication. Periodic promotion limits the length of the reduced-precision addition chain. In the DeepSeek-V3 kernel, a partial result covering 128 reduction elements is rescaled and accumulated into FP32 registers. The tensor-core accumulator can then begin the next segment.
 
 Promotion preserves subsequent additions more accurately. It cannot recover input information already lost during quantization. To distinguish the errors, compare a higher-precision reference with a run that quantizes inputs but accumulates in FP32 throughout, then change the promotion interval.

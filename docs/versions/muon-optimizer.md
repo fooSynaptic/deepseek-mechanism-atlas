@@ -16,7 +16,7 @@ O_t=O'_t\cdot\sqrt{\max(n,m)}\cdot\gamma,\quad
 W_t=W_{t-1}(1-\eta\lambda)-\eta O_t
 $$
 
-The momentum coefficient is 0.95 in the V4 settings described here. The iteration operates on the momentum-adjusted gradient. Rescaling by the matrix shape and $\gamma=0.18$ sets the update magnitude. Weight decay is 0.1. Parameters assigned to AdamW follow a separate update with $\beta_1=0.9$, $\beta_2=0.95$ and $\varepsilon=10^{-20}$.
+The momentum coefficient is 0.95 in the DeepSeek-V4 settings described here. The iteration operates on the momentum-adjusted gradient. Rescaling by the matrix shape and $\gamma=0.18$ sets the update magnitude. Weight decay is 0.1. Parameters assigned to AdamW follow a separate update with $\beta_1=0.9$, $\beta_2=0.95$ and $\varepsilon=10^{-20}$.
 
 ## Hybrid Newton–Schulz iteration
 

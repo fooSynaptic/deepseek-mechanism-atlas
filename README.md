@@ -4,7 +4,7 @@ An independent guide to DeepSeek architecture, training and inference. Follow a 
 
 **[Read online](https://foosynaptic.github.io/deepseek-mechanism-atlas/)** · [Browse the notes](docs/README.md) · [Explore the scaling experiment](experiments/v1-isoflop/README.md)
 
-## Testing the DeepSeek V1 scaling law
+## Testing the DeepSeek LLM (V1) scaling law
 
 How big is too big? At fixed compute, a larger model sees fewer training tokens. Across **39 runs at three compute budgets**, the loss curves trace a lopsided U.
 

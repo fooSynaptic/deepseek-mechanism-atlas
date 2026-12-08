@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../README.md)
 
-In V3.2, selecting the next attention positions requires scanning every eligible indexer key. The expensive part of the cache, however, is read only at selected positions. ESS gives the two kinds of state different homes.
+In DeepSeek-V3.2, selecting the next attention positions requires scanning every eligible indexer key. The expensive part of the cache, however, is read only at selected positions. ESS gives the two kinds of state different homes.
 
 ![ESS dual cache](../dsa/diagrams/ess-dual-cache.svg)
 
@@ -18,7 +18,7 @@ A selected latent occupies 656 bytes in this implementation. Fetching 2,048 scat
 
 ![ESS KV lineage tree](../dsa/diagrams/ess-kv-lineage-tree.svg)
 
-V3.1's dense attention reads the entire latent stream. V4's HiSparse moves compressed records. Both have different access patterns from the V3.2-Exp experiment described here.
+DeepSeek-V3.1's dense attention reads the entire latent stream. DeepSeek-V4's HiSparse moves compressed records. Both have different access patterns from the DeepSeek-V3.2-Exp experiment described here.
 
 ## Sources
 

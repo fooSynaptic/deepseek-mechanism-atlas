@@ -12,9 +12,9 @@ Sample a group of completions for one prompt, score them and compare each reward
 
 The source of reward and the update rule are independent choices. Human preferences can train a reward model for open-ended writing. A program can check a numeric answer. A training pipeline can combine these signals while using the same policy optimizer.
 
-## Where R1 uses verification
+## Where DeepSeek-R1 uses verification
 
-R1-Zero makes the effect of rule-based feedback particularly visible. R1 adds curated examples for readability and broader preference signals for general tasks. A verifier that accepts a lucky guess or an incomplete test suite will reward those shortcuts, so inspect accepted traces as well as aggregate pass rates.
+DeepSeek-R1-Zero makes the effect of rule-based feedback particularly visible. DeepSeek-R1 adds curated examples for readability and broader preference signals for general tasks. A verifier that accepts a lucky guess or an incomplete test suite will reward those shortcuts, so inspect accepted traces as well as aggregate pass rates.
 
 ![RLVR posttrain branch](../figures/rl/rlvr-posttrain-branch.svg)
 

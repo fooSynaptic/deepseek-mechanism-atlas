@@ -1,8 +1,8 @@
-# FP8 scaling and accumulation in V3
+# FP8 scaling and accumulation in DeepSeek-V3
 
 > [← Atlas contents](../README.md)
 
-Two errors show up in a long matrix product. First, an outlier can set the scale for many small values. Second, a long sequence of low-precision additions can lose small increments. V3 addresses the first with local scales and the second with periodic higher-precision accumulation.
+Two errors show up in a long matrix product. First, an outlier can set the scale for many small values. Second, a long sequence of low-precision additions can lose small increments. DeepSeek-V3 addresses the first with local scales and the second with periodic higher-precision accumulation.
 
 ![Each activation tile and weight block has its own scale. Partial sums accumulate in FP32 every 128 elements.](../figures/v3/v3-fp8-dynamic-quant.svg)
 

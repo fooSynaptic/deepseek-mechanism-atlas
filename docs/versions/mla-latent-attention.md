@@ -19,7 +19,7 @@ The two occurrences of 128 in the first shape represent head count and content w
 
 The joint down-projection $c_t^{KV}=W^{DKV}h_t$ has width 512. The key and value up-projections read the same latent. The positional branch projects $h_t$ directly into a single 64-dimensional rotary key $k_t^R$. Every head reads that key. Each head has its own rotary **query**.
 
-The query latent disappears after the step. The persistent state is $[c_t^{KV},k_t^R]$. Relative to the content-only MHA example, the ratio is $32{,}768/576 \approx 56.9$. The comparison with V1's grouped-query architecture has a different denominator.
+The query latent disappears after the step. The persistent state is $[c_t^{KV},k_t^R]$. Relative to the content-only MHA example, the ratio is $32{,}768/576 \approx 56.9$. The comparison with the grouped-query architecture of DeepSeek LLM 67B has a different denominator.
 
 ## One weighted sum per head
 

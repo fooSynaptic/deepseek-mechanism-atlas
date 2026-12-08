@@ -6,14 +6,14 @@
 
 - [How a token moves through DeepSeek](01-overview/01-deepseek-version-lineage-20260625.md)
 - [Models at a glance](01-overview/02-versions-guide.md)
-  - [V1 · Dense baseline](04-model-generations/00-v1.md)
-  - [V2 · Latent attention](04-model-generations/00-v2.md)
-  - [V3 · Sparse experts](02-architecture/01-v3.md)
-  - [R1 · Reasoning](03-post-training-and-r1/02-r1.md)
-  - [V3.1 · Hybrid reasoning](04-model-generations/01-v3-1.md)
-  - [V3.2 · Sparse attention](04-model-generations/02-v3-2.md)
-  - [V4 · Compressed memory](04-model-generations/03-v4.md)
-  - [V4.1-Flash · Encoder and decoder](04-model-generations/03b-v4-1-flash.md)
+  - [DeepSeek LLM (V1)](04-model-generations/00-v1.md)
+  - [DeepSeek-V2](04-model-generations/00-v2.md)
+  - [DeepSeek-V3](02-architecture/01-v3.md)
+  - [DeepSeek-R1](03-post-training-and-r1/02-r1.md)
+  - [DeepSeek-V3.1](04-model-generations/01-v3-1.md)
+  - [DeepSeek-V3.2](04-model-generations/02-v3-2.md)
+  - [DeepSeek-V4](04-model-generations/03-v4.md)
+  - [DeepSeek-V4.1-Flash](04-model-generations/03b-v4-1-flash.md)
 
 ## Architecture
 
@@ -41,7 +41,7 @@
   - [Muon updates](04-model-generations/07-muon-optimizer.md)
   - [Training conventions](09-appendix/material/meta/torch-training.md)
 - [Verifiable rewards](03-post-training-and-r1/01-rlvr.md)
-  - [The R1 training pipeline](03-post-training-and-r1/05-training-pipeline.md)
+  - [Training DeepSeek-R1](03-post-training-and-r1/05-training-pipeline.md)
   - [Long-horizon rewards](03-post-training-and-r1/04-optimize.md)
 
 ## Long contexts
@@ -52,7 +52,7 @@
   - [IndexCache](05-sparse-attention/05-index-share.md)
   - [Counting indexer calls](05-sparse-attention/06-index-share-logic.md)
 - [Compressed attention](04-model-generations/05-csa-hca-mixed-attention.md)
-  - [V4 cache layout](06-inference-systems/05-v4-kv-layout.md)
+  - [DeepSeek-V4 cache layout](06-inference-systems/05-v4-kv-layout.md)
   - [Indexer keys](04-model-generations/qa/v4-indexer-kv.md)
   - [Block alignment](04-model-generations/qa/v4-kv-dual-pool-alignment.md)
   - [Local attention](04-model-generations/qa/v4-swa-sliding-window.md)
@@ -92,6 +92,6 @@
   - [Model computation](01-overview/05-deepseek-algorithm-line.md)
   - [Expert routing](01-overview/07-deepseek-moe-line.md)
   - [Serving costs](01-overview/06-deepseek-infra-line.md)
-- [Raschka on V3 to V3.2](08-commentary/02-raschka-technical-deepseek-v3-v32.md)
+- [Raschka on DeepSeek-V3 to DeepSeek-V3.2](08-commentary/02-raschka-technical-deepseek-v3-v32.md)
   - [Key arguments](08-commentary/01-raschka-technical-deepseek-v3-v32-highlights.md)
 - [Jiangzijun on DSpark](08-commentary/03-zhihu-jiangzijun-dspark-highlights-20260627.md)

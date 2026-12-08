@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../00-introduction/02-guide.md)
 
-In a deep stack of hyper-connections the residual path is itself a product of matrices. The mHC paper reports signal amplification on the order of 3,000× for an unconstrained configuration. V4 uses a constrained residual mixer to keep the direct path stable while retaining multiple streams.
+In a deep stack of hyper-connections the residual path is itself a product of matrices. The mHC paper reports signal amplification on the order of 3,000× for an unconstrained configuration. DeepSeek-V4 uses a constrained residual mixer to keep the direct path stable while retaining multiple streams.
 
 ![Mhc doubly stochastic matrix](figures/mhc/mhc-doubly-stochastic-matrix.svg)
 

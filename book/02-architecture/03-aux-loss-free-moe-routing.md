@@ -10,7 +10,7 @@ For token $t$, the router computes an affinity $s_{i,t}$ for each expert. Select
 
 ![Aux loss free bias update](figures/aux-loss-free-bias-update.svg)
 
-After a batch, count assignments. Subtract $\gamma$ from the bias of an overloaded expert and add it to an underused expert. The V3 report specifies $\gamma=0.001$ for the first 14.3T pretraining tokens. A large step responds quickly to imbalance but can send traffic back and forth between experts.
+After a batch, count assignments. Subtract $\gamma$ from the bias of an overloaded expert and add it to an underused expert. The DeepSeek-V3 report specifies $\gamma=0.001$ for the first 14.3T pretraining tokens. A large step responds quickly to imbalance but can send traffic back and forth between experts.
 
 ## Why keep a sequence loss?
 
@@ -18,7 +18,7 @@ Batch totals can look healthy while one long sequence sends almost every token t
 
 ## Reading the ablation
 
-In the larger comparison in the V3 report, Pile test bits per byte fell from 0.656 to 0.652. BBH moved from 66.7 to 67.9, HumanEval from 40.2 to 46.3, GSM8K from 70.7 to 74.5 and MATH from 37.2 to 39.6. The smaller experiments comparing two batch-level strategies found similar validation losses. Balancing across a whole batch gives specialists room to focus on a domain within a particular sequence.
+In the larger comparison in the DeepSeek-V3 report, Pile test bits per byte fell from 0.656 to 0.652. BBH moved from 66.7 to 67.9, HumanEval from 40.2 to 46.3, GSM8K from 70.7 to 74.5 and MATH from 37.2 to 39.6. The smaller experiments comparing two batch-level strategies found similar validation losses. Balancing across a whole batch gives specialists room to focus on a domain within a particular sequence.
 
 ## Sources
 

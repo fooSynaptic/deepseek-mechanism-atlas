@@ -12,7 +12,7 @@ The draft distribution $q$ proposes $K$ tokens. For each position, the target di
 
 ## What supplies the draft?
 
-An independent small model is the simplest baseline. GPT-2 small (124M) and XL (1.5B) share a vocabulary. In the atlas's separate vLLM example, a 0.6B draft paired with Qwen3-4B delivered about 2.4–2.9× under the measured settings. This is a local reference point, separate from the V4 production measurements.
+An independent small model is the simplest baseline. GPT-2 small (124M) and XL (1.5B) share a vocabulary. In the atlas's separate vLLM example, a 0.6B draft paired with Qwen3-4B delivered about 2.4–2.9× under the measured settings. This is a local reference point, separate from the DeepSeek-V4 production measurements.
 
 Native multi-token prediction trains auxiliary modules with the main model. Each depth combines the previous hidden representation with an intermediate token embedding. The output head can be shared. At training time the intermediate tokens come from the data. During drafting they come from earlier proposals.
 
@@ -52,9 +52,9 @@ With spare capacity it may pay to verify four to six candidates. With many concu
 
 ## Offline and online measurements
 
-The Qwen3-4B offline comparison in the source reports improvements of 30.9% over Eagle3 and 16.3% over DFlash on its stated metric. The V4 deployment comparison asks a different question. How much aggregate traffic can the service sustain while meeting a per-user generation-rate target?
+The Qwen3-4B offline comparison in the source reports improvements of 30.9% over Eagle3 and 16.3% over DFlash on its stated metric. The DeepSeek-V4 deployment comparison asks a different question. How much aggregate traffic can the service sustain while meeting a per-user generation-rate target?
 
-For V4-Flash, the reported gain over MTP-1 was 51% at an 80-token/s target and 661% at 120 tokens/s. For V4-Pro the corresponding gains were 52% at 35 tokens/s and 406% at 50 tokens/s. The largest ratios occur near the baseline's service limit. Applying them to a lightly loaded single request would misstate the result.
+For DeepSeek-V4-Flash, the reported gain over MTP-1 was 51% at an 80-token/s target and 661% at 120 tokens/s. For DeepSeek-V4-Pro the corresponding gains were 52% at 35 tokens/s and 406% at 50 tokens/s. The largest ratios occur near the baseline's service limit. Applying them to a lightly loaded single request would misstate the result.
 
 ## What to log
 

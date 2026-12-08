@@ -4,7 +4,7 @@
 
 A long agent session can read thousands of tokens of tool output to write a short command. Three costs matter on a cache miss. How many layers must process the input? How many bytes must stay in accelerator memory? What has to survive on the host or SSD for the next turn?
 
-V4.1-Flash changes all three. Its multimodal backbone has 552B parameters and incorporates 196B of conditional memory. The reported active parameter counts are about **8B per input token** and **16B per generated token**. V4-Flash used 13B active parameters out of 284B. Both models target contexts up to one million tokens.
+DeepSeek-V4.1-Flash changes all three. Its multimodal backbone has 552B parameters and incorporates 196B of conditional memory. The reported active parameter counts are about **8B per input token** and **16B per generated token**. DeepSeek-V4-Flash used 13B active parameters out of 284B. Both models target contexts up to one million tokens.
 
 ![CSA vs CSA2](./figures/csa-vs-csa2.svg)
 
@@ -30,11 +30,11 @@ The decoder narrows the search in two passes. Its first Full layer selects 2,048
 
 ![CSA2 inference process](./figures/csa2-inference-process.svg)
 
-Main KV uses E2M1 FP4 with one E4M3 scale per 16 channels. Combined with sharing, the reported global footprint is about **890 bytes per token**, a quarter of the V4-Flash figure. This measures global KV in HBM. It excludes several working buffers. The reported fused Reuse paths take about 15 kernels during prefill and 11 during decoding.
+Main KV uses E2M1 FP4 with one E4M3 scale per 16 channels. Combined with sharing, the reported global footprint is about **890 bytes per token**, a quarter of the DeepSeek-V4-Flash figure. This measures global KV in HBM. It excludes several working buffers. The reported fused Reuse paths take about 15 kernels during prefill and 11 during decoding.
 
 ## Bounded replay and persistent storage
 
-The long-lived store retains compressed global state. Local SWA entries live briefly in a host DRAM pool sized at roughly a tenth of machine memory. On a miss, the runtime replays a bounded suffix to reconstruct the decoder's local state. This trades reconstruction work for a persistent footprint of roughly one eighth of V4-Flash's. The one-quarter and one-eighth ratios refer to different storage tiers.
+The long-lived store retains compressed global state. Local SWA entries live briefly in a host DRAM pool sized at roughly a tenth of machine memory. On a miss, the runtime replays a bounded suffix to reconstruct the decoder's local state. This trades reconstruction work for a persistent footprint of roughly one eighth of DeepSeek-V4-Flash's. The one-quarter and one-eighth ratios refer to different storage tiers.
 
 ## Training and evaluation
 

@@ -8,7 +8,7 @@ $$
 C \approx 6ND
 $$
 
-That shortcut is useful when parameter-dependent products dominate. Sequence-dependent attention work, vocabulary projections and the convention for counting embeddings can shift the estimate. The V1 report compares several conventions on the same models.
+That shortcut is useful when parameter-dependent products dominate. Sequence-dependent attention work, vocabulary projections and the convention for counting embeddings can shift the estimate. The DeepSeek LLM report compares several conventions on the same models.
 
 $$
 \begin{aligned}

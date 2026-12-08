@@ -4,7 +4,7 @@
 
 To estimate the cost of serving a model, begin with the bytes that must remain resident between decode steps. [MLA](../versions/mla-latent-attention.md) changes the size of a history entry. [DSA](../versions/dsa-sparse-attention.md) changes the set of entries read. [ESS](../versions/ess-latent-cache-offload.md) separates the small index from the larger payload.
 
-For [V4](../versions/v4-kv-layout.md), account separately for the sliding window, compressed history, indexer keys and unfinished compression groups. [HiSparse](../versions/v4-hisparse.md) manages the active set in device memory. [Disk prefix caching](../versions/v4-disk-prefix-cache.md) saves work across requests that share an exact prefix.
+For [DeepSeek-V4](../versions/v4-kv-layout.md), account separately for the sliding window, compressed history, indexer keys and unfinished compression groups. [HiSparse](../versions/v4-hisparse.md) manages the active set in device memory. [Disk prefix caching](../versions/v4-disk-prefix-cache.md) saves work across requests that share an exact prefix.
 
 Finally, measure [speculative decoding](../versions/dspark-speculative-decoding.md) in accepted tokens per unit of time. A reduction in target calls helps only when it pays for drafting, verification and any extra cache movement.
 

@@ -1,10 +1,10 @@
-# V4 KV layout
+# DeepSeek-V4 KV layout
 
 > [← Atlas contents](../README.md)
 
 Follow one request through the allocator. Every new token advances an exact sliding window and one or more incomplete blocks. Only some steps finish a compressed block. Giving those two kinds of state the same lifetime would make prefix sharing unnecessarily expensive.
 
-![V4 hetero KV](../figures/v4/v4-hetero-kv.svg)
+![Compressed and local KV records in DeepSeek-V4](../figures/v4/v4-hetero-kv.svg)
 
 ## Classical KV cache
 
@@ -18,7 +18,7 @@ A per-request allocation holds the exact local window and the incomplete tails. 
 
 ## From layout to a serving policy
 
-V3 and V3.1 have a uniform stream of MLA latents. V3.2 separates full scans of compact keys from sparse reads of latent payloads. V4 adds multiple granularities and mutable state. HiSparse decides where inactive four-token records live. Disk prefix caching decides how much state to persist and what to recompute. Neither policy by itself defines the underlying layout.
+DeepSeek-V3 and DeepSeek-V3.1 store a single stream of MLA latents. DeepSeek-V3.2 separates full scans of compact keys from sparse reads of latent payloads. DeepSeek-V4 adds multiple granularities and mutable state. HiSparse decides where inactive four-token records live. Disk prefix caching decides how much state to persist and what to recompute. Neither policy by itself defines the underlying layout.
 
 ## Sources
 

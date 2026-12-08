@@ -24,23 +24,23 @@ Compression changes how much data each position occupies. A second question matt
 
 ## Which positions matter?
 
-In [V3.2](../versions/v3-2.md), the [Lightning Indexer](../dsa/lightning-indexer.md) scans compact keys and returns promising positions. Main attention fetches the corresponding latent vectors and computes its own weights. A useful indexer needs to retain the line that explains the error, even if many nearby lines look similar.
+In [DeepSeek-V3.2](../versions/v3-2.md), the [Lightning Indexer](../dsa/lightning-indexer.md) scans compact keys and returns promising positions. Main attention fetches the corresponding latent vectors and computes its own weights. A useful indexer needs to retain the line that explains the error, even if many nearby lines look similar.
 
 ![The indexer scores compact keys, selects addresses and gathers the corresponding payloads for attention.](../figures/overview/dsa-selection.svg)
 
-[V4](../versions/v4.md) combines an exact local window with compressed history. [CSA and HCA](../versions/csa-hca-mixed-attention.md) summarize different amounts of history per entry. A reference to a nearby variable can use the local window, while a distant definition may have to survive compression and selection.
+[DeepSeek-V4](../versions/v4.md) combines an exact local window with compressed history. [CSA and HCA](../versions/csa-hca-mixed-attention.md) summarize different amounts of history per entry. A reference to a nearby variable can use the local window, while a distant definition may have to survive compression and selection.
 
 ![A 128-token span gives 32 four-token records in a CSA layer or one 128-token record in an HCA layer.](../figures/overview/kv-groups.svg)
 
-In [V4.1-Flash](../versions/v4-1-flash.md), the causal encoder prepares the global state used by the decoder. Some layers can reuse stored keys or a prior selection. The decoder still needs its own recent window. That distinction explains why restoring a long prefix can require a short replay at its end.
+In [DeepSeek-V4.1-Flash](../versions/v4-1-flash.md), the causal encoder prepares the global state used by the decoder. Some layers can reuse stored keys or a prior selection. The decoder still needs its own recent window. That distinction explains why restoring a long prefix can require a short replay at its end.
 
 ## Which weights process the result?
 
 Attention mixes information across positions. The feed-forward sublayer transforms the result at each position. With [DeepSeekMoE](../versions/deepseek-moe.md), a shared path handles common features and the router selects a subset of specialists for the current token.
 
-![V2 selects six routed experts from 160. V3 selects eight from 256. Shared experts run separately.](../figures/overview/expert-routing.svg)
+![DeepSeek-V2 selects six routed experts from 160. DeepSeek-V3 selects eight from 256. Shared experts run separately.](../figures/overview/expert-routing.svg)
 
-For [V3](../versions/v3.md), 671B total parameters and roughly 37B active per token answer different capacity questions. The deployment needs access to the full model. Each token visits only a fraction of it. If too many tokens choose the same device, [expert dispatch](../versions/qa/moe-expert-parallel-ep.md) can hold up the batch. A [routing bias](../versions/aux-loss-free-moe-routing.md) helps distribute that work.
+For [DeepSeek-V3](../versions/v3.md), 671B total parameters and roughly 37B active per token answer different capacity questions. The deployment needs access to the full model. Each token visits only a fraction of it. If too many tokens choose the same device, [expert dispatch](../versions/qa/moe-expert-parallel-ep.md) can hold up the batch. A [routing bias](../versions/aux-loss-free-moe-routing.md) helps distribute that work.
 
 ## How many tokens can one pass produce?
 
@@ -50,11 +50,11 @@ A predictable boilerplate edit can yield a long accepted prefix. A surprising id
 
 ## What changed during training?
 
-Two models can run the same operations and produce very different answers. [R1](../versions/r1.md) starts from V3-Base. Its [training pipeline](../material/papers/deepseek-r1/training-pipeline.md) uses verified solutions, supervised examples and broader alignment signals. [GRPO](../versions/rlvr.md) compares completions for the same prompt to estimate which behaviors deserve more weight.
+Two models can run the same operations and produce very different answers. [DeepSeek-R1](../versions/r1.md) starts from DeepSeek-V3-Base. Its [training pipeline](../material/papers/deepseek-r1/training-pipeline.md) uses verified solutions, supervised examples and broader alignment signals. [GRPO](../versions/rlvr.md) compares completions for the same prompt to estimate which behaviors deserve more weight.
 
 ![PPO uses a learned value estimate. GRPO compares sampled solutions for one problem.](../figures/overview/advantage.svg)
 
-[V3.1 and Terminus](../versions/v3-1.md) let an application request either a direct answer or extended reasoning from the same checkpoint. For the coding agent, that choice affects how long it takes to produce a patch.
+[DeepSeek-V3.1 and DeepSeek-V3.1-Terminus](../versions/v3-1.md) let an application request either a direct answer or extended reasoning from the same checkpoint. For the coding agent, that choice affects how long it takes to produce a patch.
 
 A passing test can reward a correct fix without distinguishing a short solution from a long sequence of failed attempts. The [four-trajectory example](../rl/optimize.md) shows exactly what a binary reward loses. [DeepSeek Harness](../versions/ds-harness.md) handles the next step outside the model, recording the tool result and assembling the next request.
 
@@ -66,7 +66,7 @@ For the test-log example, measure **time to first token** separately from **time
 
 Three comparisons help separate the costs of training, retrieval and input processing.
 
-- **Hold training compute fixed.** The [V1 scaling curves](../versions/v1.md#reading-an-isoflop-curve) vary parameter count against the number of training tokens.
+- **Hold training compute fixed.** The [DeepSeek LLM scaling curves](../versions/v1.md#reading-an-isoflop-curve) vary parameter count against the number of training tokens.
 - **Count indexer calls and memory transfers separately.** [IndexCache](../dsa/index-share-logic.md) can skip one indexer call in four with FFFS, or three in four with FSSS. [ESS](../versions/ess-latent-cache-offload.md) changes where selected payloads live. The two savings come from separate operations.
 - **Change the input modality.** [Visual primitives](../papers/thinking-with-visual-primitives-highlights.md) show how image patches become model tokens and then compressed cache entries.
 

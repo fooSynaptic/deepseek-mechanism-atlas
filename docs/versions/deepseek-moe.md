@@ -25,11 +25,11 @@ Only the winning routed experts perform their feed-forward work. The shared expe
 
 ## An example across releases
 
-V2 uses 160 routed experts and two shared experts per MoE layer. Each token activates six routed experts. V3 increases the pool to 256, activates eight and retains a shared expert. V3 also changes the router's affinity and balancing rules. The selected set and the weights applied to the selected outputs deserve separate inspection.
+DeepSeek-V2 uses 160 routed experts and two shared experts per MoE layer. Each token activates six routed experts. DeepSeek-V3 increases the pool to 256, activates eight and retains a shared expert. It also changes the router's affinity and balancing rules. The selected set and the weights applied to the selected outputs deserve separate inspection.
 
 ## Where the tokens travel
 
-An unrestricted top-k can send a token to many devices. V2 limits the number of destination devices and then selects experts within the eligible groups. The reported quality approached unrestricted routing once the device allowance reached three in that experiment. The effect on a serving system depends on placement, network topology and token volume.
+An unrestricted top-k can send a token to many devices. DeepSeek-V2 limits the number of destination devices and then selects experts within the eligible groups. The reported quality approached unrestricted routing once the device allowance reached three in that experiment. The effect on a serving system depends on placement, network topology and token volume.
 
 ## Sources
 

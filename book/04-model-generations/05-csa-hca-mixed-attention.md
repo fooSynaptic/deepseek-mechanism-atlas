@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../00-introduction/02-guide.md)
 
-V4 changes the unit of retrieval. V3.2 selects individual token records. V4 first represents a region of history by a compressed entry. That choice affects both the arithmetic cost and the granularity at which the serving engine can move memory.
+DeepSeek-V3.2 selects individual token records. DeepSeek-V4 first compresses a region of history into a single entry. That choice affects both the arithmetic cost and the granularity at which the serving engine can move memory.
 
 ![CSA HCA evolution chain](figures/csa-hca-evolution-chain.svg)
 
@@ -14,7 +14,7 @@ V4 changes the unit of retrieval. V3.2 selects individual token records. V4 firs
 
 Both paths retain an exact local sliding window. A nearby variable definition can matter at token resolution. A distant section can often be represented much more coarsely. A compression ratio describes the number of positions combined into an entry, not a guaranteed end-to-end speedup.
 
-![V4 hetero KV](../01-overview/figures/v4/v4-hetero-kv.svg)
+![Compressed and local KV records in DeepSeek-V4](../01-overview/figures/v4/v4-hetero-kv.svg)
 
 ## When a block closes
 

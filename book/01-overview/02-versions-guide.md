@@ -4,7 +4,7 @@
 
 ## Model families
 
-[V1](../04-model-generations/00-v1.md) · [V2](../04-model-generations/00-v2.md) · [V3](../02-architecture/01-v3.md) · [R1](../03-post-training-and-r1/02-r1.md) · [V3.1 and Terminus](../04-model-generations/01-v3-1.md) · [V3.2](../04-model-generations/02-v3-2.md) · [V4](../04-model-generations/03-v4.md) · [V4.1-Flash](../04-model-generations/03b-v4-1-flash.md)
+[DeepSeek LLM (V1)](../04-model-generations/00-v1.md) · [DeepSeek-V2](../04-model-generations/00-v2.md) · [DeepSeek-V3](../02-architecture/01-v3.md) · [DeepSeek-R1](../03-post-training-and-r1/02-r1.md) · [DeepSeek-V3.1 and DeepSeek-V3.1-Terminus](../04-model-generations/01-v3-1.md) · [DeepSeek-V3.2](../04-model-generations/02-v3-2.md) · [DeepSeek-V4](../04-model-generations/03-v4.md) · [DeepSeek-V4.1-Flash](../04-model-generations/03b-v4-1-flash.md)
 
 ## Reading by operation
 

@@ -123,7 +123,7 @@ def selection():
 
 
 def kv():
-    g=Plate('04    /    V4 memory','How two layer types store the same 128 tokens',366)
+    g=Plate('04    /    DeepSeek-V4 memory','How two layer types store the same 128 tokens',366)
     for i,(left,right,n,c) in enumerate([('Input','128 tokens',128,MUTED),('CSA layer','32 entries',32,BLUE),('HCA layer','1 entry',1,TEAL)]):
         y=121+65*i
         g.text(32,y+23,left,18,INK,700)
@@ -137,9 +137,9 @@ def kv():
 
 def experts():
     g=Plate('05    /    Mixture of experts','A larger pool with a small active subset',372)
-    for row,(v,n,active,shared) in enumerate([('V2',160,6,2),('V3',256,8,1)]):
+    for row,(v,n,active,shared) in enumerate([('DeepSeek-V2',160,6,2),('DeepSeek-V3',256,8,1)]):
         y=119+108*row
-        g.text(32,y+35,v,26,INK,700)
+        g.text(32,y+35,v,20,INK,700)
         g.text(32,y+61,'Routed experts',15,MUTED)
         for j in range(n):
             g.dot(184+13*(j%32),y+8+10*(j//32),4,BLUE if j in [4,12,17,30,44,137,188,245][:active] else '#cddbe8')

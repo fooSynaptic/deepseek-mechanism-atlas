@@ -4,7 +4,7 @@
 
 ## Model families
 
-[V1](v1.md) · [V2](v2.md) · [V3](v3.md) · [R1](r1.md) · [V3.1 and Terminus](v3-1.md) · [V3.2](v3-2.md) · [V4](v4.md) · [V4.1-Flash](v4-1-flash.md)
+[DeepSeek LLM (V1)](v1.md) · [DeepSeek-V2](v2.md) · [DeepSeek-V3](v3.md) · [DeepSeek-R1](r1.md) · [DeepSeek-V3.1 and DeepSeek-V3.1-Terminus](v3-1.md) · [DeepSeek-V3.2](v3-2.md) · [DeepSeek-V4](v4.md) · [DeepSeek-V4.1-Flash](v4-1-flash.md)
 
 ## Reading by operation
 

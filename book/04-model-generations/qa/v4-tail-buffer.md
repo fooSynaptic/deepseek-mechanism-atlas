@@ -4,7 +4,7 @@
 
 At a sequence length of 131, the last three tokens have not filled the next four-token CSA block. They also form the beginning of the next 128-token HCA block. The engine must keep their uncompressed information until each compressor can emit its next entry.
 
-![V4 hetero KV](../../01-overview/figures/v4/v4-hetero-kv.svg)
+![Compressed and local KV records in DeepSeek-V4](../../01-overview/figures/v4/v4-hetero-kv.svg)
 
 ## A record changes ownership
 

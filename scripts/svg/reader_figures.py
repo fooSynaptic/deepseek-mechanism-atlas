@@ -38,7 +38,10 @@ def lanes(topic, title, rows, caption):
     for i, (key, left, right) in enumerate(rows):
         y = 116 + i*93
         fg, bg = COLORS[i]
-        g.text(32, y+44, key, 18, fg, 700)
+        lines = key.split('\n')
+        for line_no, line in enumerate(lines):
+            offset = 44 + (line_no - (len(lines)-1)/2)*22
+            g.text(32, y+offset, line, 16 if len(line) > 12 else 18, fg, 700)
         for x, pair in [(184, left), (538, right)]:
             g.rect(x, y, 310, 77, bg, 8)
             g.text(x+16, y+31, pair[0], 19, fg, 700)
@@ -69,21 +72,21 @@ def tracks(topic, title, rows, caption):
 
 
 def routing():
-    g = Plate('V2 and V3  /  Mixture of experts', 'What changes when the expert pool grows?', 436)
+    g = Plate('DeepSeek-V2 and DeepSeek-V3  /  Mixture of experts', 'What changes when the expert pool grows?', 436)
     for row, (name, total, active, shared, rule, fg, bg) in enumerate([
-        ('V2', 160, 6, 2, 'Softmax routing', BLUE, PALE),
-        ('V3', 256, 8, 1, 'Sigmoid scores with selection bias', TEAL, MINT),
+        ('DeepSeek-V2', 160, 6, 2, 'Softmax routing', BLUE, PALE),
+        ('DeepSeek-V3', 256, 8, 1, 'Sigmoid scores with selection bias', TEAL, MINT),
     ]):
         y = 125 + 131*row
-        g.text(32, y+32, name, 24, fg, 700)
+        g.text(32, y+32, name, 18, fg, 700)
         for j in range(total):
             on = j in [2, 48, 69, 111, 121, 156, 205, 233]
-            g.rect(104 + (j%32)*11, y + (j//32)*11, 9, 9, fg if on else '#dae3ec', 2)
+            g.rect(166 + (j%32)*9.6, y + (j//32)*11, 8, 9, fg if on else '#dae3ec', 2)
         g.text(493, y+19, f'{active} of {total} routed experts', 20, fg, 700)
         g.text(493, y+49, f'{shared} shared expert' + ('s' if shared > 1 else '') + ' always active', 17)
         g.text(493, y+78, rule, 17, MUTED)
     g.path('M32 368H848', LINE, 1)
-    g.text(32, 407, 'Colored cells show one example token. V3 uses the original scores to mix the selected outputs.', 16, INK)
+    g.text(32, 407, 'Color marks one token’s route. DeepSeek-V3 mixes outputs with the original scores.', 16, INK)
     return g
 
 
@@ -180,22 +183,22 @@ def plates():
             'The same kernel covers ten positions. Only four of those positions supply values.'),
         'engram-01g-rf-one-position': taps(),
 
-        'bbpe-encode-flow': flow('V1  /  Encoding', 'From text to embedding rows', [
+        'bbpe-encode-flow': flow('DeepSeek LLM  /  Encoding', 'From text to embedding rows', [
             ('Split', 'Letters and digits'), ('Encode', 'UTF-8 bytes'),
             ('Merge', 'By learned rank'), ('Look up', 'One row per ID')],
             'The tokenizer can emit 100,015 IDs. The embedding matrix reserves 102,400 rows.'),
-        'v1-data-pipeline': flow('V1  /  Data preparation', 'How raw documents become training tokens', [
+        'v1-data-pipeline': flow('DeepSeek LLM  /  Data preparation', 'How raw documents become training tokens', [
             ('Deduplicate', 'Remove copies'), ('Filter', 'Select documents'),
             ('Remix', 'Adjust sources'), ('Tokenize', 'Byte-level BPE')],
             'The corpus contains roughly two trillion tokens, primarily in English and Chinese.'),
         'v1-v3-capability-timeline': lanes('Model families  /  Architecture', 'How the active model size changes', [
-            ('V1', ('Dense layers', '7B and 67B models'), ('Full feed-forward layer', 'All its weights serve each token')),
-            ('V2', ('236B parameters', 'MLA and sparse experts'), ('21B active per token', '6 of 160 routed experts')),
-            ('V3', ('671B parameters', 'Larger pool of experts'), ('37B active per token', '8 of 256 routed experts'))],
+            ('DeepSeek LLM', ('Dense layers', '7B and 67B models'), ('Full feed-forward layer', 'All its weights serve each token')),
+            ('DeepSeek-V2', ('236B parameters', 'MLA and sparse experts'), ('21B active per token', '6 of 160 routed experts')),
+            ('DeepSeek-V3', ('671B parameters', 'Larger pool of experts'), ('37B active per token', '8 of 256 routed experts'))],
             'Model size determines the weights to store. Routing determines which experts run.'),
         'v1-v3-mla-evolution': lanes('Attention  /  Cache layout', 'What gets written for each token?', [
-            ('V1 · 67B', ('Grouped-query attention', 'Eight KV heads'), ('Per-group keys and values', 'Query heads share a KV head')),
-            ('V2 and V3', ('Latent attention', 'One shared projection'), ('512 + 64 components', 'Joint latent and positional key'))],
+            ('DeepSeek LLM\n67B', ('Grouped-query attention', 'Eight KV heads'), ('Per-group keys and values', 'Query heads share a KV head')),
+            ('DeepSeek-V2\nDeepSeek-V3', ('Latent attention', 'One shared projection'), ('512 + 64 components', 'Joint latent and positional key'))],
             'The query for the next token can read the saved state without recomputing the prefix.'),
         'mla-forward-flow': lanes('MLA  /  One attention layer', 'One hidden state takes three paths', [
             ('Content', ('Compress keys and values', 'Project into a joint latent'), ('Cache 512 components', 'Share across attention heads')),
@@ -215,42 +218,42 @@ def plates():
             ('Apply a penalty', 'Weight the balance loss')],
             'An expert with both a large share of assignments and high mean affinity raises the penalty.'),
         'hash-moe-evolution-chain': lanes('Feed-forward layers  /  Routing', 'How a token reaches its experts', [
-            ('V1', ('Dense feed-forward layer', 'One set of weights'), ('Same path for every token', 'No expert selection')),
-            ('V2 and V3', ('Learned router', 'Read the hidden state'), ('Select routed experts', 'Also run shared experts')),
-            ('V4 · early', ('Hash routing', 'Read the token ID'), ('Look up expert IDs', 'Dispatch to those experts'))],
-            'V4 uses hash routing in shallow layers. Later layers can still route by hidden state.'),
+            ('DeepSeek LLM', ('Dense feed-forward layer', 'One set of weights'), ('Same path for every token', 'No expert selection')),
+            ('DeepSeek-V2\nDeepSeek-V3', ('Learned router', 'Read the hidden state'), ('Select routed experts', 'Also run shared experts')),
+            ('DeepSeek-V4\nEarly layers', ('Hash routing', 'Read the token ID'), ('Look up expert IDs', 'Dispatch to those experts'))],
+            'DeepSeek-V4 uses hash routing in shallow layers. Later layers can still route by hidden state.'),
         'hash-moe-routing': lanes('MoE  /  Dispatch', 'Where do the expert IDs come from?', [
-            ('V3', ('Hidden state', 'Score learned centroids'), ('Select by affinity + bias', 'Keep the unbiased gate scores')),
-            ('V4 · early', ('Token ID', 'Use a deterministic mapping'), ('Look up the selected IDs', 'Skip the centroid search'))],
+            ('DeepSeek-V3', ('Hidden state', 'Score learned centroids'), ('Select by affinity + bias', 'Keep the unbiased gate scores')),
+            ('DeepSeek-V4\nEarly layers', ('Token ID', 'Use a deterministic mapping'), ('Look up the selected IDs', 'Skip the centroid search'))],
             'Both paths dispatch tokens to experts and combine the results with the shared path.'),
         'hyper-connections': lanes('Residual streams  /  Hyper-Connections', 'What crosses the skip connection?', [
             ('Standard', ('One residual stream', 'Run attention or the FFN'), ('Add the input', 'One updated stream')),
             ('Pre-mix', ('Multiple incoming streams', 'Mix a sublayer input'), ('Run the same sublayer', 'Produce one update')),
             ('Post-mix', ('Distribute the update', 'Weight it for each stream'), ('Add mixed skip paths', 'Keep multiple output streams'))],
             'The mixing matrices change how information travels around the sublayer.'),
-        'muon-optimizer': lanes('V4  /  Optimizers', 'Which parameters receive a Muon update?', [
+        'muon-optimizer': lanes('DeepSeek-V4  /  Optimizers', 'Which parameters receive a Muon update?', [
             ('Muon', ('Attention and FFN matrices', 'Build a momentum update'), ('Approximate the polar factor', '8 fast steps and 2 refinements')),
             ('Rescaling', ('Normalize the update', 'Use the matrix dimensions'), ('Match the update scale', 'RMS coefficient 0.18')),
             ('AdamW', ('Embeddings and output head', 'Also norms and mHC gates'), ('Adaptive update', 'Track first and second moments'))],
             'The two optimizers share a learning-rate schedule but transform gradients differently.'),
-        'deepseek-r1-training-branch': lanes('R1  /  Training paths', 'Two runs start from V3-Base', [
-            ('R1-Zero', ('Reinforcement learning', 'Start directly from V3-Base'), ('Reward correct answers', 'Also check the output format')),
-            ('R1', ('Start with demonstrations', 'Then train with reasoning rewards'), ('Refine and retrain', 'Filtered samples and broader RL'))],
-            'R1-Zero supplies examples for the R1 pipeline. The two runs have different starting recipes.'),
-        'deepseek-r1-training-pipeline': lanes('R1  /  Post-training', 'Four stages turn examples into a reasoning policy', [
+        'deepseek-r1-training-branch': lanes('DeepSeek-R1  /  Training paths', 'Two runs start from DeepSeek-V3-Base', [
+            ('RL only', ('Reinforcement learning', 'Start from DeepSeek-V3-Base'), ('DeepSeek-R1-Zero', 'Check accuracy and format')),
+            ('SFT and RL', ('Start with demonstrations', 'Then train with reasoning rewards'), ('DeepSeek-R1', 'Filtered samples and broader RL'))],
+            'DeepSeek-R1-Zero contributes examples to the supervised stage of DeepSeek-R1.'),
+        'deepseek-r1-training-pipeline': lanes('DeepSeek-R1  /  Post-training', 'Four stages turn examples into a reasoning policy', [
             ('1 · Cold start', ('Long reasoning examples', 'Curate a small initial set'), ('Supervised tuning', 'Teach a readable solution format')),
             ('2 · Reasoning', ('Sample candidate solutions', 'Check answers and language'), ('Policy update', 'Favor successful trajectories')),
-            ('3 · Selection', ('Filter generated examples', '600K reasoning and 200K other'), ('Supervised tuning', 'Train V3-Base on the mixture')),
+            ('3 · Selection', ('Filter generated examples', '600K reasoning and 200K other'), ('Supervised tuning', 'Tune DeepSeek-V3-Base')),
             ('4 · Alignment', ('Broaden the prompt mix', 'Use checks and preferences'), ('Final policy update', 'Produce DeepSeek-R1'))],
             'The third stage turns selected trajectories into training examples for a fresh supervised run.'),
-        'deepseek-r1-refinement-chain': flow('R1  /  Rejection sampling', 'How a generated answer enters the training set', [
+        'deepseek-r1-refinement-chain': flow('DeepSeek-R1  /  Rejection sampling', 'How a generated answer enters the training set', [
             ('Sample', 'Generate traces'), ('Check', 'Verify answers'),
             ('Refine', 'Improve clarity'), ('Mix', 'Build the SFT set')],
-            'Candidates from intermediate runs, R1-Zero and V3 can contribute after filtering.'),
-        'rlvr-posttrain-branch': lanes('Post-training  /  Model families', 'What changes after V3-Base?', [
-            ('R1', ('Verifiable tasks', 'Check solutions with rules'), ('Group-relative updates', 'Develop reasoning behavior')),
-            ('V3.1', ('Hybrid responses', 'Select a mode in the prompt'), ('Direct or extended answers', 'One checkpoint supports both')),
-            ('V3.2', ('Sparse attention', 'Choose a subset of history'), ('Hybrid post-training', 'Train both response modes'))],
+            'Filter samples from DeepSeek-R1-Zero, DeepSeek-V3 and intermediate runs.'),
+        'rlvr-posttrain-branch': lanes('Post-training  /  Model families', 'What changes after DeepSeek-V3-Base?', [
+            ('DeepSeek-R1', ('Verifiable tasks', 'Check solutions with rules'), ('Group-relative updates', 'Develop reasoning behavior')),
+            ('DeepSeek-V3.1', ('Hybrid responses', 'Select a mode in the prompt'), ('Direct or extended answers', 'One checkpoint supports both')),
+            ('DeepSeek-V3.2', ('Sparse attention', 'Choose a subset of history'), ('Hybrid post-training', 'Train both response modes'))],
             'The response mode and the attention mechanism affect different parts of a request.'),
         'grpo-vs-ppo': lanes('Policy optimization  /  Advantages', 'How does a response earn a positive advantage?', [
             ('PPO', ('Learn a value function', 'Estimate the expected return'), ('Compare with the return', 'A critic supplies the baseline')),
@@ -284,17 +287,17 @@ def plates():
         'csa-hca-evolution-chain': lanes('Attention  /  Long contexts', 'Where does compression happen?', [
             ('MLA', ('At each token', 'Compress the feature dimension'), ('One latent per position', 'Read the stored history')),
             ('DSA', ('At selection time', 'Rank compact keys'), ('Gather a subset', 'Read fewer full latents')),
-            ('V4', ('Across neighboring tokens', 'Form compressed records'), ('CSA or HCA', 'Add an exact recent window'))],
+            ('DeepSeek-V4', ('Across neighboring tokens', 'Form compressed records'), ('CSA or HCA', 'Add an exact recent window'))],
             'The number of records and the number of bytes per record can change independently.'),
-        'v4-hetero-kv': tracks('V4  /  Global and local KV', 'Two ways to store 128 older tokens', [
+        'v4-hetero-kv': tracks('DeepSeek-V4  /  Global and local KV', 'Two ways to store 128 older tokens', [
             ('CSA · 32 records', [(1,'',0) for _ in range(32)]),
             ('HCA · 128 to 1', [(32,'One record for the entire span',1)])],
             'CSA compresses 4 to 1 and ranks the records. HCA compresses 128 to 1 and reads them all.'),
-        'csa-vs-csa2': lanes('V4 and V4.1  /  Sparse memory', 'Which layers rebuild the global cache?', [
-            ('V4 · CSA', ('Compress four positions', 'Build separate indexer keys'), ('Select global records', 'Repeat in each CSA layer')),
-            ('V4.1 · CSA2', ('A Full layer writes KV', 'Project indexer keys from KV'), ('Later layers share state', 'Rescore or reuse the selection'))],
+        'csa-vs-csa2': lanes('DeepSeek-V4 and DeepSeek-V4.1-Flash  /  Sparse memory', 'Which layers rebuild the global cache?', [
+            ('CSA', ('Compress four positions', 'Build separate indexer keys'), ('Select global records', 'Repeat in each CSA layer')),
+            ('CSA2', ('A Full layer writes KV', 'Project indexer keys from KV'), ('Later layers share state', 'Rescore or reuse the selection'))],
             'The current layer always computes its own main query and local attention.'),
-        'ced-inference-process': tracks('V4.1-Flash  /  Causal encoder', 'Which layers process the whole prefix?', [
+        'ced-inference-process': tracks('DeepSeek-V4.1-Flash  /  Causal encoder', 'Which layers process the whole prefix?', [
             ('Long prompt', [(20,'Encoder · layers 1–20',0),(20,'Project global KV from H20',None)]),
             ('Local replay', [(20,'Cached encoder states',None),(20,'Recover the recent window',2)]),
             ('New token', [(20,'Encoder · layers 1–20',0),(20,'Decoder · layers 21–40',1)])],
@@ -317,7 +320,7 @@ def plates():
             ('Normalize', 'State and embedding'), ('Concatenate', 'Project to model width'),
             ('Predict', 'Block and shared head')],
             'The input embedding represents the intermediate token. The output predicts the token after it.'),
-        'mtp-speculative': lanes('V3  /  Multi-token prediction', 'One module, two ways to supply the next token', [
+        'mtp-speculative': lanes('DeepSeek-V3  /  Multi-token prediction', 'One module, two ways to supply the next token', [
             ('Training', ('Read the true next token', 'Use its shared embedding'), ('Predict a later token', 'Add an auxiliary training loss')),
             ('Decoding', ('Read a proposed token', 'Use the same embedding'), ('Extend the draft', 'Verify against the target model'))],
             'Training has access to the future sequence. At inference, a proposal can be rejected.'),

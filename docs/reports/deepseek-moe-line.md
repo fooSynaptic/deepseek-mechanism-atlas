@@ -6,7 +6,7 @@ Three quantities describe an MoE layer. The total number of experts sets capacit
 
 Start with [shared and routed experts](../versions/deepseek-moe.md), then compare [bias-based load control](../versions/aux-loss-free-moe-routing.md) with [the sequence-level loss](../versions/moe-sequence-wise-balance-loss.md). The bias affects selection. The loss contributes a training gradient. [Expert parallelism](../versions/qa/moe-expert-parallel-ep.md) explains why a balanced count of tokens per expert can still produce uneven network traffic.
 
-The [V4 routing note](../versions/hash-moe-fp4.md) follows early hash assignments and lower-precision expert weights. Keep the route, the arithmetic format and the physical placement of experts separate when comparing throughput.
+The [DeepSeek-V4 routing note](../versions/hash-moe-fp4.md) follows early hash assignments and lower-precision expert weights. Keep the route, the arithmetic format and the physical placement of experts separate when comparing throughput.
 
 ## Sources
 

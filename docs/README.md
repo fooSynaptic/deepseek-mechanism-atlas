@@ -13,7 +13,7 @@ How did DeepSeek go from dense language models to sparse experts and million-tok
 - [**DeepSeek-V4** Compressed context](versions/v4.md)
 - [**DeepSeek-V4.1-Flash** Causal encoder](versions/v4-1-flash.md)
 
-## Testing the DeepSeek V1 scaling law
+## Testing the DeepSeek LLM (V1) scaling law
 
 How big is too big? At fixed compute, a larger model sees fewer training tokens. Across **39 runs at three compute budgets**, the loss curves trace a lopsided U.
 

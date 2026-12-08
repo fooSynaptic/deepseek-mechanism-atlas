@@ -4,7 +4,7 @@
 <style>text{font-family:Arial,Helvetica,sans-serif}</style>
 <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526e82"/></marker></defs>
 <rect x="0" y="0" width="880" height="366" rx="0" fill="#fbfdff"/>
-<text class="plate-label" x="32" y="35" font-size="14" font-weight="700" text-anchor="start" fill="#245ab9">04    /    V4 MEMORY</text>
+<text class="plate-label" x="32" y="35" font-size="14" font-weight="700" text-anchor="start" fill="#245ab9">04    /    DEEPSEEK-V4 MEMORY</text>
 <text class="plate-label" x="32" y="72" font-size="26" font-weight="700" text-anchor="start" fill="#162c42">How two layer types store the same 128 tokens</text>
 <path d="M32 94H848" stroke="#d5e1e9" stroke-width="1" fill="none" stroke-linecap="round"/>
 <text class="plate-label" x="32" y="144" font-size="18" font-weight="700" text-anchor="start" fill="#162c42">Input</text>

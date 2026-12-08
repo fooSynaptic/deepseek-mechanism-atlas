@@ -15,35 +15,35 @@
           [
             [
               "04-model-generations/00-v1.md",
-              "V1 · Dense baseline"
+              "DeepSeek LLM (V1)"
             ],
             [
               "04-model-generations/00-v2.md",
-              "V2 · Latent attention"
+              "DeepSeek-V2"
             ],
             [
               "02-architecture/01-v3.md",
-              "V3 · Sparse experts"
+              "DeepSeek-V3"
             ],
             [
               "03-post-training-and-r1/02-r1.md",
-              "R1 · Reasoning"
+              "DeepSeek-R1"
             ],
             [
               "04-model-generations/01-v3-1.md",
-              "V3.1 · Hybrid reasoning"
+              "DeepSeek-V3.1"
             ],
             [
               "04-model-generations/02-v3-2.md",
-              "V3.2 · Sparse attention"
+              "DeepSeek-V3.2"
             ],
             [
               "04-model-generations/03-v4.md",
-              "V4 · Compressed memory"
+              "DeepSeek-V4"
             ],
             [
               "04-model-generations/03b-v4-1-flash.md",
-              "V4.1-Flash · Encoder and decoder"
+              "DeepSeek-V4.1-Flash"
             ]
           ]
         ]
@@ -152,7 +152,7 @@
           [
             [
               "03-post-training-and-r1/05-training-pipeline.md",
-              "The R1 training pipeline"
+              "Training DeepSeek-R1"
             ],
             [
               "03-post-training-and-r1/04-optimize.md",
@@ -193,7 +193,7 @@
           [
             [
               "06-inference-systems/05-v4-kv-layout.md",
-              "V4 cache layout"
+              "DeepSeek-V4 cache layout"
             ],
             [
               "04-model-generations/qa/v4-indexer-kv.md",
@@ -346,7 +346,7 @@
         ],
         [
           "08-commentary/02-raschka-technical-deepseek-v3-v32.md",
-          "Raschka on V3 to V3.2",
+          "Raschka on DeepSeek-V3 to DeepSeek-V3.2",
           [
             [
               "08-commentary/01-raschka-technical-deepseek-v3-v32-highlights.md",

@@ -3,7 +3,7 @@ from overview_figures import Plate, BLUE, TEAL, GOLD, INK, MUTED, PALE, MINT, SA
 
 
 def gen_v3_fp8_quant():
-    g = Plate("V3  /  FP8 training", "How a matrix product keeps its precision", 512)
+    g = Plate("DeepSeek-V3  /  FP8 training", "How a matrix product keeps its precision", 512)
     for i, (name, shape, symbol, color, bg) in enumerate([
         ("Activations", "1 x 128 per tile", "X", BLUE, PALE),
         ("Weights", "128 x 128 per block", "W", TEAL, MINT),

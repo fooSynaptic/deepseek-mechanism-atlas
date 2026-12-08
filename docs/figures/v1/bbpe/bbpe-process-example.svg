@@ -4,7 +4,7 @@
 <style>text{font-family:Arial,Helvetica,sans-serif}</style>
 <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526e82"/></marker></defs>
 <rect x="0" y="0" width="880" height="442" rx="0" fill="#fbfdff"/>
-<text class="plate-label" x="32" y="35" font-size="14" font-weight="700" text-anchor="start" fill="#245ab9">V1  /  BYTE-LEVEL BPE</text>
+<text class="plate-label" x="32" y="35" font-size="14" font-weight="700" text-anchor="start" fill="#245ab9">DEEPSEEK LLM (V1)  /  BYTE-LEVEL BPE</text>
 <text class="plate-label" x="32" y="72" font-size="26" font-weight="700" text-anchor="start" fill="#162c42">How six bytes become two tokens</text>
 <path d="M32 94H848" stroke="#d5e1e9" stroke-width="1" fill="none" stroke-linecap="round"/>
 <text class="plate-label" x="32" y="132" font-size="18" font-weight="400" text-anchor="start" fill="#4a6176">Example text</text>
@@ -44,6 +44,6 @@
 <rect x="545" y="298" width="303" height="56" rx="7" fill="#fff0dc"/>
 <text class="plate-label" x="696.5" y="333" font-size="21" font-weight="700" text-anchor="middle" fill="#aa521b">ban</text>
 <path d="M32 376H848" stroke="#d5e1e9" stroke-width="1" fill="none" stroke-linecap="round"/>
-<text class="plate-label" x="32" y="414" font-size="17" font-weight="700" text-anchor="start" fill="#162c42">V1 vocabulary</text>
+<text class="plate-label" x="32" y="414" font-size="17" font-weight="700" text-anchor="start" fill="#162c42">Vocabulary</text>
 <text class="plate-label" x="236" y="414" font-size="17" font-weight="400" text-anchor="start" fill="#4a6176">100,000 ordinary tokens  +  15 special tokens  =  100,015 IDs</text>
 </svg>

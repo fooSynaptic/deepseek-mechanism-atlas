@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../README.md)
 
-An expert can receive many assignments because it barely wins a series of close contests. Another can receive the same number with much stronger router scores. The V3 sequence loss combines the assignment count with the router's continuous preference.
+An expert can receive many assignments because it barely wins a series of close contests. Another can receive the same number with much stronger router scores. The DeepSeek-V3 sequence loss combines the assignment count with the router's continuous preference.
 
 ![MoE bal loss pipeline](./figures/moe-bal-loss-pipeline.svg)
 

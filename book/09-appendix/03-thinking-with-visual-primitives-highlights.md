@@ -6,7 +6,7 @@ A phrase like “the second object on the left” can refer to several regions i
 
 ## Following an image into the cache
 
-DeepSeek-ViT encodes 14 × 14 patches at variable resolutions. A spatial merger packs each 3 × 3 group along the channel dimension, producing one language-model token per nine patches. V4-Flash can compress those tokens again in its attention cache.
+DeepSeek-ViT encodes 14 × 14 patches at variable resolutions. A spatial merger packs each 3 × 3 group along the channel dimension, producing one language-model token per nine patches. DeepSeek-V4-Flash can compress those tokens again in its attention cache.
 
 ![From image patches to model tokens](figures/visual-primitives/fig-2-architecture-pipeline.png)
 

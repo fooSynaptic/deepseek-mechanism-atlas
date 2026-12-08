@@ -7,7 +7,7 @@
 <text class="plate-label" x="32" y="35" font-size="14" font-weight="700" text-anchor="start" fill="#245ab9">05    /    MIXTURE OF EXPERTS</text>
 <text class="plate-label" x="32" y="72" font-size="26" font-weight="700" text-anchor="start" fill="#162c42">A larger pool with a small active subset</text>
 <path d="M32 94H848" stroke="#d5e1e9" stroke-width="1" fill="none" stroke-linecap="round"/>
-<text class="plate-label" x="32" y="154" font-size="26" font-weight="700" text-anchor="start" fill="#162c42">V2</text>
+<text class="plate-label" x="32" y="154" font-size="20" font-weight="700" text-anchor="start" fill="#162c42">DeepSeek-V2</text>
 <text class="plate-label" x="32" y="180" font-size="15" font-weight="400" text-anchor="start" fill="#4a6176">Routed experts</text>
 <circle cx="184" cy="127" r="4" fill="#cddbe8"/>
 <circle cx="197" cy="127" r="4" fill="#cddbe8"/>
@@ -171,7 +171,7 @@
 <circle cx="587" cy="167" r="4" fill="#cddbe8"/>
 <text class="plate-label" x="634" y="151" font-size="19" font-weight="700" text-anchor="start" fill="#245ab9">6 of 160 selected</text>
 <text class="plate-label" x="634" y="179" font-size="16" font-weight="400" text-anchor="start" fill="#4a6176">+ 2 shared experts</text>
-<text class="plate-label" x="32" y="262" font-size="26" font-weight="700" text-anchor="start" fill="#162c42">V3</text>
+<text class="plate-label" x="32" y="262" font-size="20" font-weight="700" text-anchor="start" fill="#162c42">DeepSeek-V3</text>
 <text class="plate-label" x="32" y="288" font-size="15" font-weight="400" text-anchor="start" fill="#4a6176">Routed experts</text>
 <circle cx="184" cy="235" r="4" fill="#cddbe8"/>
 <circle cx="197" cy="235" r="4" fill="#cddbe8"/>
