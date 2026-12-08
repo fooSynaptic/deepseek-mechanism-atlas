@@ -1,6 +1,6 @@
 # Balancing expert load with a routing bias
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 A busy expert makes its device finish late. Other devices wait at the next collective even if the batch uses little total compute. DeepSeek-V3 controls this imbalance by feeding measured load back into the next routing decision.
 
@@ -19,24 +19,6 @@ Batch totals can look healthy while one long sequence sends almost every token t
 ## Reading the ablation
 
 In the larger comparison in the V3 report, Pile test bits per byte fell from 0.656 to 0.652. BBH moved from 66.7 to 67.9, HumanEval from 40.2 to 46.3, GSM8K from 70.7 to 74.5 and MATH from 37.2 to 39.6. The smaller experiments comparing two batch-level strategies found similar validation losses. Balancing across a whole batch gives specialists room to focus on a domain within a particular sequence.
-
-## Related notes
-
-- [The expert routing path](../reports/deepseek-moe-line.md)
-- [From dense V1 to sparse V3](../reports/deepseek-v1-to-v3-lineage.md)
-- [Reading Raschka on V3 through V3.2](../reports/raschka-technical-deepseek-v3-v32-highlights.md)
-- [Model and mechanism index](README.md)
-- [DeepSeekMoE](deepseek-moe.md)
-- [Hash routing and FP4 experts](hash-moe-fp4.md)
-- [The sequence-level balance loss](moe-sequence-wise-balance-loss.md)
-- [Why hash routing is concentrated in early layers](qa/hash-moe-shallow-vs-deep.md)
-- [Is the expert centroid a gate weight?](qa/moe-centroid-vs-gate-weight.md)
-- [Expert parallelism and token dispatch](qa/moe-expert-parallel-ep.md)
-- [Fine-grained expert segmentation](qa/moe-fine-grained-segmentation.md)
-- [DeepSeek-V2](v2.md)
-- [DeepSeek-V3](v3.md)
-- [DeepSeek-V4.1-Flash](v4-1-flash.md)
-- [DeepSeek-V4](v4.md)
 
 ## Sources
 

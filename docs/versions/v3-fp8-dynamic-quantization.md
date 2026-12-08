@@ -1,6 +1,6 @@
 # FP8 scaling and accumulation in V3
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 Two errors show up in a long matrix product. First, an outlier can set the scale for many small values. Second, a long sequence of low-precision additions can lose small increments. V3 addresses the first with local scales and the second with periodic higher-precision accumulation.
 
@@ -15,16 +15,6 @@ An activation group spans 1 × 128 values. A weight block spans 128 × 128. Choo
 At a reduction interval of $N_c=128$, promote partial results and accumulate them in FP32. CUDA cores handle the higher-precision arithmetic while tensor cores continue the low-precision work. Count the elements along the reduction dimension when comparing implementations. A hardware instruction can consume several of those elements.
 
 This is a training-kernel decision. It changes neither the number of routed experts nor the MLA cache format. In particular, the precision of a deployed KV cache is a separate configuration.
-
-## Related notes
-
-- [Speculative decoding and DSpark](dspark-speculative-decoding.md)
-- [Hash routing and FP4 experts](hash-moe-fp4.md)
-- [The sequence-level balance loss](moe-sequence-wise-balance-loss.md)
-- [What does MMA mean in FP8 training?](qa/fp8-mma-term.md)
-- [Why partial sums drift](qa/fp8-partial-sum-drift.md)
-- [Expert parallelism and token dispatch](qa/moe-expert-parallel-ep.md)
-- [DeepSeek-V3](v3.md)
 
 ## Sources
 

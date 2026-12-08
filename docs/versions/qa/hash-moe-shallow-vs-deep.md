@@ -1,6 +1,6 @@
 # Why hash routing is concentrated in early layers
 
-> [← Atlas](../../README.md) · [Release history](../../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../README.md)
 
 A token ID is known before the first transformer layer. A deterministic mapping can therefore choose early experts without a hidden-state-dependent scoring pass. This also makes it possible to anticipate placement and communication.
 
@@ -11,15 +11,6 @@ An early layer still computes a new output for every occurrence. Sharing an expe
 Later layers have more evidence about the meaning of the token in context. A learned router can direct the same spelling to different experts in a mathematical derivation and in source code. Extending a fixed mapping through the whole network would discard that flexibility.
 
 The relevant comparison holds the expert budget and numerical precision fixed while varying which layers use hashes. Quantizing a routed matrix to FP4 tests a separate hypothesis about memory traffic.
-
-## Related notes
-
-- [Balancing expert load with a routing bias](../aux-loss-free-moe-routing.md)
-- [Hash routing and FP4 experts](../hash-moe-fp4.md)
-- [The sequence-level balance loss](../moe-sequence-wise-balance-loss.md)
-- [Mechanism questions](README.md)
-- [Is the expert centroid a gate weight?](moe-centroid-vs-gate-weight.md)
-- [Expert parallelism and token dispatch](moe-expert-parallel-ep.md)
 
 ## Sources
 

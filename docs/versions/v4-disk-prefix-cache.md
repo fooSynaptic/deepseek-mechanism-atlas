@@ -1,6 +1,6 @@
 # Disk prefix caching in V4
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 Two requests share a million-token prefix and then ask different questions. A prefix hit can reuse completed compression blocks. The difficult part is recovering the exact sliding-window state at the point of divergence.
 
@@ -21,22 +21,6 @@ Exact local state can cost roughly eight times as much as the compressed represe
 **Zero** persists the compressed history and reconstructs the local window on demand. For a 128-token window and 61 layers, the rough work estimate is $128 \times 61=7{,}808$ token-layer evaluations. That is a unit of work, not a claim that 7,808 distinct input tokens must be read.
 
 For long, often-reused prefixes, compare the time saved reading fewer bytes with the cost of that replay. Include queueing and the probability that a cached prefix is ever used again.
-
-## Related notes
-
-- [Counting indexer calls](../dsa/index-share-logic.md)
-- [The infrastructure path](../reports/deepseek-infra-line.md)
-- [Compressed sparse attention and heavily compressed attention](csa-hca-mixed-attention.md)
-- [DeepSeek Harness](ds-harness.md)
-- [DeepSeek Sparse Attention](dsa-sparse-attention.md)
-- [ESS and latent-cache offload](ess-latent-cache-offload.md)
-- [Why KV blocks align at 128 tokens](qa/v4-kv-dual-pool-alignment.md)
-- [How sliding-window attention fits beside compressed KV](qa/v4-swa-sliding-window.md)
-- [What is a tail buffer?](qa/v4-tail-buffer.md)
-- [DeepSeek-V4.1-Flash](v4-1-flash.md)
-- [HiSparse and the active KV set](v4-hisparse.md)
-- [V4 KV layout](v4-kv-layout.md)
-- [DeepSeek-V4](v4.md)
 
 ## Sources
 

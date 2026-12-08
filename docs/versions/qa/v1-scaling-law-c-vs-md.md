@@ -1,6 +1,6 @@
 # Why the scaling plots use FLOPs per token
 
-> [← Atlas](../../README.md) · [Release history](../../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../README.md)
 
 The familiar estimate for dense transformer training multiplies parameter count $N$ by the number of tokens $D$ and a factor for forward and backward matrix products.
 
@@ -27,11 +27,6 @@ $$
 $$
 
 An IsoFLOP curve fixes $C$. Increasing $M$ forces $D$ down. The minimum gives an allocation under the chosen cost model. Substituting parameter count directly into a fit calibrated in FLOPs per token changes its units and its predictions.
-
-## Related notes
-
-- [Mechanism questions](README.md)
-- [DeepSeek LLM (V1)](../v1.md)
 
 ## Sources
 

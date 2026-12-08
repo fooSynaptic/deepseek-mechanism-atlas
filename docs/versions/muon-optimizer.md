@@ -1,6 +1,6 @@
 # Muon and matrix updates
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 Muon acts on a gradient matrix as a matrix. Momentum supplies a direction and an approximate polar decomposition reshapes its singular values. This is why the optimizer needs access to a complete matrix even when training normally shards optimizer state by element.
 
@@ -29,13 +29,6 @@ Normalize the input before iterating and use the orientation that forms the smal
 ## Sharding constraint
 
 Elementwise updates can operate on arbitrary fragments. The matrix products above cannot. Assign complete matrices to ranks, arrange them into balanced buckets and pad buckets for reduce-scatter. The implementation described in the report keeps padding below 10%. Include both redistribution and padding when comparing the optimizer's wall time with AdamW.
-
-## Related notes
-
-- [Compressed sparse attention and heavily compressed attention](csa-hca-mixed-attention.md)
-- [Hash routing and FP4 experts](hash-moe-fp4.md)
-- [Manifold-constrained hyper-connections](mhc-manifold-hyper-connections.md)
-- [DeepSeek-V4](v4.md)
 
 ## Sources
 

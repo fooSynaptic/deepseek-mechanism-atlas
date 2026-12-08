@@ -1,6 +1,6 @@
 # What is a tail buffer?
 
-> [← Atlas](../../README.md) · [Release history](../../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../README.md)
 
 At a sequence length of 131, the last three tokens have not filled the next four-token CSA block. They also form the beginning of the next 128-token HCA block. The engine must keep their uncompressed information until each compressor can emit its next entry.
 
@@ -13,11 +13,3 @@ During prefill or decode, append the next token to the request's tail. Once the 
 A tail and a sliding window may cover some of the same positions. The window exists to supply recent exact attention. The tail exists to finish a compression block. They expire for different reasons.
 
 When a prefix branches, each request must advance its own partial state. Completed immutable entries can still share storage, which is why the tail belongs with request state.
-
-## Related notes
-
-- [Compressed sparse attention and heavily compressed attention](../csa-hca-mixed-attention.md)
-- [Mechanism questions](README.md)
-- [Why KV blocks align at 128 tokens](v4-kv-dual-pool-alignment.md)
-- [Disk prefix caching in V4](../v4-disk-prefix-cache.md)
-- [V4 KV layout](../v4-kv-layout.md)

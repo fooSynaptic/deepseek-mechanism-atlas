@@ -1,6 +1,6 @@
 # Where do Engram rows live?
 
-> [← Atlas](../../../../README.md) · [Release history](../../../../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../../../README.md)
 
 The three levels in the pooling design describe placement across devices. They have different meanings from the L1 and L2 caches on a processor.
 
@@ -17,13 +17,6 @@ A lookup can hit the GPU cache, hit local DRAM or require a trip to the pool. Es
 Multi-head hashing produces several addresses for one suffix. These addresses are available before the context gate runs. The original DRAM-offload design exploits that property with two tiers. Pooling adds a third.
 
 ![Multi head hash](../diagrams/engram-01d-multi-head-hash.svg)
-
-## Related notes
-
-- [Engram and conditional memory](../engram-series-overview.md)
-- [Questions about Engram](README.md)
-- [How early can the host prefetch a row?](cxl-prefetch-window-cpu-gpu.md)
-- [How do CXL and RDMA reads differ?](cxl-vs-rdma-communication-pattern.md)
 
 ## Sources
 

@@ -20,7 +20,7 @@ QA_PARENTS: dict[str, str] = {
 
 DSA_BACK = (
     "> [← Atlas](../README.md) · [← Repository](../../README.md) · "
-    "[← DSA guide](./README.md) · [← Release history §3.6](../reports/deepseek-version-lineage-20260625.md#36-deepseek-v32--v32-exp)"
+    "[← DSA guide](./README.md) · [← Architecture overview](../reports/deepseek-version-lineage-20260625.md)"
 )
 RL_BACK = (
     "> [← Atlas](../README.md) · [← Repository](../../README.md) · "

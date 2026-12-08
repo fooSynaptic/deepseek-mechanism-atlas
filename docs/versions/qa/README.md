@@ -1,12 +1,12 @@
 # Mechanism questions
 
-> [← Atlas](../../README.md) · [Release history](../../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../README.md)
 
 Use these short notes to check a single step in a derivation or implementation. The surrounding model chapter supplies the assumptions. A count of expert combinations, a bound on cache capacity and a measured speedup each answer a different question.
 
 ![MTP draft chain depth](../figures/mtp-draft-chain-depth.svg)
 
-## Related notes
+## Questions by topic
 
 - [Compressed sparse attention and heavily compressed attention](../csa-hca-mixed-attention.md)
 - [DeepSeek LLM (V1)](../v1.md)

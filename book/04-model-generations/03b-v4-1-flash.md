@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash
 
-> [← Atlas](../00-introduction/02-guide.md) · [Release history](../01-overview/01-deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../00-introduction/02-guide.md)
 
 A long agent session can read thousands of tokens of tool output to write a short command. Three costs matter on a cache miss. How many layers must process the input? How many bytes must stay in accelerator memory? What has to survive on the host or SSD for the next turn?
 
@@ -41,24 +41,6 @@ The long-lived store retains compressed global state. Local SWA entries live bri
 DeepSeek-ViT and an MLP connect image inputs to the language model from pretraining onward. Each MoE layer has one shared expert and 384 routed experts, six active per token. Routing tracks balancing biases separately for text and images. Other changes include Engram lookups and fused single-pass mHC. DSpark enters after pretraining.
 
 The reported corpus spans 45T tokens. The sparse-training window starts at 64K and grows to 1M around the 34T-token mark. For Instruct, record the reasoning effort (1–100) alongside results. Coding evaluations also depend on the harness and the tools it exposes. A run with DSH Minimal and one with Standard offer different action spaces even when the checkpoint is identical.
-
-## Related notes
-
-- [Engram reference implementation](../07-engram/01-engram-guide.md)
-- [Thinking with Visual Primitives](../09-appendix/03-thinking-with-visual-primitives-highlights.md)
-- [Model and mechanism index](../01-overview/02-versions-guide.md)
-- [Balancing expert load with a routing bias](../02-architecture/03-aux-loss-free-moe-routing.md)
-- [Compressed sparse attention and heavily compressed attention](05-csa-hca-mixed-attention.md)
-- [DeepSeekMoE](../02-architecture/05-deepseek-moe.md)
-- [DeepSeek Harness](../10-agent-runtime/01-ds-harness.md)
-- [Speculative decoding and DSpark](../06-inference-systems/04-dspark-speculative-decoding.md)
-- [ESS and latent-cache offload](../06-inference-systems/01-ess-latent-cache-offload.md)
-- [IndexCache and cross-layer reuse](../05-sparse-attention/05-index-share.md)
-- [Manifold-constrained hyper-connections](04-mhc-manifold-hyper-connections.md)
-- [How sliding-window attention fits beside compressed KV](qa/v4-swa-sliding-window.md)
-- [Disk prefix caching in V4](../06-inference-systems/07-v4-disk-prefix-cache.md)
-- [HiSparse and the active KV set](../06-inference-systems/06-v4-hisparse.md)
-- [DeepSeek-V4](03-v4.md)
 
 ## Sources
 

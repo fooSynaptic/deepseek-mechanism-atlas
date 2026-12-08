@@ -24,3 +24,67 @@
 .content main a {
   overflow-wrap: anywhere;
 }
+
+/* An editorial reading column with a compact, hierarchical contents rail. */
+.light {
+  --bg: #fffefa;
+  --fg: #192b40;
+  --links: #245ab0;
+  --sidebar-bg: #f2f5f8;
+  --sidebar-fg: #344b61;
+  --sidebar-active: #154e9f;
+}
+:root { --column-rule: color-mix(in srgb, var(--fg) 16%, transparent); }
+.content main { max-width: 800px; padding-bottom: 2em; }
+.content main p, .content main li { line-height: 1.73; }
+.content main p { margin: 1.1em 0; }
+.content main h1, .content main h2 { text-wrap: balance; letter-spacing: -.025em; line-height: 1.16; }
+.content main h1 { font: 500 clamp(3.5rem, 4.3vw, 5.4rem)/1.1 Georgia, serif; margin: .58em 0 .52em; letter-spacing: -.04em; }
+.content main h2 { margin-top: 1.9em; font-size: 1.53em; }
+.content main h1 + p { font-size: 1.1em; line-height: 1.65; }
+.content main .crumb { border: 0; background: none; margin: 2rem 0 -.7rem; padding: 0; font-size: .87em; font-weight: 600; }
+.content main .crumb + h1 { margin-top: .55em; }
+.menu-title { font-size: 1.6rem; font-weight: 600; letter-spacing: -.02em; }
+.sidebar .sidebar-scrollbox { padding: 1.25em 1em; }
+.sidebar .chapter .part-title { margin: 1.6em 0 .55em; font-size: .78em; letter-spacing: .09em; text-transform: uppercase; opacity: .81; }
+.sidebar .chapter .chapter-item { line-height: 1.4; margin-top: .45em; }
+.sidebar .chapter .chapter-item a { padding: .18em .3em; }
+.sidebar .chapter .chapter-item a.active { font-weight: 700; box-shadow: -2px 0 currentColor; }
+.sidebar .chapter .section { padding-left: 1em; margin-left: .45em; border-left: 1px solid var(--column-rule); }
+.sidebar .chapter .section strong { display: none; }
+.sidebar .chapter .section a { font-size: .92em; }
+#contents + ol { padding: 0; list-style: none; counter-reset: contents; }
+#contents + ol li { position: relative; padding: .86em 0 .86em 3.2em; border-top: 1px solid var(--column-rule); counter-increment: contents; }
+#contents + ol li::before { content: counter(contents, decimal-leading-zero); font: 500 1.55rem monospace; color: var(--links); position: absolute; left: 0; top: 1.28em; }
+#contents + ol strong { display: block; font-size: 1.12em; }
+#find-a-model + p { line-height: 2.1; word-spacing: .3em; }
+#find-a-model + p a { white-space: nowrap; }
+.references { margin: 2em 0; border-top: 1px solid var(--column-rule); padding: 1em 0; }
+.references summary { font-weight: 600; cursor: pointer; }
+.chapter-links { display: flex; justify-content: space-between; gap: 1em; border-top: 1px solid var(--column-rule); margin-top: 2.6em; padding-top: 1.3em; }
+.chapter-links a { max-width: 48%; line-height: 1.35; }
+.chapter-links small { display: block; margin-bottom: .45em; font-size: .75em; text-transform: uppercase; letter-spacing: .08em; color: var(--fg); }
+.chapter-links .next { margin-left: auto; text-align: right; }
+.chapter-links .next small::after { content: "  →"; }
+.chapter-links .prev small::before { content: "←  "; }
+.content:has(.chapter-links) .nav-wrapper { display: none; }
+.plate-trigger { position: relative; display: block; width: 100%; border: 1px solid #dce4ec; padding: 0; background: #fff; border-radius: 9px; overflow: hidden; cursor: zoom-in; margin: 1.65em auto; }
+.plate-trigger img { display: block; max-width: 100%; margin: auto; }
+.plate-trigger::after { content: "⤢"; position: absolute; top: 5px; right: 5px; background: #fffe; color: #245ab9; font: 19px/1.3 sans-serif; border-radius: 4px; width: 27px; }
+.plate-trigger:hover, .plate-trigger:focus-visible { border-color: var(--links); }
+.plate-viewer { padding: 0; border: 0; width: min(96vw, 1450px); max-width: 96vw; border-radius: 10px; color: #162c42; background: #fff; }
+.plate-viewer::backdrop { background: #081e32ce; }
+.plate-tools { display: flex; gap: 8px; padding: 8px; align-items: center; background: #f2f5f8; font: 14px system-ui, sans-serif; }
+.plate-tools button, .plate-tools a { border: 1px solid #cad6df; border-radius: 5px; min-height: 34px; padding: 0 10px; cursor: pointer; background: white; color: #184e92; line-height: 34px; }
+.plate-tools button:disabled { opacity: .42; cursor: default; }
+.plate-tools button:last-child { margin-left: auto; }
+.plate-surface { overflow: auto; max-height: 80vh; overscroll-behavior: contain; }
+.plate-surface img { max-width: none; display: block; }
+body:has(.plate-viewer[open]) { overflow: hidden; }
+@media (max-width: 600px) {
+  .menu-title { font-size: 1.32rem; }
+  .plate-tools { font-size: 12px; gap: 4px; padding: 6px; }
+  .plate-tools button, .plate-tools a { padding: 0 7px; min-width: 30px; }
+  #contents + ol li { padding-left: 2.4em; }
+  .content main h1 { font-size: 3.45rem; }
+}

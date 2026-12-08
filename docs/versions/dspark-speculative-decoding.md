@@ -1,6 +1,6 @@
 # Speculative decoding and DSpark
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 A decoder may stream most of its target weights through memory to emit a single token. If a cheaper predictor can propose several plausible continuations, the target can check them in one causal pass. The return on that work depends on the length of the accepted prefix.
 
@@ -59,26 +59,6 @@ For V4-Flash, the reported gain over MTP-1 was 51% at an 80-token/s target and 6
 ## What to log
 
 Record draft time, verification time, accepted length by position, cache rollback work, batch occupancy and the distribution of user-visible token rates. A fast draft with poorly calibrated suffixes can consume more target capacity than it saves. Compare the same sampler, workload and target checkpoint before attributing a difference to the draft model.
-
-## Related notes
-
-- [The infrastructure path](../reports/deepseek-infra-line.md)
-- [Speculative decoding measurements](../reports/spec-decode-draft-acceleration-20260604.md)
-- [Reading Jiangzijun on DSpark](../reports/zhihu-jiangzijun-dspark-highlights-20260627.md)
-- [DeepSeek Harness](ds-harness.md)
-- [ESS and latent-cache offload](ess-latent-cache-offload.md)
-- [Reading the ESS experiments](ess-paper-highlights.md)
-- [IndexCache and cross-layer reuse](index-share.md)
-- [Where does an SM fit in a GPU?](qa/gpu-sm-term.md)
-- [How multi-token prediction fuses intermediate tokens](qa/mtp-fusion-scheme.md)
-- [Is speculative decoding limited by memory or arithmetic?](qa/spec-decode-compute-vs-memory-bound.md)
-- [Why speculative sampling preserves the target distribution](qa/spec-decode-rejection-sampling.md)
-- [FP8 scaling and accumulation in V3](v3-fp8-dynamic-quantization.md)
-- [DeepSeek-V3](v3.md)
-- [DeepSeek-V4.1-Flash](v4-1-flash.md)
-- [HiSparse and the active KV set](v4-hisparse.md)
-- [DeepSeek-V4](v4.md)
-- [Verifying a draft in one batch](../wiki/batch-verification.md)
 
 ## Sources
 

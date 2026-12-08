@@ -1,6 +1,6 @@
 # The three stages of a DSA layer
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 The V3.2-Exp continuation started from V3.1-Terminus. The sparse attention path changes which historical positions participate in full MLA. The 671B mixture-of-experts backbone remains the reference point. The experimental release arrived in September 2025, followed by V3.2 in December.
 
@@ -17,21 +17,6 @@ A large indexer score only wins admission to the third stage. The final attentio
 ## How to profile it
 
 Time the scan and selection separately from the gather and core calculation. A short prefix may fit entirely inside the selected set. As the prefix grows, the dense scan can dominate even when core attention stays small. Measure selected-set overlap between neighboring layers before enabling reuse.
-
-## Related notes
-
-- [Sparse attention reading guide](README.md)
-- [Counting indexer calls](index-share-logic.md)
-- [Lightning Indexer](lightning-indexer.md)
-- [Engram and conditional memory](../material/papers/engram/engram-series-overview.md)
-- [Reading Raschka on V3 through V3.2](../reports/raschka-technical-deepseek-v3-v32-highlights.md)
-- [A technical reading of V3, R1 and V3.2](../reports/raschka-technical-deepseek-v3-v32.md)
-- [Compressed sparse attention and heavily compressed attention](../versions/csa-hca-mixed-attention.md)
-- [DeepSeek Sparse Attention](../versions/dsa-sparse-attention.md)
-- [ESS and latent-cache offload](../versions/ess-latent-cache-offload.md)
-- [DeepSeek-V3.1 and Terminus](../versions/v3-1.md)
-- [DeepSeek-V3.2 and sparse attention](../versions/v3-2.md)
-- [DeepSeek-V4](../versions/v4.md)
 
 ## Sources
 

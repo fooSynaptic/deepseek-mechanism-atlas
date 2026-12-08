@@ -1,6 +1,6 @@
 # How do CXL and RDMA reads differ?
 
-> [← Atlas](../../../../README.md) · [Release history](../../../../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../../../README.md)
 
 A CXL memory region can be mapped into the host address space. A CPU load issues a memory transaction. The controller, fabric and cache hierarchy determine when it completes. The host still has to make the row available to the GPU.
 
@@ -9,11 +9,3 @@ An RDMA read uses a registered region and a network adapter. Software posts a re
 ![CXL cache access](../diagrams/engram-02c-cxl-cache-access.svg)
 
 For many small, scattered rows, measure per-request latency and the cost of batching. For bulk transfers, compare sustained bandwidth and how many requests can stay in flight. A hybrid system can use either path to populate a local cache.
-
-## Related notes
-
-- [Engram and conditional memory](../engram-series-overview.md)
-- [Questions about Engram](README.md)
-- [Where do Engram rows live?](cxl-l1-l2-l3-memory-tiers.md)
-- [How early can the host prefetch a row?](cxl-prefetch-window-cpu-gpu.md)
-- [Why evaluate CXL for a short prefetch window?](cxl-why-cxl-not-rdma.md)

@@ -1,6 +1,6 @@
 # DeepSeekMoE
 
-> [← Atlas](../00-introduction/02-guide.md) · [Release history](../01-overview/01-deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../00-introduction/02-guide.md)
 
 Suppose a token can spend the compute of two conventional experts. Dividing each expert into smaller feed-forward networks lets the router construct many more combinations at a similar arithmetic cost. A second design choice gives frequently shared transformations a dedicated path.
 
@@ -30,23 +30,6 @@ V2 uses 160 routed experts and two shared experts per MoE layer. Each token acti
 ## Where the tokens travel
 
 An unrestricted top-k can send a token to many devices. V2 limits the number of destination devices and then selects experts within the eligible groups. The reported quality approached unrestricted routing once the device allowance reached three in that experiment. The effect on a serving system depends on placement, network topology and token volume.
-
-## Related notes
-
-- [The expert routing path](../01-overview/07-deepseek-moe-line.md)
-- [From dense V1 to sparse V3](../01-overview/04-deepseek-v1-to-v3-lineage.md)
-- [Balancing expert load with a routing bias](03-aux-loss-free-moe-routing.md)
-- [DeepSeek Harness](../10-agent-runtime/01-ds-harness.md)
-- [Hash routing and FP4 experts](../04-model-generations/06-hash-moe-fp4.md)
-- [The sequence-level balance loss](04-moe-sequence-wise-balance-loss.md)
-- [Is the expert centroid a gate weight?](qa/moe-centroid-vs-gate-weight.md)
-- [Expert parallelism and token dispatch](qa/moe-expert-parallel-ep.md)
-- [Fine-grained expert segmentation](qa/moe-fine-grained-segmentation.md)
-- [DeepSeek LLM (V1)](../04-model-generations/00-v1.md)
-- [DeepSeek-V2](../04-model-generations/00-v2.md)
-- [DeepSeek-V3](01-v3.md)
-- [DeepSeek-V4.1-Flash](../04-model-generations/03b-v4-1-flash.md)
-- [DeepSeek-V4](../04-model-generations/03-v4.md)
 
 ## Sources
 

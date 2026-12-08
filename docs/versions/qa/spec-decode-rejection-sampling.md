@@ -1,6 +1,6 @@
 # Why speculative sampling preserves the target distribution
 
-> [← Atlas](../../README.md) · [Release history](../../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../README.md)
 
 Fix the accepted prefix. The draft distribution is $q$ and the target distribution is $p$. We want the final token to have law $p$ even when the models disagree. A particular output $x$ can arrive directly through acceptance or through a correction after rejection.
 
@@ -81,9 +81,3 @@ $$
 For example, let $q=(0.8,0.2)$ and $p=(0.5,0.5)$. Acceptance contributes $(0.5,0.2)$. The remaining 0.3 goes entirely to the second token. The combined output is exactly $(0.5,0.5)$.
 
 Apply the same argument conditional on each accepted prefix. At the first rejection, invalidate later draft states and start again from the corrected sequence.
-
-## Related notes
-
-- [Speculative decoding and DSpark](../dspark-speculative-decoding.md)
-- [Mechanism questions](README.md)
-- [Is speculative decoding limited by memory or arithmetic?](spec-decode-compute-vs-memory-bound.md)

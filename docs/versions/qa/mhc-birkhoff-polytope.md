@@ -1,6 +1,6 @@
 # The Birkhoff polytope
 
-> [← Atlas](../../README.md) · [Release history](../../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../README.md)
 
 A doubly stochastic matrix has nonnegative entries. Each row and each column sums to one.
 
@@ -23,10 +23,3 @@ $$
 $$
 
 Row normalization alone would permit both outputs to copy the first stream completely. The column condition rules that out. In mHC, alternating normalizations move a positive matrix toward both constraints. Check the remaining row and column errors after a finite iteration budget.
-
-## Related notes
-
-- [Hyper-connections](../hyper-connections.md)
-- [Manifold-constrained hyper-connections](../mhc-manifold-hyper-connections.md)
-- [Mechanism questions](README.md)
-- [How sliding-window attention fits beside compressed KV](v4-swa-sliding-window.md)

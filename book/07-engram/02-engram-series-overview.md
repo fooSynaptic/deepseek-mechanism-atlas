@@ -1,6 +1,6 @@
 # Engram and conditional memory
 
-> [← Atlas](../00-introduction/02-guide.md) · [Release history](../01-overview/01-deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../00-introduction/02-guide.md)
 
 Some text fragments recur so often that a model can benefit from storing a representation of the fragment directly. Engram computes a memory address from token IDs. The surrounding hidden state then determines how strongly to use what came back. This separation makes it possible to fetch rows while earlier transformer layers are still running.
 
@@ -119,20 +119,6 @@ Average gate values can conceal differences by frequency bucket and layer. A hig
 Tiny-Engram uses rare trigger tokens to retrieve information for personalized generation in Stable Diffusion and diffusion transformers. Here a trigger is deliberately assigned to a concept. In language modeling the same short suffix may appear in many contexts, which makes the context gate especially important.
 
 ![Tiny engram vision](../09-appendix/material/papers/engram/diagrams/engram-04-tiny-engram-vision.svg)
-
-## Related notes
-
-- [The three stages of a DSA layer](../05-sparse-attention/03-dsa-logic.md)
-- [Counting indexer calls](../05-sparse-attention/06-index-share-logic.md)
-- [Engram reference implementation](01-engram-guide.md)
-- [Questions about Engram](../09-appendix/material/papers/engram/qa/README.md)
-- [Where do Engram rows live?](../09-appendix/material/papers/engram/qa/cxl-l1-l2-l3-memory-tiers.md)
-- [How early can the host prefetch a row?](../09-appendix/material/papers/engram/qa/cxl-prefetch-window-cpu-gpu.md)
-- [How do CXL and RDMA reads differ?](../09-appendix/material/papers/engram/qa/cxl-vs-rdma-communication-pattern.md)
-- [Why evaluate CXL for a short prefetch window?](../09-appendix/material/papers/engram/qa/cxl-why-cxl-not-rdma.md)
-- [Why gate a row after retrieving it?](../09-appendix/material/papers/engram/qa/step6-context-gating-rationale.md)
-- [What changes when a convolution spans ten positions?](../09-appendix/material/papers/engram/qa/step7-rf10-train-infer-impact.md)
-- [Counting the taps of a dilated causal convolution](../09-appendix/material/papers/engram/qa/step7-short-conv-receptive-field.md)
 
 ## Sources
 

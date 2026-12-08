@@ -1,6 +1,6 @@
 # Byte-level BPE and the V1 vocabulary
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 The V1 tokenizer has **100,015 valid IDs** and the model allocates **102,400 embedding rows**. Those numbers answer different questions. The tokenizer defines the symbols a text can produce. The embedding matrix reserves additional rows for alignment and future use.
 
@@ -21,15 +21,6 @@ The pre-tokenizer groups characters by class and separates digits. Convert each 
 ![BBPE encode flow](../figures/v1/bbpe/bbpe-encode-flow.svg)
 
 V2 inherited this vocabulary from the 67B model. When comparing releases, check the tokenizer files, special-token mapping and chat template separately. A shared vocabulary alone does not imply that the same conversation becomes the same input sequence.
-
-## Related notes
-
-- [From dense V1 to sparse V3](../reports/deepseek-v1-to-v3-lineage.md)
-- [DeepSeek LLM technical report](v1-technical-report.md)
-- [DeepSeek LLM (V1)](v1.md)
-- [DeepSeek-V2](v2.md)
-- [DeepSeek-V3](v3.md)
-- [DeepSeek-V4](v4.md)
 
 ## Sources
 

@@ -1,6 +1,6 @@
 # V4 KV layout
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 Follow one request through the allocator. Every new token advances an exact sliding window and one or more incomplete blocks. Only some steps finish a compressed block. Giving those two kinds of state the same lifetime would make prefix sharing unnecessarily expensive.
 
@@ -19,21 +19,6 @@ A per-request allocation holds the exact local window and the incomplete tails. 
 ## From layout to a serving policy
 
 V3 and V3.1 have a uniform stream of MLA latents. V3.2 separates full scans of compact keys from sparse reads of latent payloads. V4 adds multiple granularities and mutable state. HiSparse decides where inactive four-token records live. Disk prefix caching decides how much state to persist and what to recompute. Neither policy by itself defines the underlying layout.
-
-## Related notes
-
-- [The algorithm path](../reports/deepseek-algorithm-line.md)
-- [The infrastructure path](../reports/deepseek-infra-line.md)
-- [Compressed sparse attention and heavily compressed attention](csa-hca-mixed-attention.md)
-- [DeepSeek Sparse Attention](dsa-sparse-attention.md)
-- [ESS and latent-cache offload](ess-latent-cache-offload.md)
-- [What does the V4 indexer cache hold?](qa/v4-indexer-kv.md)
-- [Why KV blocks align at 128 tokens](qa/v4-kv-dual-pool-alignment.md)
-- [How sliding-window attention fits beside compressed KV](qa/v4-swa-sliding-window.md)
-- [What is a tail buffer?](qa/v4-tail-buffer.md)
-- [Disk prefix caching in V4](v4-disk-prefix-cache.md)
-- [HiSparse and the active KV set](v4-hisparse.md)
-- [DeepSeek-V4](v4.md)
 
 ## Sources
 

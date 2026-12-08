@@ -1,6 +1,6 @@
 # Why partial sums drift
 
-> [← Atlas](../../README.md) · [Release history](../../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../README.md)
 
 Consider a single output entry of a matrix multiplication.
 
@@ -25,9 +25,3 @@ The first-order expression shows why a long chain can retain the effects of many
 Local activation and weight scales protect the inputs before multiplication. Periodic promotion limits the length of the reduced-precision addition chain. In the V3 kernel, a partial result covering 128 reduction elements is rescaled and accumulated into FP32 registers. The tensor-core accumulator can then begin the next segment.
 
 Promotion preserves subsequent additions more accurately. It cannot recover input information already lost during quantization. To distinguish the errors, compare a higher-precision reference with a run that quantizes inputs but accumulates in FP32 throughout, then change the promotion interval.
-
-## Related notes
-
-- [Mechanism questions](README.md)
-- [What does MMA mean in FP8 training?](fp8-mma-term.md)
-- [FP8 scaling and accumulation in V3](../v3-fp8-dynamic-quantization.md)

@@ -1,6 +1,6 @@
 # A technical reading of V3, R1 and V3.2
 
-> [← Atlas](../README.md) · [Release history](deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 ## Dedicated reasoning and hybrid models
 
@@ -33,22 +33,6 @@ V3.2 combines sparse attention with an expanded post-training program. A high-co
 ## A separate development in residual connections
 
 Manifold-constrained hyper-connections regulate how parallel residual streams mix across depth. Their constraints address signal propagation. Sparse attention addresses access to earlier positions. The two operations act along different dimensions of the model.
-
-## Related notes
-
-- [The three stages of a DSA layer](../dsa/dsa-logic.md)
-- [Lightning Indexer](../dsa/lightning-indexer.md)
-- [Technical reports and reading paths](README.md)
-- [Reading Raschka on V3 through V3.2](raschka-technical-deepseek-v3-v32-highlights.md)
-- [DeepSeek Sparse Attention](../versions/dsa-sparse-attention.md)
-- [Hyper-connections](../versions/hyper-connections.md)
-- [Manifold-constrained hyper-connections](../versions/mhc-manifold-hyper-connections.md)
-- [How sliding-window attention fits beside compressed KV](../versions/qa/v4-swa-sliding-window.md)
-- [Reinforcement learning with verifiable rewards](../versions/rlvr.md)
-- [DeepSeek-V3.1 and Terminus](../versions/v3-1.md)
-- [DeepSeek-V3.2 and sparse attention](../versions/v3-2.md)
-- [DeepSeek-V3](../versions/v3.md)
-- [DeepSeek-V4](../versions/v4.md)
 
 ## Sources
 

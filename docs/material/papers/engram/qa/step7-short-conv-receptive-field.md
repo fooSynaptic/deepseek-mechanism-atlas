@@ -1,6 +1,6 @@
 # Counting the taps of a dilated causal convolution
 
-> [← Atlas](../../../../README.md) · [Release history](../../../../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../../../README.md)
 
 A causal filter of width w and dilation d samples the current value and w − 1 earlier values.
 
@@ -34,10 +34,3 @@ Y = \mathrm{SiLU}(\mathrm{Conv1D}(\mathrm{RMSNorm}(\tilde{V}))) + \tilde{V}
 $$
 
 ![Rf10 train infer](../diagrams/engram-01f-rf10-train-infer.svg)
-
-## Related notes
-
-- [Engram and conditional memory](../engram-series-overview.md)
-- [Questions about Engram](README.md)
-- [Why gate a row after retrieving it?](step6-context-gating-rationale.md)
-- [What changes when a convolution spans ten positions?](step7-rf10-train-infer-impact.md)

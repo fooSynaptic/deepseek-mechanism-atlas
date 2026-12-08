@@ -1,6 +1,6 @@
 # DeepSeek Harness
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 A model can propose a tool call. The harness decides which tools exist, how to invoke them and which results enter the next request. DeepSeek Harness (dsh) makes those decisions inspectable through plugins and an event log. A model benchmark that changes the harness changes the experiment.
 
@@ -29,27 +29,6 @@ A step consists of one model request and the tools it triggers. A turn may conta
 ![DSH agent model boost](./figures/dsh-agent-model-boost.svg)
 
 A tool-heavy trajectory repeatedly reads long outputs. Prefix caching and compressed attention can reduce that cost. DSpark targets generation latency. Code Mode can reduce the number of calls altogether. To separate those effects, hold the model, tasks, tool permissions and mode fixed while measuring prefill time, generated tokens and tool latency separately.
-
-## Related notes
-
-- [Engram reference implementation](../engram/README.md)
-- [The infrastructure path](../reports/deepseek-infra-line.md)
-- [When group-relative rewards lose information](../rl/optimize.md)
-- [Model and mechanism index](README.md)
-- [DeepSeekMoE](deepseek-moe.md)
-- [DeepSeek Sparse Attention](dsa-sparse-attention.md)
-- [Speculative decoding and DSpark](dspark-speculative-decoding.md)
-- [ESS and latent-cache offload](ess-latent-cache-offload.md)
-- [IndexCache and cross-layer reuse](index-share.md)
-- [DeepSeek-R1](r1.md)
-- [Reinforcement learning with verifiable rewards](rlvr.md)
-- [DeepSeek-V3.1 and Terminus](v3-1.md)
-- [DeepSeek-V3.2 and sparse attention](v3-2.md)
-- [DeepSeek-V3](v3.md)
-- [DeepSeek-V4.1-Flash](v4-1-flash.md)
-- [Disk prefix caching in V4](v4-disk-prefix-cache.md)
-- [HiSparse and the active KV set](v4-hisparse.md)
-- [DeepSeek-V4](v4.md)
 
 ## Sources
 

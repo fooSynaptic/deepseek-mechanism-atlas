@@ -1,6 +1,6 @@
 # Writing equations for Markdown and KaTeX
 
-> [← Atlas](../../README.md) · [Release history](../../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../README.md)
 
 Use a single dollar sign on each side of inline mathematics and a pair on separate lines for a display. Leave a blank line above and below a display. Keep long derivations out of headings because the sidebar uses plain text.
 

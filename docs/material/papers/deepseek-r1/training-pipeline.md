@@ -1,6 +1,6 @@
 # How DeepSeek-R1 was trained
 
-> [← Atlas](../../../README.md) · [Release history](../../../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../../README.md)
 
 DeepSeek-V3-Base is the starting point for both branches. R1-Zero asks how far reinforcement learning can take an existing base model. R1 adds supervision and a final alignment pass to make the reasoning useful across more tasks.
 
@@ -24,14 +24,6 @@ A rule-based verifier checks answers to problems with known solutions and checks
 ## What transfers to a smaller model?
 
 Distillation trains smaller Qwen and Llama students on examples produced by the stronger model. A student can learn from a long solution without repeating the teacher's entire RL run. To compare the two approaches, hold the student backbone and evaluation protocol fixed and account for the cost of generating the traces.
-
-## Related notes
-
-- [Reinforcement learning notes](../../../rl/README.md)
-- [When group-relative rewards lose information](../../../rl/optimize.md)
-- [DeepSeek-R1](../../../versions/r1.md)
-- [Reinforcement learning with verifiable rewards](../../../versions/rlvr.md)
-- [DeepSeek-V3](../../../versions/v3.md)
 
 ## Sources
 

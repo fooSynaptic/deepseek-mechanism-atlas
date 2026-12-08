@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="346" viewBox="0 0 880 346" role="img" aria-labelledby="label">
+<title id="label">Where does the baseline come from?</title>
+<style>text{font-family:Arial,Helvetica,sans-serif}</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526e82"/></marker></defs>
+<rect x="0" y="0" width="880" height="346" rx="0" fill="#fbfdff"/>
+<text class="plate-label" x="32" y="35" font-size="14" font-weight="700" text-anchor="start" fill="#245ab9">06    /    POLICY OPTIMIZATION</text>
+<text class="plate-label" x="32" y="72" font-size="26" font-weight="700" text-anchor="start" fill="#162c42">Where does the baseline come from?</text>
+<path d="M32 94H848" stroke="#d5e1e9" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text class="plate-label" x="32" y="168" font-size="22" font-weight="700" text-anchor="start" fill="#245ab9">PPO</text>
+<rect x="153" y="119" width="316" height="84" rx="8" fill="#e5edff"/>
+<text class="plate-label" x="171" y="152" font-size="19" font-weight="700" text-anchor="start" fill="#245ab9">Value model</text>
+<text class="plate-label" x="171" y="179" font-size="16" font-weight="400" text-anchor="start" fill="#4a6176">Predict a state value</text>
+<rect x="532" y="119" width="316" height="84" rx="8" fill="#e5edff"/>
+<text class="plate-label" x="550" y="152" font-size="19" font-weight="700" text-anchor="start" fill="#245ab9">Advantage estimate</text>
+<text class="plate-label" x="550" y="179" font-size="16" font-weight="400" text-anchor="start" fill="#4a6176">Use returns and values</text>
+<path d="M480 161h40" stroke="#4a6176" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text class="plate-label" x="32" y="276" font-size="22" font-weight="700" text-anchor="start" fill="#087766">GRPO</text>
+<rect x="153" y="227" width="316" height="84" rx="8" fill="#dcf3eb"/>
+<text class="plate-label" x="171" y="260" font-size="19" font-weight="700" text-anchor="start" fill="#087766">Group of completions</text>
+<text class="plate-label" x="171" y="287" font-size="16" font-weight="400" text-anchor="start" fill="#4a6176">Score the same prompt</text>
+<rect x="532" y="227" width="316" height="84" rx="8" fill="#dcf3eb"/>
+<text class="plate-label" x="550" y="260" font-size="19" font-weight="700" text-anchor="start" fill="#087766">Relative advantage</text>
+<text class="plate-label" x="550" y="287" font-size="16" font-weight="400" text-anchor="start" fill="#4a6176">Compare within the group</text>
+<path d="M480 269h40" stroke="#4a6176" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#arrow)"/>
+</svg>

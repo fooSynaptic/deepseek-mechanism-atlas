@@ -1,6 +1,6 @@
 # Fine-grained expert segmentation
 
-> [← Atlas](../../00-introduction/02-guide.md) · [Release history](../../01-overview/01-deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../00-introduction/02-guide.md)
 
 Take 16 experts and activate two per token. Split each expert into four narrower networks and activate eight of the resulting 64. Ignoring routing and communication overhead, the amount of active intermediate width stays roughly constant.
 
@@ -34,14 +34,6 @@ $$
 There are 120 unordered pairs among 16 experts. There are 4,426,165,368 unordered groups of eight among 64. That is about 37 million times as many possible sets at roughly equal active width.
 
 This counts discrete sets. It says nothing about how frequently training visits them or whether they learn distinct functions. Shared experts, device limits and correlated routes reduce the effective range. Narrower matrix products and more destinations can also make the same FLOP count slower in practice.
-
-## Related notes
-
-- [Balancing expert load with a routing bias](../03-aux-loss-free-moe-routing.md)
-- [DeepSeekMoE](../05-deepseek-moe.md)
-- [Mechanism questions](README.md)
-- [Is the expert centroid a gate weight?](moe-centroid-vs-gate-weight.md)
-- [Expert parallelism and token dispatch](moe-expert-parallel-ep.md)
 
 ## Sources
 

@@ -1,6 +1,6 @@
 # Questions about Engram
 
-> [← Atlas](../../../../README.md) · [Release history](../../../../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../../../README.md)
 
 The hardware questions follow a row from its address on the host to its arrival on the GPU. The model questions follow that row through a context gate and a short causal convolution.
 
@@ -8,7 +8,7 @@ The hardware questions follow a row from its address on the host to its arrival 
 
 ![Forward dataflow](../diagrams/engram-01c-forward-dataflow.svg)
 
-## Related notes
+## Questions by topic
 
 - [Engram and conditional memory](../engram-series-overview.md)
 - [Where do Engram rows live?](cxl-l1-l2-l3-memory-tiers.md)

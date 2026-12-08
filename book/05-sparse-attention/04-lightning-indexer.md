@@ -1,6 +1,6 @@
 # Lightning Indexer
 
-> [← Atlas](../00-introduction/02-guide.md) · [Release history](../01-overview/01-deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../00-introduction/02-guide.md)
 
 At decode step nine, eight previous tokens have already left their keys in memory. Which quantities must the model compute now? Follow the time indices before looking at the head dimension.
 
@@ -41,23 +41,6 @@ In the ESS accounting, compact indexer keys occupy about 16.8% of the combined s
 ## Learning to select
 
 The sparse continuation first trains the indexer against information from dense attention, then trains with sparse selection. A key test is whether the chosen set contains the positions that carry substantial attention mass. Matching every low-scoring position is unnecessary. A high average overlap can still conceal the loss of a single decisive token, so evaluate long-context tasks alongside selection statistics.
-
-## Related notes
-
-- [Sparse attention reading guide](01-dsa-guide.md)
-- [The three stages of a DSA layer](03-dsa-logic.md)
-- [Counting indexer calls](06-index-share-logic.md)
-- [Reading Raschka on V3 through V3.2](../08-commentary/01-raschka-technical-deepseek-v3-v32-highlights.md)
-- [A technical reading of V3, R1 and V3.2](../08-commentary/02-raschka-technical-deepseek-v3-v32.md)
-- [Compressed sparse attention and heavily compressed attention](../04-model-generations/05-csa-hca-mixed-attention.md)
-- [DeepSeek Sparse Attention](02-dsa-sparse-attention.md)
-- [ESS and latent-cache offload](../06-inference-systems/01-ess-latent-cache-offload.md)
-- [IndexCache and cross-layer reuse](05-index-share.md)
-- [Multi-head latent attention](../02-architecture/02-mla-latent-attention.md)
-- [What does the V4 indexer cache hold?](qa/v4-indexer-kv.md)
-- [DeepSeek-V3.1 and Terminus](../04-model-generations/01-v3-1.md)
-- [DeepSeek-V3.2 and sparse attention](../04-model-generations/02-v3-2.md)
-- [DeepSeek-V4](../04-model-generations/03-v4.md)
 
 ## Sources
 

@@ -1,6 +1,6 @@
 # IndexCache and cross-layer reuse
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 A DSA layer ranks earlier positions even when its neighbors select almost the same set. IndexCache, also called Index Share in these notes, reuses selected indices across layers. It is a serving and training technique for sparse attention. The informal name “V3.3” has no status as a model release.
 
@@ -11,22 +11,6 @@ A Full layer runs its own indexer. A Shared layer reads the latest Full layer's 
 Neighboring layers can show substantial overlap, sometimes 70–100% in the examples discussed here. Overlap varies by depth, input and selection budget. Keep fresh selections where reuse would discard important evidence.
 
 The [IndexCache paper](https://arxiv.org/abs/2603.12201) reports removing 75% of indexer computations on a 30B DSA model, with speedups up to 1.82× in prefill and 1.48× in decoding. Those are measured configurations. The four-layer schedule in the worked example below skips a different fraction.
-
-## Related notes
-
-- [Counting indexer calls](../dsa/index-share-logic.md)
-- [Lightning Indexer](../dsa/lightning-indexer.md)
-- [The infrastructure path](../reports/deepseek-infra-line.md)
-- [Model and mechanism index](README.md)
-- [Compressed sparse attention and heavily compressed attention](csa-hca-mixed-attention.md)
-- [DeepSeek Harness](ds-harness.md)
-- [DeepSeek Sparse Attention](dsa-sparse-attention.md)
-- [Speculative decoding and DSpark](dspark-speculative-decoding.md)
-- [ESS and latent-cache offload](ess-latent-cache-offload.md)
-- [Reading the ESS experiments](ess-paper-highlights.md)
-- [DeepSeek-V3.2 and sparse attention](v3-2.md)
-- [DeepSeek-V4.1-Flash](v4-1-flash.md)
-- [DeepSeek-V4](v4.md)
 
 ## Sources
 

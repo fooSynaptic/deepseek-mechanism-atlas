@@ -1,6 +1,6 @@
 # How early can the host prefetch a row?
 
-> [← Atlas](../../../../README.md) · [Release history](../../../../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../../../README.md)
 
 At decode time the last sampled token completes several suffixes. The host can normalize the IDs, hash those suffixes and queue reads while the GPU starts the next forward pass. The gate still needs the hidden state at the destination layer.
 
@@ -21,11 +21,3 @@ $$
 ![Multi head hash](../diagrams/engram-01d-multi-head-hash.svg)
 
 A row that arrives early waits in a buffer. A late row stalls its consumer. Measure the time of the last required transfer, including staging and synchronization, against the time the GPU reaches that layer.
-
-## Related notes
-
-- [Engram and conditional memory](../engram-series-overview.md)
-- [Questions about Engram](README.md)
-- [Where do Engram rows live?](cxl-l1-l2-l3-memory-tiers.md)
-- [How do CXL and RDMA reads differ?](cxl-vs-rdma-communication-pattern.md)
-- [Why evaluate CXL for a short prefetch window?](cxl-why-cxl-not-rdma.md)

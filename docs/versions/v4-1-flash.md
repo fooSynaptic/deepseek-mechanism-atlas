@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 A long agent session can read thousands of tokens of tool output to write a short command. Three costs matter on a cache miss. How many layers must process the input? How many bytes must stay in accelerator memory? What has to survive on the host or SSD for the next turn?
 
@@ -41,24 +41,6 @@ The long-lived store retains compressed global state. Local SWA entries live bri
 DeepSeek-ViT and an MLP connect image inputs to the language model from pretraining onward. Each MoE layer has one shared expert and 384 routed experts, six active per token. Routing tracks balancing biases separately for text and images. Other changes include Engram lookups and fused single-pass mHC. DSpark enters after pretraining.
 
 The reported corpus spans 45T tokens. The sparse-training window starts at 64K and grows to 1M around the 34T-token mark. For Instruct, record the reasoning effort (1–100) alongside results. Coding evaluations also depend on the harness and the tools it exposes. A run with DSH Minimal and one with Standard offer different action spaces even when the checkpoint is identical.
-
-## Related notes
-
-- [Engram reference implementation](../engram/README.md)
-- [Thinking with Visual Primitives](../papers/thinking-with-visual-primitives-highlights.md)
-- [Model and mechanism index](README.md)
-- [Balancing expert load with a routing bias](aux-loss-free-moe-routing.md)
-- [Compressed sparse attention and heavily compressed attention](csa-hca-mixed-attention.md)
-- [DeepSeekMoE](deepseek-moe.md)
-- [DeepSeek Harness](ds-harness.md)
-- [Speculative decoding and DSpark](dspark-speculative-decoding.md)
-- [ESS and latent-cache offload](ess-latent-cache-offload.md)
-- [IndexCache and cross-layer reuse](index-share.md)
-- [Manifold-constrained hyper-connections](mhc-manifold-hyper-connections.md)
-- [How sliding-window attention fits beside compressed KV](qa/v4-swa-sliding-window.md)
-- [Disk prefix caching in V4](v4-disk-prefix-cache.md)
-- [HiSparse and the active KV set](v4-hisparse.md)
-- [DeepSeek-V4](v4.md)
 
 ## Sources
 

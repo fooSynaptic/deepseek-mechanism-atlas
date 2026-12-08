@@ -105,6 +105,8 @@ def patch_html(path: Path) -> None:
 
     def repl(m: re.Match[str]) -> str:
         attr, val = m.group(1), m.group(2)
+        if val.startswith("#"):
+            return m[0]
         if not val.startswith(SKIP_PREFIXES):
             val = re.sub(r"(^|/)README\.html(?=#|$)", r"\1index.html", val)
         if is_static_asset(val):
@@ -127,11 +129,39 @@ def patch_mathjax(text: str) -> str:
     return text.replace("</head>", KATEX_HEAD + "    </head>", 1)
 
 
+def preserve_overview_anchors() -> None:
+    """Keep links to the previous overview working without changing the new TOC."""
+    path = OUT / "01-overview/01-deepseek-version-lineage-20260625.html"
+    text = path.read_text(encoding="utf-8")
+    anchors = {
+        "how-deepseek-models-evolved": "how-a-token-moves-through-deepseek",
+        "v1-and-the-training-budget": "what-fits-in-a-context-window",
+        "v2-and-the-cost-of-remembering-a-prefix": "what-does-attention-keep",
+        "v3-and-the-cost-of-moving-tokens": "which-weights-process-the-result",
+        "r1-and-verifiable-feedback": "what-changed-during-training",
+        "v31-terminus-and-v32": "which-positions-matter",
+        "36-deepseek-v32--v32-exp": "which-positions-matter",
+        "v4-and-heterogeneous-state": "which-positions-matter",
+        "a-visual-branch": "where-does-the-time-go",
+        "two-independent-ways-to-reduce-serving-work": "where-does-the-time-go",
+        "related-notes": "where-does-the-time-go",
+    }
+    for old, new in anchors.items():
+        if f'id="{old}"' in text:
+            continue
+        heading = re.search(rf'<h[12] id="{new}">', text)
+        if not heading:
+            raise ValueError(f"Missing overview anchor {new}")
+        i = heading.end()
+        text = text[:i] + f'<span id="{old}" aria-hidden="true"></span>' + text[i:]
+    path.write_text(text, encoding="utf-8")
+
+
 def write_redirect_index() -> None:
     # Keep the complete first chapter at the root for search engines and readers.
     guide = OUT / "00-introduction/02-guide.html"
     first = guide.read_text(encoding="utf-8")
-    first = first.replace("<head>", f'<head>\n    <base href="{SITE_URL}00-introduction/">', 1)
+    first = first.replace('src="../', 'src="').replace('href="../', 'href="')
     (OUT / "index.html").write_text(first, encoding="utf-8")
 
 
@@ -179,6 +209,7 @@ def main() -> None:
             continue
         patch_html(html)
         n += 1
+    preserve_overview_anchors()
     write_redirect_index()
     write_removed_page_redirects()
     patch_searchindex()

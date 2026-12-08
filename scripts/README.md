@@ -13,3 +13,7 @@ Edit articles under [docs](../docs/README.md). The [book builder](../book/build_
 Install mdBook 0.4.40. Run `bash scripts/build_pages.sh`, then `python3 scripts/mdbook_pages_preview.py`. Open the project URL printed by the preview server. The Pages workflow runs the same build on pushes to main.
 
 The redirect map in `legacy-urls.json` keeps earlier bookmarks working. Keys are URL-encoded relative paths. Values are current page paths under the project prefix.
+
+## Reading order and illustrations
+
+The [contents plan](contents.json) orders the main chapters and nests worked examples. Its paths refer to generated book files. The [overview generator](svg/overview_figures.py) draws the seven summary figures. Run `python3 scripts/svg/overview_figures.py` from the repository root and refresh the matching PNG exports after changing a figure.

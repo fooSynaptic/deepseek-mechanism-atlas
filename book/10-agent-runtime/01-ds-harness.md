@@ -1,6 +1,6 @@
 # DeepSeek Harness
 
-> [← Atlas](../00-introduction/02-guide.md) · [Release history](../01-overview/01-deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../00-introduction/02-guide.md)
 
 A model can propose a tool call. The harness decides which tools exist, how to invoke them and which results enter the next request. DeepSeek Harness (dsh) makes those decisions inspectable through plugins and an event log. A model benchmark that changes the harness changes the experiment.
 
@@ -29,27 +29,6 @@ A step consists of one model request and the tools it triggers. A turn may conta
 ![DSH agent model boost](figures/dsh-agent-model-boost.svg)
 
 A tool-heavy trajectory repeatedly reads long outputs. Prefix caching and compressed attention can reduce that cost. DSpark targets generation latency. Code Mode can reduce the number of calls altogether. To separate those effects, hold the model, tasks, tool permissions and mode fixed while measuring prefill time, generated tokens and tool latency separately.
-
-## Related notes
-
-- [Engram reference implementation](../07-engram/01-engram-guide.md)
-- [The infrastructure path](../01-overview/06-deepseek-infra-line.md)
-- [When group-relative rewards lose information](../03-post-training-and-r1/04-optimize.md)
-- [Model and mechanism index](../01-overview/02-versions-guide.md)
-- [DeepSeekMoE](../02-architecture/05-deepseek-moe.md)
-- [DeepSeek Sparse Attention](../05-sparse-attention/02-dsa-sparse-attention.md)
-- [Speculative decoding and DSpark](../06-inference-systems/04-dspark-speculative-decoding.md)
-- [ESS and latent-cache offload](../06-inference-systems/01-ess-latent-cache-offload.md)
-- [IndexCache and cross-layer reuse](../05-sparse-attention/05-index-share.md)
-- [DeepSeek-R1](../03-post-training-and-r1/02-r1.md)
-- [Reinforcement learning with verifiable rewards](../03-post-training-and-r1/01-rlvr.md)
-- [DeepSeek-V3.1 and Terminus](../04-model-generations/01-v3-1.md)
-- [DeepSeek-V3.2 and sparse attention](../04-model-generations/02-v3-2.md)
-- [DeepSeek-V3](../02-architecture/01-v3.md)
-- [DeepSeek-V4.1-Flash](../04-model-generations/03b-v4-1-flash.md)
-- [Disk prefix caching in V4](../06-inference-systems/07-v4-disk-prefix-cache.md)
-- [HiSparse and the active KV set](../06-inference-systems/06-v4-hisparse.md)
-- [DeepSeek-V4](../04-model-generations/03-v4.md)
 
 ## Sources
 

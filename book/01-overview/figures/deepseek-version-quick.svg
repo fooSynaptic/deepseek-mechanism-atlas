@@ -1,21 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="920" height="260">
-<style><![CDATA[
-  .t { font: 700 15px sans-serif; fill: #1a1a2e; text-anchor: middle; }
-  .st { font: 11px sans-serif; fill: #666; text-anchor: middle; }
-  .ph { font: 600 12px sans-serif; fill: #4a5a7a; }
-  .lb { font: 600 11px sans-serif; fill: #222; text-anchor: middle; }
-  .dt { font: 10px sans-serif; fill: #555; text-anchor: middle; }
-  .an { font: 9px sans-serif; fill: #2563eb; text-anchor: middle; }
-  .arr { stroke: #666; stroke-width: 1.5; fill: none; marker-end: url(#dsqa); }
-  .arr-d { stroke: #888; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; marker-end: url(#dsqad); }
-  .arr-b { stroke: #4A90D9; stroke-width: 1.5; fill: none; marker-end: url(#dsqab); }
-  .arr-g { stroke: #27AE60; stroke-width: 1.5; fill: none; marker-end: url(#dsqag); }
-]]></style>
-<defs>
-  <marker id="dsqa" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#666"/></marker>
-  <marker id="dsqad" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#888"/></marker>
-  <marker id="dsqab" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#4A90D9"/></marker>
-  <marker id="dsqag" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#27AE60"/></marker>
-</defs>
-<text x="460" y="22" class="t">DeepSeek at a glance</text><text x="460" y="40" class="st">V3 &#x2192; V3.1 &#x2192; V3.2 &#x2192; V4 | Index Share is a serving change for V3.2</text><rect x="36" y="68" width="128" height="64" rx="6" fill="#f8f9fc" stroke="#c5cee0" stroke-width="1.5"/><text x="100" y="86" class="lb">DeepSeek-V3</text><text x="100" y="102" class="dt">MoE + MLA</text><text x="100" y="116" class="dt">128K</text><rect x="216" y="68" width="128" height="64" rx="6" fill="#f8f9fc" stroke="#c5cee0" stroke-width="1.5"/><text x="280" y="86" class="lb">V3.1 / Terminus</text><text x="280" y="102" class="dt">Hybrid mode</text><text x="280" y="116" class="dt">128K</text><rect x="396" y="72" width="128" height="56" rx="6" fill="#eef4fc" stroke="#4A90D9" stroke-width="1.5"/><text x="460" y="90" class="lb">V3.2</text><text x="460" y="106" class="dt">+ sparse DSA</text><rect x="716" y="68" width="128" height="64" rx="6" fill="#fff8ee" stroke="#E67E22" stroke-width="1.5"/><text x="780" y="86" class="lb">V4</text><text x="780" y="102" class="dt">CSA + HCA + mHC</text><text x="780" y="116" class="dt">1M context</text><line x1="164" y1="100" x2="216" y2="100" class="arr"/><line x1="344" y1="100" x2="396" y2="100" class="arr"/><line x1="524" y1="100" x2="716" y2="100" class="arr"/><rect x="396" y="168" width="128" height="64" rx="6" fill="#f0faf0" stroke="#27AE60" stroke-width="1.5"/><text x="460" y="186" class="lb">Index Share</text><text x="460" y="202" class="dt">IndexCache</text><text x="460" y="216" class="dt">Layer reuse</text><line x1="460" y1="132" x2="460" y2="168" class="arr-g"/><text x="460" y="252" class="an">Serving change</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="320" viewBox="0 0 880 320" role="img" aria-labelledby="label">
+<title id="label">One more token, one pass through the model</title>
+<style>text{font-family:Arial,Helvetica,sans-serif}</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526e82"/></marker></defs>
+<rect x="0" y="0" width="880" height="320" rx="0" fill="#fbfdff"/>
+<text class="plate-label" x="32" y="35" font-size="14" font-weight="700" text-anchor="start" fill="#245ab9">01    /    DECODER</text>
+<text class="plate-label" x="32" y="72" font-size="26" font-weight="700" text-anchor="start" fill="#162c42">One more token, one pass through the model</text>
+<path d="M32 94H848" stroke="#d5e1e9" stroke-width="1" fill="none" stroke-linecap="round"/>
+<rect x="32" y="120" width="174" height="128" rx="10" fill="#e5edff"/>
+<rect x="79" y="145" width="8" height="24" rx="2" fill="#245ab9"/>
+<rect x="91" y="156" width="8" height="13" rx="2" fill="#245ab9"/>
+<rect x="103" y="138" width="8" height="31" rx="2" fill="#245ab9"/>
+<rect x="115" y="150" width="8" height="19" rx="2" fill="#245ab9"/>
+<rect x="127" y="142" width="8" height="27" rx="2" fill="#245ab9"/>
+<rect x="139" y="158" width="8" height="11" rx="2" fill="#245ab9"/>
+<rect x="151" y="146" width="8" height="23" rx="2" fill="#245ab9"/>
+<text class="plate-label" x="119" y="201" font-size="21" font-weight="700" text-anchor="middle" fill="#162c42">Embed</text>
+<text class="plate-label" x="119" y="228" font-size="16" font-weight="400" text-anchor="middle" fill="#4a6176">Token ID</text>
+<path d="M213 184h25" stroke="#4a6176" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="246" y="120" width="174" height="128" rx="10" fill="#dcf3eb"/>
+<rect x="285" y="141" width="10" height="27" rx="2" fill="#087766"/>
+<rect x="299" y="141" width="10" height="27" rx="2" fill="#a6d6c9"/>
+<rect x="313" y="141" width="10" height="27" rx="2" fill="#a6d6c9"/>
+<rect x="327" y="141" width="10" height="27" rx="2" fill="#087766"/>
+<rect x="341" y="141" width="10" height="27" rx="2" fill="#a6d6c9"/>
+<rect x="355" y="141" width="10" height="27" rx="2" fill="#a6d6c9"/>
+<rect x="369" y="141" width="10" height="27" rx="2" fill="#087766"/>
+<path d="M290 139L332 130" stroke="#087766" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M332 139L332 130" stroke="#087766" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M374 139L332 130" stroke="#087766" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<text class="plate-label" x="333" y="201" font-size="21" font-weight="700" text-anchor="middle" fill="#162c42">Attend</text>
+<text class="plate-label" x="333" y="228" font-size="16" font-weight="400" text-anchor="middle" fill="#4a6176">Read context</text>
+<path d="M427 184h25" stroke="#4a6176" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="460" y="120" width="174" height="128" rx="10" fill="#fff0dc"/>
+<circle cx="502" cy="165" r="6" fill="#efc9a9"/>
+<circle cx="520" cy="165" r="6" fill="#aa521b"/>
+<circle cx="538" cy="165" r="6" fill="#efc9a9"/>
+<circle cx="556" cy="165" r="6" fill="#efc9a9"/>
+<circle cx="574" cy="165" r="6" fill="#aa521b"/>
+<circle cx="592" cy="165" r="6" fill="#efc9a9"/>
+<path d="M520 158L547 138L574 158" stroke="#aa521b" stroke-width="2" fill="none" stroke-linecap="round"/>
+<circle cx="547" cy="138" r="5" fill="#aa521b"/>
+<text class="plate-label" x="547" y="201" font-size="21" font-weight="700" text-anchor="middle" fill="#162c42">Route</text>
+<text class="plate-label" x="547" y="228" font-size="16" font-weight="400" text-anchor="middle" fill="#4a6176">Mix experts</text>
+<path d="M641 184h25" stroke="#4a6176" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="674" y="120" width="174" height="128" rx="10" fill="#e5edff"/>
+<rect x="719" y="138" width="84" height="7" rx="2" fill="#245ab9"/>
+<rect x="719" y="150" width="51" height="7" rx="2" fill="#87a9e1"/>
+<rect x="719" y="162" width="24" height="7" rx="2" fill="#87a9e1"/>
+<text class="plate-label" x="761" y="201" font-size="21" font-weight="700" text-anchor="middle" fill="#162c42">Predict</text>
+<text class="plate-label" x="761" y="228" font-size="16" font-weight="400" text-anchor="middle" fill="#4a6176">Next-token scores</text>
+<path d="M246 259v8h388v-8" stroke="#087766" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<text class="plate-label" x="440" y="295" font-size="16" font-weight="700" text-anchor="middle" fill="#087766">Repeat across transformer blocks</text>
+</svg>

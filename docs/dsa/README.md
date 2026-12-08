@@ -1,6 +1,6 @@
 # Sparse attention reading guide
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 A long prompt makes even a small per-position cost expensive. Follow one query through four diagrams to see where the savings come from.
 
@@ -27,23 +27,6 @@ A system can keep compact index keys near the GPU while fetching a much smaller 
 When consecutive layers choose similar positions, a later layer can reuse the indices. The diagram marks fresh selections with F and shared selections with S. Measure both the reduction in indexer calls and the resulting change in quality.
 
 ![Index share fffs](./diagrams/index-share-fffs.svg)
-
-## Related notes
-
-- [The three stages of a DSA layer](dsa-logic.md)
-- [Counting indexer calls](index-share-logic.md)
-- [Lightning Indexer](lightning-indexer.md)
-- [Engram and conditional memory](../material/papers/engram/engram-series-overview.md)
-- [The algorithm path](../reports/deepseek-algorithm-line.md)
-- [The infrastructure path](../reports/deepseek-infra-line.md)
-- [Reading Raschka on V3 through V3.2](../reports/raschka-technical-deepseek-v3-v32-highlights.md)
-- [Compressed sparse attention and heavily compressed attention](../versions/csa-hca-mixed-attention.md)
-- [DeepSeek Sparse Attention](../versions/dsa-sparse-attention.md)
-- [ESS and latent-cache offload](../versions/ess-latent-cache-offload.md)
-- [IndexCache and cross-layer reuse](../versions/index-share.md)
-- [DeepSeek-V3.1 and Terminus](../versions/v3-1.md)
-- [DeepSeek-V3.2 and sparse attention](../versions/v3-2.md)
-- [DeepSeek-V4](../versions/v4.md)
 
 ## Sources
 

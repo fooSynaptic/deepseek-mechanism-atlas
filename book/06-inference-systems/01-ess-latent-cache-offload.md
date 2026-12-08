@@ -1,6 +1,6 @@
 # ESS and latent-cache offload
 
-> [← Atlas](../00-introduction/02-guide.md) · [Release history](../01-overview/01-deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../00-introduction/02-guide.md)
 
 In V3.2, selecting the next attention positions requires scanning every eligible indexer key. The expensive part of the cache, however, is read only at selected positions. ESS gives the two kinds of state different homes.
 
@@ -19,27 +19,6 @@ A selected latent occupies 656 bytes in this implementation. Fetching 2,048 scat
 ![ESS KV lineage tree](../05-sparse-attention/figures/ess-kv-lineage-tree.svg)
 
 V3.1's dense attention reads the entire latent stream. V4's HiSparse moves compressed records. Both have different access patterns from the V3.2-Exp experiment described here.
-
-## Related notes
-
-- [The three stages of a DSA layer](../05-sparse-attention/03-dsa-logic.md)
-- [Counting indexer calls](../05-sparse-attention/06-index-share-logic.md)
-- [Lightning Indexer](../05-sparse-attention/04-lightning-indexer.md)
-- [The infrastructure path](../01-overview/06-deepseek-infra-line.md)
-- [Compressed sparse attention and heavily compressed attention](../04-model-generations/05-csa-hca-mixed-attention.md)
-- [DeepSeek Harness](../10-agent-runtime/01-ds-harness.md)
-- [DeepSeek Sparse Attention](../05-sparse-attention/02-dsa-sparse-attention.md)
-- [Speculative decoding and DSpark](04-dspark-speculative-decoding.md)
-- [Reading the ESS experiments](02-ess-paper-highlights.md)
-- [IndexCache and cross-layer reuse](../05-sparse-attention/05-index-share.md)
-- [Multi-head latent attention](../02-architecture/02-mla-latent-attention.md)
-- [Host-to-device and device-to-host transfers](qa/h2d-d2h-pcie-transfer.md)
-- [DeepSeek-V3.2 and sparse attention](../04-model-generations/02-v3-2.md)
-- [DeepSeek-V4.1-Flash](../04-model-generations/03b-v4-1-flash.md)
-- [Disk prefix caching in V4](07-v4-disk-prefix-cache.md)
-- [HiSparse and the active KV set](06-v4-hisparse.md)
-- [V4 KV layout](05-v4-kv-layout.md)
-- [DeepSeek-V4](../04-model-generations/03-v4.md)
 
 ## Sources
 

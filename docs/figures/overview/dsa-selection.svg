@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="364" viewBox="0 0 880 364" role="img" aria-labelledby="label">
+<title id="label">A small index chooses the full vectors to read</title>
+<style>text{font-family:Arial,Helvetica,sans-serif}</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526e82"/></marker></defs>
+<rect x="0" y="0" width="880" height="364" rx="0" fill="#fbfdff"/>
+<text class="plate-label" x="32" y="35" font-size="14" font-weight="700" text-anchor="start" fill="#245ab9">03    /    SPARSE ATTENTION</text>
+<text class="plate-label" x="32" y="72" font-size="26" font-weight="700" text-anchor="start" fill="#162c42">A small index chooses the full vectors to read</text>
+<path d="M32 94H848" stroke="#d5e1e9" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text class="plate-label" x="32" y="145" font-size="18" font-weight="700" text-anchor="start" fill="#162c42">Index scores</text>
+<text class="plate-label" x="32" y="169" font-size="16" font-weight="400" text-anchor="start" fill="#4a6176">All 12 positions</text>
+<text class="plate-label" x="32" y="226" font-size="18" font-weight="700" text-anchor="start" fill="#162c42">Selected keys</text>
+<text class="plate-label" x="32" y="250" font-size="16" font-weight="400" text-anchor="start" fill="#4a6176">Top 3 in this example</text>
+<rect x="247" y="160" width="36" height="20" rx="3" fill="#c3d2e4"/>
+<rect x="247" y="218" width="36" height="38" rx="5" fill="#e7edf2"/>
+<text class="plate-label" x="265" y="243" font-size="16" font-weight="600" text-anchor="middle" fill="#4a6176">1</text>
+<rect x="298" y="141" width="36" height="39" rx="3" fill="#c3d2e4"/>
+<rect x="298" y="218" width="36" height="38" rx="5" fill="#e7edf2"/>
+<text class="plate-label" x="316" y="243" font-size="16" font-weight="600" text-anchor="middle" fill="#4a6176">2</text>
+<rect x="349" y="118" width="36" height="62" rx="3" fill="#245ab9"/>
+<path d="M367 185v25" stroke="#4a6176" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="349" y="218" width="36" height="38" rx="5" fill="#087766"/>
+<text class="plate-label" x="367" y="243" font-size="16" font-weight="600" text-anchor="middle" fill="white">3</text>
+<rect x="400" y="163" width="36" height="17" rx="3" fill="#c3d2e4"/>
+<rect x="400" y="218" width="36" height="38" rx="5" fill="#e7edf2"/>
+<text class="plate-label" x="418" y="243" font-size="16" font-weight="600" text-anchor="middle" fill="#4a6176">4</text>
+<rect x="451" y="150" width="36" height="30" rx="3" fill="#c3d2e4"/>
+<rect x="451" y="218" width="36" height="38" rx="5" fill="#e7edf2"/>
+<text class="plate-label" x="469" y="243" font-size="16" font-weight="600" text-anchor="middle" fill="#4a6176">5</text>
+<rect x="502" y="166" width="36" height="14" rx="3" fill="#c3d2e4"/>
+<rect x="502" y="218" width="36" height="38" rx="5" fill="#e7edf2"/>
+<text class="plate-label" x="520" y="243" font-size="16" font-weight="600" text-anchor="middle" fill="#4a6176">6</text>
+<rect x="553" y="128" width="36" height="52" rx="3" fill="#245ab9"/>
+<path d="M571 185v25" stroke="#4a6176" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="553" y="218" width="36" height="38" rx="5" fill="#087766"/>
+<text class="plate-label" x="571" y="243" font-size="16" font-weight="600" text-anchor="middle" fill="white">7</text>
+<rect x="604" y="154" width="36" height="26" rx="3" fill="#c3d2e4"/>
+<rect x="604" y="218" width="36" height="38" rx="5" fill="#e7edf2"/>
+<text class="plate-label" x="622" y="243" font-size="16" font-weight="600" text-anchor="middle" fill="#4a6176">8</text>
+<rect x="655" y="169" width="36" height="11" rx="3" fill="#c3d2e4"/>
+<rect x="655" y="218" width="36" height="38" rx="5" fill="#e7edf2"/>
+<text class="plate-label" x="673" y="243" font-size="16" font-weight="600" text-anchor="middle" fill="#4a6176">9</text>
+<rect x="706" y="143" width="36" height="37" rx="3" fill="#c3d2e4"/>
+<rect x="706" y="218" width="36" height="38" rx="5" fill="#e7edf2"/>
+<text class="plate-label" x="724" y="243" font-size="16" font-weight="600" text-anchor="middle" fill="#4a6176">10</text>
+<rect x="757" y="112" width="36" height="68" rx="3" fill="#245ab9"/>
+<path d="M775 185v25" stroke="#4a6176" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="757" y="218" width="36" height="38" rx="5" fill="#087766"/>
+<text class="plate-label" x="775" y="243" font-size="16" font-weight="600" text-anchor="middle" fill="white">11</text>
+<rect x="808" y="161" width="36" height="19" rx="3" fill="#c3d2e4"/>
+<rect x="808" y="218" width="36" height="38" rx="5" fill="#e7edf2"/>
+<text class="plate-label" x="826" y="243" font-size="16" font-weight="600" text-anchor="middle" fill="#4a6176">12</text>
+<path d="M32 282H848" stroke="#d5e1e9" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text class="plate-label" x="32" y="316" font-size="18" font-weight="700" text-anchor="start" fill="#087766">Main attention</text>
+<text class="plate-label" x="207" y="316" font-size="17" font-weight="400" text-anchor="start" fill="#162c42">Fetch positions 3, 7 and 11, then compute new attention weights.</text>
+</svg>

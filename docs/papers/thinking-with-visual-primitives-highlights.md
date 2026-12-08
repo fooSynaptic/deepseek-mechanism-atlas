@@ -1,6 +1,6 @@
 # Thinking with Visual Primitives
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 A phrase like “the second object on the left” can refer to several regions in a crowded scene. The paper lets the model emit a point or bounding box inside its reasoning trace. A later step can then refer to a precise location.
 
@@ -27,12 +27,6 @@ The token-efficiency figure estimates 361 model tokens and about 90 compressed e
 The paper reports 88.7 exact match on fine-grained counting, 85.3 on MIHBench and 69.4 on SpatialMQA. Maze navigation and path tracing score 66.9 and 56.7. Those tasks require a sequence of spatial decisions, so a well-grounded starting point still leaves room for errors along the path.
 
 ![1 benchmark](../figures/papers/thinking-with-visual-primitives/table-1-benchmark.png)
-
-## Related notes
-
-- [Compressed sparse attention and heavily compressed attention](../versions/csa-hca-mixed-attention.md)
-- [DeepSeek-V4.1-Flash](../versions/v4-1-flash.md)
-- [DeepSeek-V4](../versions/v4.md)
 
 ## Sources
 

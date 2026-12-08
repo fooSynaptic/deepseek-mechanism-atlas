@@ -1,6 +1,6 @@
 # Mathematical labels in SVG diagrams
 
-> [← Atlas](../../README.md) · [Release history](../../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../README.md)
 
 SVG files must remain readable when opened as standalone images. Use text spans for short subscripts and superscripts. Give them explicit offsets and restore the original baseline before the next symbol. Keep detailed derivations in the surrounding Markdown.
 
@@ -11,7 +11,3 @@ Align operators and tensor names with the notation in the article. Size a box fo
 ![MTP fusion scheme](../../../diagrams/mtp-fusion-scheme.svg)
 
 Use paths for complex typeset expressions when exact placement is essential. Retain an accessible text equivalent and check both SVG and raster exports.
-
-## Related notes
-
-- [Writing equations for Markdown and KaTeX](markdown-latex-katex.md)

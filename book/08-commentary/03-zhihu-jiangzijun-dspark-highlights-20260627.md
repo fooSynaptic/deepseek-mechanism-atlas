@@ -1,6 +1,6 @@
 # Reading Jiangzijun on DSpark
 
-> [← Atlas](../00-introduction/02-guide.md) · [Release history](../01-overview/01-deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../00-introduction/02-guide.md)
 
 ## What buys a speedup?
 
@@ -66,15 +66,6 @@ $$
 Training an external draft against a frozen target changes the proposal distribution. Correct speculative sampling preserves the target distribution. Jointly training the base model and its MTP heads changes the target too. These setups answer different experimental questions.
 
 ![DSpark draft target parallel](figures/dspark-draft-target-parallel.svg)
-
-## Related notes
-
-- [Technical reports and reading paths](../01-overview/03-reports-guide.md)
-- [Speculative decoding and DSpark](../06-inference-systems/04-dspark-speculative-decoding.md)
-- [Where does an SM fit in a GPU?](../06-inference-systems/qa/gpu-sm-term.md)
-- [How multi-token prediction fuses intermediate tokens](../06-inference-systems/qa/mtp-fusion-scheme.md)
-- [Is speculative decoding limited by memory or arithmetic?](../06-inference-systems/qa/spec-decode-compute-vs-memory-bound.md)
-- [DeepSeek-V3](../02-architecture/01-v3.md)
 
 ## Sources
 

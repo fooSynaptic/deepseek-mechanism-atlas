@@ -1,6 +1,6 @@
 # How multi-token prediction fuses intermediate tokens
 
-> [← Atlas](../../00-introduction/02-guide.md) · [Release history](../../01-overview/01-deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../../00-introduction/02-guide.md)
 
 At position $t$, the main model produces a hidden state for the accepted prefix. To predict farther ahead, each MTP depth needs the intermediate token that would already have entered an ordinary autoregressive computation.
 
@@ -34,13 +34,6 @@ During training the target sequence supplies the intermediate embeddings. During
 ![MTP speculative](../figures/mtp-speculative.svg)
 
 The target verifies the proposed prefix together. If verification rejects an early proposal, later proposals depend on the wrong prefix and must be discarded. The useful depth depends on the draft cost and the probability that each position survives.
-
-## Related notes
-
-- [Reading Jiangzijun on DSpark](../../08-commentary/03-zhihu-jiangzijun-dspark-highlights-20260627.md)
-- [Speculative decoding and DSpark](../04-dspark-speculative-decoding.md)
-- [Mechanism questions](../../01-overview/qa/README.md)
-- [DeepSeek-V3](../../02-architecture/01-v3.md)
 
 ## Sources
 

@@ -1,6 +1,6 @@
 # The sequence-level balance loss
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 An expert can receive many assignments because it barely wins a series of close contests. Another can receive the same number with much stronger router scores. The V3 sequence loss combines the assignment count with the router's continuous preference.
 
@@ -62,18 +62,6 @@ At uniform load the sum would be one. The coefficient $\alpha$ controls how much
 $$
 \mathcal{L} = \mathcal{L}_{\mathrm{main}} + \lambda_{\mathrm{MTP}}\mathcal{L}_{\mathrm{MTP}} + \alpha \sum_{i} f_i P_i + \cdots
 $$
-
-## Related notes
-
-- [The expert routing path](../reports/deepseek-moe-line.md)
-- [Balancing expert load with a routing bias](aux-loss-free-moe-routing.md)
-- [DeepSeekMoE](deepseek-moe.md)
-- [Hash routing and FP4 experts](hash-moe-fp4.md)
-- [Why hash routing is concentrated in early layers](qa/hash-moe-shallow-vs-deep.md)
-- [Is the expert centroid a gate weight?](qa/moe-centroid-vs-gate-weight.md)
-- [Expert parallelism and token dispatch](qa/moe-expert-parallel-ep.md)
-- [FP8 scaling and accumulation in V3](v3-fp8-dynamic-quantization.md)
-- [DeepSeek-V3](v3.md)
 
 ## Sources
 

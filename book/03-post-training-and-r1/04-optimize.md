@@ -1,6 +1,6 @@
 # When group-relative rewards lose information
 
-> [← Atlas](../00-introduction/02-guide.md) · [Release history](../01-overview/01-deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../00-introduction/02-guide.md)
 
 Consider four agents trying to fix the same bug. A finishes in 4,000 tokens. B succeeds after 200,000 tokens, repeated tool calls and context compaction. C and D explore similarly long paths and fail.
 
@@ -19,14 +19,6 @@ A binary test gives rewards of 1, 1, 0 and 0. Subtracting the group mean gives +
 Log verified success, tokens, tool calls, wall time and context resets per trajectory. Compare methods at a fixed rollout budget as well as a fixed number of prompts. A few long jobs can occupy the workers needed to sample more independent problems.
 
 Intermediate checks can reward a reproducible test or a valid patch. Validate each check against the final task. Otherwise a policy can learn to collect intermediate rewards without solving the problem.
-
-## Related notes
-
-- [How DeepSeek-R1 was trained](05-training-pipeline.md)
-- [Reading Raschka on V3 through V3.2](../08-commentary/01-raschka-technical-deepseek-v3-v32-highlights.md)
-- [Reinforcement learning notes](03-rl-guide.md)
-- [DeepSeek Harness](../10-agent-runtime/01-ds-harness.md)
-- [Reinforcement learning with verifiable rewards](01-rlvr.md)
 
 ## Sources
 

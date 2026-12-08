@@ -1,6 +1,6 @@
 # Reading the ESS experiments
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 The original ESS figures separate three claims that often get bundled together. Offload increases capacity. A specialized copy path improves effective bandwidth for scattered records. Overlap determines how much of that transfer remains visible to decoding.
 
@@ -49,17 +49,6 @@ The sensitivity plots use MTP set to two in the relevant sweep. A small pool is 
 At 32K, aggregate throughput rises from 9,647.71 at batch 52 to 16,347.88 at batch 160 and a 0.21 ratio, a gain of about 69.4%. The intermediate results at batches 64, 96 and 128 are 10,693.31, 13,155.98 and 15,620.14. The per-stream rate falls from 23.19 to 12.77. A latency target can therefore rule out the maximum-throughput point.
 
 At 128K, the baseline fits only 13 requests. Batch 40 yields 6,925.06, and batch 54 at a 0.1 ratio reaches 8,169.60 against the baseline's 3,669.19, roughly a 123% increase. The experiment uses DeepSeek-V3.2-Exp and FlashMLA. Preserve the batch, context and acceptance settings when reproducing it.
-
-## Related notes
-
-- [ESS paper figures](../figures/ess/paper/screenshots/README.md)
-- [The infrastructure path](../reports/deepseek-infra-line.md)
-- [DeepSeek Sparse Attention](dsa-sparse-attention.md)
-- [Speculative decoding and DSpark](dspark-speculative-decoding.md)
-- [ESS and latent-cache offload](ess-latent-cache-offload.md)
-- [IndexCache and cross-layer reuse](index-share.md)
-- [Host-to-device and device-to-host transfers](qa/h2d-d2h-pcie-transfer.md)
-- [DeepSeek-V3.2 and sparse attention](v3-2.md)
 
 ## Sources
 

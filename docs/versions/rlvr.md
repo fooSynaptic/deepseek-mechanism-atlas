@@ -1,6 +1,6 @@
 # Reinforcement learning with verifiable rewards
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 A verifier turns a completed response into a training signal. In mathematics it can compare normalized answers. For code it can execute tests in an isolated environment. A formatting check can enforce an expected response structure, though it cannot establish correctness.
 
@@ -17,16 +17,6 @@ The source of reward and the update rule are independent choices. Human preferen
 R1-Zero makes the effect of rule-based feedback particularly visible. R1 adds curated examples for readability and broader preference signals for general tasks. A verifier that accepts a lucky guess or an incomplete test suite will reward those shortcuts, so inspect accepted traces as well as aggregate pass rates.
 
 ![RLVR posttrain branch](../figures/rl/rlvr-posttrain-branch.svg)
-
-## Related notes
-
-- [How DeepSeek-R1 was trained](../material/papers/deepseek-r1/training-pipeline.md)
-- [Reading Raschka on V3 through V3.2](../reports/raschka-technical-deepseek-v3-v32-highlights.md)
-- [A technical reading of V3, R1 and V3.2](../reports/raschka-technical-deepseek-v3-v32.md)
-- [When group-relative rewards lose information](../rl/optimize.md)
-- [DeepSeek Harness](ds-harness.md)
-- [DeepSeek-R1](r1.md)
-- [DeepSeek-V3](v3.md)
 
 ## Sources
 

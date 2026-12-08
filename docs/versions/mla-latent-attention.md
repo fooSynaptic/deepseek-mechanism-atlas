@@ -1,6 +1,6 @@
 # Multi-head latent attention
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 A decoder repeatedly reads old keys and values. In DeepSeek-V2, 128 independent heads with 128 content channels would keep $2 \times 128 \times 128 = 32{,}768$ scalars per position and layer. MLA keeps **576** in the configuration below. Count the joint latent once and the rotary key once.
 
@@ -36,23 +36,6 @@ $$
 ## Why implementations differ
 
 At prefill, many query positions can amortize expansion of the latent into content keys and values. During decoding, associativity lets the implementation fold the key up-projection into the query and move the value up-projection after the weighted sum. A benchmark should distinguish the persistent cache layout from the temporary tensors a particular kernel materializes.
-
-## Related notes
-
-- [Lightning Indexer](../dsa/lightning-indexer.md)
-- [The algorithm path](../reports/deepseek-algorithm-line.md)
-- [The infrastructure path](../reports/deepseek-infra-line.md)
-- [From dense V1 to sparse V3](../reports/deepseek-v1-to-v3-lineage.md)
-- [Reading Raschka on V3 through V3.2](../reports/raschka-technical-deepseek-v3-v32-highlights.md)
-- [Compressed sparse attention and heavily compressed attention](csa-hca-mixed-attention.md)
-- [DeepSeek Sparse Attention](dsa-sparse-attention.md)
-- [ESS and latent-cache offload](ess-latent-cache-offload.md)
-- [Manifold-constrained hyper-connections](mhc-manifold-hyper-connections.md)
-- [DeepSeek-V2](v2.md)
-- [DeepSeek-V3.1 and Terminus](v3-1.md)
-- [DeepSeek-V3.2 and sparse attention](v3-2.md)
-- [DeepSeek-V3](v3.md)
-- [DeepSeek-V4](v4.md)
 
 ## Sources
 

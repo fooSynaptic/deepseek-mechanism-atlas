@@ -1,6 +1,6 @@
 # Hash routing and FP4 experts
 
-> [← Atlas](../README.md) · [Release history](../reports/deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../README.md)
 
 V4 changes two different parts of a routed layer. A deterministic lookup selects experts in early layers. Lower-precision storage reduces the cost of accessing routed expert weights. Either change can be examined independently.
 
@@ -17,21 +17,6 @@ The expert pool contains many more parameters than a single token activates. Red
 ![Hash MoE evolution chain](./figures/hash-moe-evolution-chain.svg)
 
 The mechanism applies to both Pro and Flash. A token's expert assignment, the number of active parameters and the precision of the stored matrix are three distinct quantities. FP4 expert weights and the later FP4 main KV cache also belong to different tensors.
-
-## Related notes
-
-- [The expert routing path](../reports/deepseek-moe-line.md)
-- [Balancing expert load with a routing bias](aux-loss-free-moe-routing.md)
-- [Compressed sparse attention and heavily compressed attention](csa-hca-mixed-attention.md)
-- [DeepSeekMoE](deepseek-moe.md)
-- [Manifold-constrained hyper-connections](mhc-manifold-hyper-connections.md)
-- [The sequence-level balance loss](moe-sequence-wise-balance-loss.md)
-- [Muon and matrix updates](muon-optimizer.md)
-- [Why hash routing is concentrated in early layers](qa/hash-moe-shallow-vs-deep.md)
-- [Is the expert centroid a gate weight?](qa/moe-centroid-vs-gate-weight.md)
-- [Expert parallelism and token dispatch](qa/moe-expert-parallel-ep.md)
-- [FP8 scaling and accumulation in V3](v3-fp8-dynamic-quantization.md)
-- [DeepSeek-V4](v4.md)
 
 ## Sources
 

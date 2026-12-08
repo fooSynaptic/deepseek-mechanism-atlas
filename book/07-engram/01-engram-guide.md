@@ -1,6 +1,6 @@
 # Engram reference implementation
 
-> [← Atlas](../00-introduction/02-guide.md) · [Release history](../01-overview/01-deepseek-version-lineage-20260625.md) · [Repository](https://github.com/fooSynaptic/deepseek-mechanism-atlas)
+> [← Atlas contents](../00-introduction/02-guide.md)
 
 <!-- markdownlint-disable first-line-h1 -->
 <!-- markdownlint-disable html -->
@@ -97,7 +97,3 @@ The use of Engram models is subject to [the Model License](LICENSE).
 ## 7. Contact
 
 If you have any questions, please raise an issue or contact us at [service@deepseek.com](mailto:service@deepseek.com).
-
-## Related notes
-
-- [Engram and conditional memory](02-engram-series-overview.md)

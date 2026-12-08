@@ -16,7 +16,7 @@ preferred-dark-theme = "navy"
 git-repository-url = "https://github.com/fooSynaptic/deepseek-mechanism-atlas"
 site-url = "/deepseek-mechanism-atlas/"
 additional-css = ["theme/mdbook.css"]
-additional-js = ["theme/katex-render.js"]
+additional-js = ["theme/katex-render.js", "theme/reader.js"]
 
 [output.html.search]
 enable = true
@@ -24,7 +24,7 @@ limit-results = 30
 
 [output.html.fold]
 enable = true
-level = 1
+level = 0
 
 [output.html.playground]
 editable = false

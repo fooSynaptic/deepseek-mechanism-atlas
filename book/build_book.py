@@ -3,6 +3,7 @@
 """Build the reading edition from the source wiki and its figures."""
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
@@ -80,6 +81,11 @@ CHAPTER_MAP: dict[str, str] = {
 }
 
 ASSET_MAP: dict[str, str] = {
+    "docs/figures/overview/advantage.svg": "01-overview/figures/advantage.svg",
+    "docs/figures/overview/dsa-selection.svg": "01-overview/figures/dsa-selection.svg",
+    "docs/figures/overview/expert-routing.svg": "01-overview/figures/expert-routing.svg",
+    "docs/figures/overview/kv-groups.svg": "01-overview/figures/kv-groups.svg",
+    "docs/figures/overview/mla-cache.svg": "01-overview/figures/mla-cache.svg",
     "diagrams/deepseek-version-lineage.svg": "01-overview/figures/deepseek-version-lineage.svg",
     "diagrams/deepseek-version-quick.svg": "01-overview/figures/deepseek-version-quick.svg",
     "diagrams/opt-direction-ternary.svg": "01-overview/figures/opt-direction-ternary.svg",
@@ -302,71 +308,13 @@ LINK_REDIRECTS: dict[str, tuple[str, str]] = {
 
 }
 
-READING_ORDER: list[str] = [
-    "00-introduction/02-guide.md",
-    "01-overview/01-deepseek-version-lineage-20260625.md",
-    "01-overview/05-deepseek-algorithm-line.md",
-    "01-overview/06-deepseek-infra-line.md",
-    "01-overview/07-deepseek-moe-line.md",
-    "01-overview/04-deepseek-v1-to-v3-lineage.md",
-    "01-overview/02-versions-guide.md",
-    "01-overview/03-reports-guide.md",
-    "02-architecture/01-v3.md",
-    "02-architecture/02-mla-latent-attention.md",
-    "02-architecture/05-deepseek-moe.md",
-    "02-architecture/03-aux-loss-free-moe-routing.md",
-    "02-architecture/04-moe-sequence-wise-balance-loss.md",
-    "02-architecture/06-v3-fp8-dynamic-quantization.md",
-    "03-post-training-and-r1/01-rlvr.md",
-    "03-post-training-and-r1/02-r1.md",
-    "03-post-training-and-r1/03-rl-guide.md",
-    "03-post-training-and-r1/04-optimize.md",
-    "03-post-training-and-r1/05-training-pipeline.md",
-    "04-model-generations/00-v1.md",
-    "04-model-generations/00-v1-bbpe-tokenizer.md",
-    "04-model-generations/00-v2.md",
-    "04-model-generations/01-v3-1.md",
-    "04-model-generations/02-v3-2.md",
-    "04-model-generations/03-v4.md",
-    "04-model-generations/03b-v4-1-flash.md",
-    "04-model-generations/05-csa-hca-mixed-attention.md",
-    "04-model-generations/04b-hyper-connections.md",
-    "04-model-generations/04-mhc-manifold-hyper-connections.md",
-    "04-model-generations/06-hash-moe-fp4.md",
-    "04-model-generations/07-muon-optimizer.md",
-    "04-model-generations/00-v1-reading-notes.md",
-    "04-model-generations/00-v1-technical-report.md",
-    "05-sparse-attention/01-dsa-guide.md",
-    "05-sparse-attention/02-dsa-sparse-attention.md",
-    "05-sparse-attention/03-dsa-logic.md",
-    "05-sparse-attention/04-lightning-indexer.md",
-    "05-sparse-attention/05-index-share.md",
-    "05-sparse-attention/06-index-share-logic.md",
-    "06-inference-systems/01-ess-latent-cache-offload.md",
-    "06-inference-systems/02-ess-paper-highlights.md",
-    "06-inference-systems/03-spec-decode-draft-acceleration-20260604.md",
-    "06-inference-systems/04-dspark-speculative-decoding.md",
-    "06-inference-systems/05-v4-kv-layout.md",
-    "06-inference-systems/06-v4-hisparse.md",
-    "06-inference-systems/07-v4-disk-prefix-cache.md",
-    "06-inference-systems/08-batch-verification.md",
-    "06-inference-systems/figures/paper/screenshots/README.md",
-    "07-engram/01-engram-guide.md",
-    "07-engram/02-engram-series-overview.md",
-    "08-commentary/01-raschka-technical-deepseek-v3-v32-highlights.md",
-    "08-commentary/02-raschka-technical-deepseek-v3-v32.md",
-    "08-commentary/03-zhihu-jiangzijun-dspark-highlights-20260627.md",
-    "09-appendix/03-thinking-with-visual-primitives-highlights.md",
-    "09-appendix/01-wiki-index.md",
-    "09-appendix/02-deepseek-doc-series-audit-20260627.md",
-    "09-appendix/material/README.md",
-    "09-appendix/material/meta/markdown-latex-katex.md",
-    "09-appendix/material/meta/svg-diagram-math.md",
-    "09-appendix/material/meta/torch-training.md",
-    "09-appendix/material/meta/deepseek-version-lines-crossrefs.md",
-    "09-appendix/material/papers/engram/diagrams/reference/README.md",
-    "10-agent-runtime/01-ds-harness.md",
-]
+# Public reading order is independent of the on-disk volume numbers.
+CONTENTS = json.loads((REPO / "scripts/contents.json").read_text(encoding="utf-8"))
+READING_ORDER = [CONTENTS["home"]]
+for _, entries in CONTENTS["sections"]:
+    for chapter, _, topics in entries:
+        READING_ORDER.append(chapter)
+        READING_ORDER.extend(path for path, _ in topics)
 
 MATERIAL_PREFIX = "docs/material/"
 
@@ -679,6 +627,11 @@ def copy_material_mirror() -> None:
     def _ignore(dirpath: str, names: list[str]) -> set[str]:
         skip: set[str] = set()
         for n in names:
+            if n.endswith(".md"):
+                source = (Path(dirpath) / n).relative_to(REPO).as_posix()
+                if material_book_path(source) not in READING_ORDER:
+                    skip.add(n)
+                    continue
             if n in {"training-pipeline-reference.png", "engram-architecture-qbitai.png", "deepseek-r1-2501.12948.txt"} or n.endswith(tuple(_MG_SKIP_SUFFIX)):
                 skip.add(n)
             elif n in _MG_SKIP_DIRS:
@@ -697,9 +650,7 @@ def copy_material_mirror() -> None:
             shutil.copytree(s, d, ignore=_ignore)
 
     for rel in (
-        "README.md",
         "papers",
-        "meta/deepseek-version-lines-crossrefs.md",
         "meta/torch-training.md",
     ):
         _copy_subtree(rel)
@@ -777,6 +728,8 @@ def copy_qa() -> None:
             continue
         body_src = src.read_text(encoding="utf-8")
         for dst_rel in dst_rels:
+            if dst_rel not in READING_ORDER:
+                continue
             dst = BOOK / dst_rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             body = rewrite_content(body_src, src_rel, dst_rel)
@@ -786,6 +739,8 @@ def copy_qa() -> None:
 
 def copy_chapters() -> None:
     for src_rel, dst_rel in CHAPTER_MAP.items():
+        if dst_rel not in READING_ORDER:
+            continue
         src = REPO / src_rel
         if not src.is_file():
             print(f"SKIP missing: {src_rel}")
@@ -799,17 +754,38 @@ def copy_chapters() -> None:
         print(f"COPY {dst_rel}")
 
 
-def write_master_toc() -> None:
-    lines = ["# DeepSeek Mechanism Atlas", "",
-             "This reading edition is generated from [the source notes](../docs/README.md).", ""]
-    section = ""
+def canonicalize_book_links() -> None:
+    """Resolve aliases before Markdown rendering, including duplicated question pages."""
+    aliases = json.loads((REPO / "scripts/legacy-urls.json").read_text(encoding="utf-8"))
+    pages = {p.replace("README.md", "index.md")[:-3]+".html": p for p in READING_ORDER}
     for rel in READING_ORDER:
-        volume = rel.split("/")[0]
-        if volume != section:
-            section = volume
-            lines.extend(["", "## " + volume[3:].replace("-", " ").capitalize(), ""])
-        lines.append(f"- [{_chapter_title(BOOK / rel)}]({rel})")
-    (BOOK / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        chapter = BOOK / rel
+
+        def resolve(match):
+            prefix, href, suffix = match.groups()
+            path, _, fragment = href.partition("#")
+            if not path.endswith(".md") or "://" in path:
+                return match[0]
+            target = (chapter.parent / path).resolve().relative_to(BOOK).as_posix()
+            key = target.replace("README.md", "index.md")[:-3] + ".html"
+            if key not in aliases:
+                return match[0]
+            new = pages[aliases[key]]
+            return prefix + book_rel_link(chapter, new, "#" + fragment if fragment else "") + suffix
+
+        body = LINK_RE.sub(resolve, chapter.read_text(encoding="utf-8"))
+        chapter.write_text(body, encoding="utf-8")
+
+
+def write_master_toc() -> None:
+    lines = ["# DeepSeek Mechanism Atlas", "", f'[Contents]({CONTENTS["home"]})', ""]
+    for group, entries in CONTENTS["sections"]:
+        lines.extend([f"## {group}", ""])
+        for chapter, title, topics in entries:
+            lines.append(f"- [{title}]({chapter})")
+            lines.extend(f"  - [{label}]({path})" for path, label in topics)
+        lines.append("")
+    (BOOK / "README.md").write_text("\n".join(lines), encoding="utf-8")
 
 
 def copy_root_license_files() -> None:
@@ -840,6 +816,7 @@ def main() -> None:
     copy_chapters()
     copy_qa()
     copy_root_license_files()
+    canonicalize_book_links()
     write_master_toc()
     apply_chapter_nav()
     _gen_mdbook_summary()

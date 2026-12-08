@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="347" viewBox="0 0 880 347" role="img" aria-labelledby="label">
+<title id="label">What survives the current step?</title>
+<style>text{font-family:Arial,Helvetica,sans-serif}</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526e82"/></marker></defs>
+<rect x="0" y="0" width="880" height="347" rx="0" fill="#fbfdff"/>
+<text class="plate-label" x="32" y="35" font-size="14" font-weight="700" text-anchor="start" fill="#245ab9">02    /    MULTI-HEAD LATENT ATTENTION</text>
+<text class="plate-label" x="32" y="72" font-size="26" font-weight="700" text-anchor="start" fill="#162c42">What survives the current step?</text>
+<path d="M32 94H848" stroke="#d5e1e9" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text class="plate-label" x="32" y="132" font-size="18" font-weight="700" text-anchor="start" fill="#087766">Stored per position and layer</text>
+<text class="plate-label" x="848" y="132" font-size="20" font-weight="700" text-anchor="end" fill="#087766">576 scalars</text>
+<rect x="32" y="151" width="721" height="55" rx="6" fill="#087766"/>
+<rect x="757" y="151" width="91" height="55" rx="6" fill="#245ab9"/>
+<text class="plate-label" x="54" y="185" font-size="20" font-weight="700" text-anchor="start" fill="white">Joint KV latent     512</text>
+<text class="plate-label" x="802" y="185" font-size="20" font-weight="700" text-anchor="middle" fill="white">64</text>
+<path d="M802 211v19H680" stroke="#245ab9" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<text class="plate-label" x="667" y="236" font-size="16" font-weight="600" text-anchor="end" fill="#245ab9">Rotary key shared by all heads</text>
+<rect x="32" y="262" width="816" height="58" rx="7" fill="#e7edf2"/>
+<text class="plate-label" x="52" y="297" font-size="18" font-weight="700" text-anchor="start" fill="#162c42">Current step only</text>
+<text class="plate-label" x="258" y="297" font-size="17" font-weight="400" text-anchor="start" fill="#4a6176">Query projections and attention scores can be discarded.</text>
+</svg>
