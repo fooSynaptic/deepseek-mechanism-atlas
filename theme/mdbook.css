@@ -57,8 +57,13 @@
 #contents + ol li { position: relative; padding: .86em 0 .86em 3.2em; border-top: 1px solid var(--column-rule); counter-increment: contents; }
 #contents + ol li::before { content: counter(contents, decimal-leading-zero); font: 500 1.55rem monospace; color: var(--links); position: absolute; left: 0; top: 1.28em; }
 #contents + ol strong { display: block; font-size: 1.12em; }
-#find-a-model + p { line-height: 2.1; word-spacing: .3em; }
-#find-a-model + p a { white-space: nowrap; }
+#deepseek-model-family + ul { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0 12px; }
+#deepseek-model-family + ul li { min-width: 0; border-top: 1px solid var(--column-rule); }
+#deepseek-model-family + ul a { padding: 12px 3px; display: block; color: var(--fg); font-size: .83em; line-height: 1.42; }
+#deepseek-model-family + ul strong { color: var(--links); display: block; font-size: 1.09em; margin-bottom: 3px; letter-spacing: -.02em; }
+#deepseek-model-family + ul li:has(a:hover, a:focus-visible) { border-color: var(--links); background: color-mix(in srgb, var(--links) 5%, transparent); }
+@media(max-width: 1100px) { #deepseek-model-family + ul { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width: 460px) { #deepseek-model-family + ul a { font-size: .75em; } }
 .references { margin: 2em 0; border-top: 1px solid var(--column-rule); padding: 1em 0; }
 .references summary { font-weight: 600; cursor: pointer; }
 .chapter-links { display: flex; justify-content: space-between; gap: 1em; border-top: 1px solid var(--column-rule); margin-top: 2.6em; padding-top: 1.3em; }
@@ -74,7 +79,7 @@
 .plate-trigger:hover, .plate-trigger:focus-visible { border-color: var(--links); }
 .plate-viewer { padding: 0; border: 0; width: min(96vw, 1450px); max-width: 96vw; border-radius: 10px; color: #162c42; background: #fff; }
 .plate-viewer::backdrop { background: #081e32ce; }
-.plate-tools { display: flex; gap: 8px; padding: 8px; align-items: center; background: #f2f5f8; font: 14px system-ui, sans-serif; }
+.plate-tools { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; align-items: center; background: #f2f5f8; font: 14px system-ui, sans-serif; }
 .plate-tools button, .plate-tools a { border: 1px solid #cad6df; border-radius: 5px; min-height: 34px; padding: 0 10px; cursor: pointer; background: white; color: #184e92; line-height: 34px; }
 .plate-tools button:disabled { opacity: .42; cursor: default; }
 .plate-tools button:last-child { margin-left: auto; }
@@ -88,3 +93,20 @@ body:has(.plate-viewer[open]) { overflow: hidden; }
   #contents + ol li { padding-left: 2.4em; }
   .content main h1 { font-size: 3.45rem; }
 }
+
+/* A common frame for the original plots reproduced from papers. */
+.plate-trigger.paper-figure { background: #fbfdff; padding: 3.6%; text-align: left; color: #162c42; }
+.paper-figure .source-type { display: block; font: 700 clamp(11px,1.2vw,13px) Arial,sans-serif; text-transform: uppercase; color: #245ab9; }
+.paper-figure .plot-title { display: block; font: 700 clamp(17px,2vw,23px)/1.25 Arial,sans-serif; margin: .5em 0 .85em; padding-bottom: .7em; border-bottom: 1px solid #d5e1e9; }
+.paper-figure img { background: #fff; }
+.iso-controls { display: flex; gap: 6px; flex-wrap: wrap; }
+.iso-controls button { background: var(--bg); border: 1px solid var(--column-rule); font: 600 14px/1.5 Arial,sans-serif; color: var(--links); padding: 7px 12px; border-radius: 6px; cursor: pointer; }
+.iso-controls button[aria-pressed=true] { background: #245ab9; color: white; border-color: #245ab9; }
+.iso-controls + p:has(.plate-trigger) { margin: .72em 0; }
+.iso-controls + p .plate-trigger { margin: 0; }
+.iso-controls + p img { width: 100%; }
+.iso-detail { font-size: .9em; line-height: 1.65; font-variant-numeric: tabular-nums; }
+.iso-detail input { width: calc(100% - 6px); accent-color: #245ab9; cursor: ew-resize; }
+.iso-detail output { color: var(--fg); }
+.iso-point { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; width: 14px; height: 14px; border: 2px solid #172d42; box-shadow: 0 0 0 2px white; pointer-events: none; }
+@media(max-width: 540px) { .iso-controls button { font-size: 12px; padding: 7px; } }

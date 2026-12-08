@@ -4,7 +4,7 @@
 
 Suppose a token can spend the compute of two conventional experts. Dividing each expert into smaller feed-forward networks lets the router construct many more combinations at a similar arithmetic cost. A second design choice gives frequently shared transformations a dedicated path.
 
-![MoE fig2 illustration](figures/v2/deepseek-moe-fig2-illustration.png)
+![Shared and routed experts](figures/v2/deepseek-moe-fig2-illustration.png)
 
 ## Shared and routed outputs
 

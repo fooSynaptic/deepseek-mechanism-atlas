@@ -18,7 +18,7 @@ M &= 72 \cdot n_{\mathrm{layer}} \cdot d_{\mathrm{model}}^2 + 12 \cdot n_{\mathr
 \end{aligned}
 $$
 
-![Table3 model scale](../../figures/v1/scaling-law/deepseek-table3-model-scale.png)
+![Three measures of model cost](../../figures/v1/scaling-law/deepseek-table3-model-scale.png)
 
 Define $M$ as the estimated training FLOPs per token under the convention used for the run. The total budget is then
 

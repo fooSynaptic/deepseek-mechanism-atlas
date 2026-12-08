@@ -1,25 +1,42 @@
 # DeepSeek Mechanism Atlas
 
-What does it cost to generate one more token? The answer depends on how the model stores context, selects experts and checks its predictions. This independent guide by **fooSynaptic** follows those operations across DeepSeek models.
+How did DeepSeek go from dense language models to sparse experts and million-token contexts? [Follow one token through the model](../01-overview/01-deepseek-version-lineage-20260625.md), or start with the generation that introduced the mechanism you want to understand.
+
+## DeepSeek model family
+
+- [**DeepSeek LLM (V1)** Dense scaling laws](../04-model-generations/00-v1.md)
+- [**DeepSeek-V2** Latent attention](../04-model-generations/00-v2.md)
+- [**DeepSeek-V3** MoE routing and FP8](../02-architecture/01-v3.md)
+- [**DeepSeek-R1** Reasoning with RL](../03-post-training-and-r1/02-r1.md)
+- [**DeepSeek-V3.1** Hybrid reasoning](../04-model-generations/01-v3-1.md)
+- [**DeepSeek-V3.2** Sparse attention](../04-model-generations/02-v3-2.md)
+- [**DeepSeek-V4** Compressed context](../04-model-generations/03-v4.md)
+- [**DeepSeek-V4.1-Flash** Causal encoder](../04-model-generations/03b-v4-1-flash.md)
+
+## Testing the DeepSeek V1 scaling law
+
+How big is too big? At fixed compute, a larger model sees fewer training tokens. Across **39 runs at three compute budgets**, the loss curves trace a lopsided U.
+
+![Held-out loss across three IsoFLOP sweeps with a close-up of the lowest budget](figures/isoflop.svg)
+
+At **3 × 10¹⁸ FLOPs**, increasing model size on a fixed corpus lowered loss by **0.081 bits per byte**. In a separate sweep at the same budget, one step up in size cost **0.995 bits per byte**. The two sweeps used different corpus snapshots.
+
+[Read the experiment](https://github.com/fooSynaptic/deepseek-mechanism-atlas/tree/main/experiments/v1-isoflop) · [Full report](https://github.com/fooSynaptic/deepseek-mechanism-atlas/blob/15f024349add7b31e41f191e514605daae7695e2/experiments/v1-isoflop/docs/EXPERIMENT_REPORT.md) · [Explore the MoE experiments](https://github.com/fooSynaptic/deepseek-mechanism-atlas/tree/main/experiments/ds-moe-gshard)
 
 ## Contents
 
 1. **[How a token moves through DeepSeek](../01-overview/01-deepseek-version-lineage-20260625.md)**
    Follow a request from the first input byte to the next generated token.
 2. **[Architecture](../02-architecture/02-mla-latent-attention.md)**
-   How does a model compress its history? How does [expert routing](../02-architecture/05-deepseek-moe.md) change the work per token?
+   How does DeepSeek-V2 compress its history? How does [expert routing](../02-architecture/05-deepseek-moe.md) change the work per token?
 3. **[Training and reasoning](../03-post-training-and-r1/01-rlvr.md)**
-   Trace numerical error in [FP8 training](../02-architecture/06-v3-fp8-dynamic-quantization.md) and the reward signal in [R1](../03-post-training-and-r1/05-training-pipeline.md).
+   Trace numerical error in [FP8 training](../02-architecture/06-v3-fp8-dynamic-quantization.md) and the reward signal in [DeepSeek-R1](../03-post-training-and-r1/05-training-pipeline.md).
 4. **[Long contexts](../05-sparse-attention/02-dsa-sparse-attention.md)**
-   See how a [lightweight indexer](../05-sparse-attention/04-lightning-indexer.md) selects positions and how [V4 stores compressed history](../06-inference-systems/05-v4-kv-layout.md).
+   See how a [lightweight indexer](../05-sparse-attention/04-lightning-indexer.md) selects positions and how [DeepSeek-V4 stores compressed history](../06-inference-systems/05-v4-kv-layout.md).
 5. **[Generation and agents](../06-inference-systems/04-dspark-speculative-decoding.md)**
    Check a block of draft tokens, then trace a tool call through [DeepSeek Harness](../10-agent-runtime/01-ds-harness.md).
 6. **[Conditional memory](../07-engram/02-engram-series-overview.md)**
    Find out when a token sequence can identify a memory row before the GPU needs it.
-
-## Find a model
-
-[V1](../04-model-generations/00-v1.md) · [V2](../04-model-generations/00-v2.md) · [V3](../02-architecture/01-v3.md) · [R1](../03-post-training-and-r1/02-r1.md) · [V3.1](../04-model-generations/01-v3-1.md) · [V3.2](../04-model-generations/02-v3-2.md) · [V4](../04-model-generations/03-v4.md) · [V4.1-Flash](../04-model-generations/03b-v4-1-flash.md)
 
 ## Further reading
 

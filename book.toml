@@ -16,7 +16,7 @@ preferred-dark-theme = "navy"
 git-repository-url = "https://github.com/fooSynaptic/deepseek-mechanism-atlas"
 site-url = "/deepseek-mechanism-atlas/"
 additional-css = ["theme/mdbook.css"]
-additional-js = ["theme/katex-render.js", "theme/reader.js"]
+additional-js = ["theme/katex-render.js", "theme/reader.js", "theme/isoflop.js"]
 
 [output.html.search]
 enable = true

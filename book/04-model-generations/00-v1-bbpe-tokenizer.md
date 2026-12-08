@@ -10,7 +10,7 @@ The V1 tokenizer has **100,015 valid IDs** and the model allocates **102,400 emb
 
 Start with byte symbols. Count adjacent pairs inside the pre-tokenized pieces, merge a frequent pair into a new symbol and count again. Each merge changes which pairs can occur next. The ordered list of merges is part of the trained tokenizer.
 
-![BBPE process example](figures/v1/bbpe/bbpe-process-example.svg)
+![Two illustrative merges combine the six bytes of banban into two tokens.](figures/v1/bbpe/bbpe-process-example.svg)
 
 A common word can become one token. An unfamiliar string can always fall back to its UTF-8 bytes, so a new name need not become an unknown symbol. A single multibyte character can span tokens. To display streamed output, buffer incomplete byte sequences until they form valid text.
 

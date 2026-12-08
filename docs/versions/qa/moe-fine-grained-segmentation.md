@@ -10,7 +10,7 @@ K \times d_{\mathrm{ffn}}
 mK \times \frac{d_{\mathrm{ffn}}}{m}
 $$
 
-![MoE fine grained segmentation](../../figures/v2/moe-fine-grained-segmentation.png)
+![Splitting an expert into narrower units](../../figures/v2/moe-fine-grained-segmentation.png)
 
 The router can now combine pieces of different specializations. Once it has chosen the set, the layer computes a weighted sum of the selected transformations.
 
@@ -29,7 +29,7 @@ $$
 \frac{\binom{mN}{mK}}{\binom{N}{K}} = \frac{(mN)!\,K!\,(N-K)!}{(mK)!\,(mN-mK)!\,N!}
 $$
 
-![MoE fine grained combinatorics](../../figures/v2/moe-fine-grained-combinatorics.png)
+![How segmentation changes the number of routes](../../figures/v2/moe-fine-grained-combinatorics.png)
 
 There are 120 unordered pairs among 16 experts. There are 4,426,165,368 unordered groups of eight among 64. That is about 37 million times as many possible sets at roughly equal active width.
 

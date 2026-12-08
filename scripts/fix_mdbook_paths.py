@@ -109,6 +109,10 @@ def patch_html(path: Path) -> None:
             return m[0]
         if not val.startswith(SKIP_PREFIXES):
             val = re.sub(r"(^|/)README\.html(?=#|$)", r"\1index.html", val)
+        if attr == "src" and val.endswith(".svg") and not val.startswith(SKIP_PREFIXES):
+            detail = "details/" + PurePosixPath(val).name
+            if (OUT / detail).is_file():
+                return f'{m[0]} data-detail="{site_href(detail)}"'
         if is_static_asset(val):
             return m.group(0)
         new = resolve_relative(val, page_dir)
@@ -116,6 +120,8 @@ def patch_html(path: Path) -> None:
 
     text = path.read_text(encoding="utf-8")
     text = ATTR_RE.sub(repl, text)
+    if path.name == "02-guide.html":
+        text = text.replace('<h2 id="deepseek-model-family">', '<h2 id="deepseek-model-family"><span id="find-a-model"></span>')
     text = PATH_TO_ROOT_RE.sub(f'var path_to_root = "{SITE_URL}";', text)
     text = patch_mathjax(text)
     path.write_text(text, encoding="utf-8")
@@ -162,6 +168,7 @@ def write_redirect_index() -> None:
     guide = OUT / "00-introduction/02-guide.html"
     first = guide.read_text(encoding="utf-8")
     first = first.replace('src="../', 'src="').replace('href="../', 'href="')
+    first = first.replace('src="figures/', 'src="00-introduction/figures/')
     (OUT / "index.html").write_text(first, encoding="utf-8")
 
 
@@ -203,6 +210,10 @@ def patch_searchindex() -> None:
 def main() -> None:
     if not OUT.is_dir():
         raise SystemExit(f"missing {OUT.relative_to(REPO)} — run mdbook build first")
+    from svg.reader_figures import render
+    from svg.isoflop import reader_views
+    render(OUT)
+    reader_views(OUT)
     n = 0
     for html in OUT.rglob("*.html"):
         if html.parent == OUT and html.name == "index.html":

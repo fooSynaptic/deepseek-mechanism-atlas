@@ -81,6 +81,7 @@ CHAPTER_MAP: dict[str, str] = {
 }
 
 ASSET_MAP: dict[str, str] = {
+    "experiments/v1-isoflop/isoflop.svg": "00-introduction/figures/isoflop.svg",
     "docs/figures/overview/advantage.svg": "01-overview/figures/advantage.svg",
     "docs/figures/overview/dsa-selection.svg": "01-overview/figures/dsa-selection.svg",
     "docs/figures/overview/expert-routing.svg": "01-overview/figures/expert-routing.svg",

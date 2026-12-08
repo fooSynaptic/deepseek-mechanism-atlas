@@ -75,7 +75,15 @@
   original.target = '_blank';
   original.rel = 'noopener';
   bar.append(original);
+  const detail = make('a', '', 'Detailed view');
+  detail.target = '_blank';
+  detail.rel = 'noopener';
+  bar.append(detail);
   const close = control('Close', 'Close figure', () => popup.close());
+  // Keep arrow keys local to this control when mdBook listens for page turns.
+  popup.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') event.stopPropagation();
+  });
   popup.append(bar, surface);
   popup.onclick = event => { if (event.target === popup) popup.close(); };
   document.body.append(popup);
@@ -86,10 +94,25 @@
     trigger.setAttribute('aria-label', 'Enlarge figure — ' + img.alt);
     trigger.setAttribute('aria-haspopup', 'dialog');
     img.replaceWith(trigger);
+    if (img.src.endsWith('.png')) {
+      const file = img.src.split('/').pop();
+      const ref = file.match(/(?:^|-)(fig|table)-?(\d+[a-z]*)/i);
+      const source = ref ? (ref[1] === 'fig' ? 'Figure ' : 'Table ') + ref[2] : 'Illustration';
+      const title = /^\d+$/.test(img.alt)
+        ? [...main.querySelectorAll('h1, h2, h3')].filter(h => h.compareDocumentPosition(img) & 4).pop()?.textContent
+        : img.alt;
+      trigger.classList.add('paper-figure');
+      trigger.append(make('span', 'source-type', 'Paper  /  ' + source),
+                     make('span', 'plot-title', title || source));
+      trigger.setAttribute('aria-label', 'Enlarge ' + source + ' — ' + title);
+    }
     trigger.append(img);
     trigger.onclick = () => {
       image.src = original.href = img.src;
       image.alt = img.alt;
+      detail.hidden = !img.dataset.detail;
+      if (img.dataset.detail) detail.href = img.dataset.detail;
+      else detail.removeAttribute('href');
       zoom(1);
       popup.showModal();
       surface.scrollTo(0, 0);

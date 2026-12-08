@@ -8,7 +8,7 @@ $$
 s_{i,t} = \mathrm{Softmax}_i(u_t^\top e_i), \quad e_i = \text{centroid of routed expert } i \text{}
 $$
 
-![MoE routing centroid eq](../../figures/v2/moe-routing-centroid-eq.png)
+![Computing a token’s affinity for an expert](../../figures/v2/moe-routing-centroid-eq.png)
 
 $$
 u_t^\top e_i = (E u_t)_i
