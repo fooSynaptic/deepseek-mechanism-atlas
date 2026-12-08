@@ -6,7 +6,9 @@ Consider four agents trying to fix the same bug. A finishes in 4,000 tokens. B s
 
 A binary test gives rewards of 1, 1, 0 and 0. Subtracting the group mean gives +0.5 to A and B and −0.5 to C and D. Standardizing these values rescales them but leaves both successful trajectories tied. The terminal reward says nothing about which detours helped.
 
-![GRPO vs PPO](../figures/rl/grpo-vs-ppo.svg)
+Group Relative Policy Optimization (GRPO) uses the group’s rewards to estimate the baseline. Proximal Policy Optimization (PPO) typically learns a value function for that purpose.
+
+![How GRPO and PPO estimate the baseline](../figures/rl/grpo-vs-ppo.svg)
 
 ## Three assumptions to check
 

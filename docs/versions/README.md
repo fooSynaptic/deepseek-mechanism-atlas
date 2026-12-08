@@ -10,7 +10,8 @@
 
 - **Training** · [FP8](v3-fp8-dynamic-quantization.md) · [Muon](muon-optimizer.md) · [Verifiable rewards](rlvr.md)
 - **Routing** · [DeepSeekMoE](deepseek-moe.md) · [Load balancing](aux-loss-free-moe-routing.md) · [Hash routing](hash-moe-fp4.md)
-- **Attention** · [MLA](mla-latent-attention.md) · [DSA](dsa-sparse-attention.md) · [CSA and HCA](csa-hca-mixed-attention.md)
-- **Serving** · [KV layout](v4-kv-layout.md) · [Offload](ess-latent-cache-offload.md) · [DSpark](dspark-speculative-decoding.md) · [Harness](ds-harness.md)
+- **Attention** · [Multi-Head Latent Attention (MLA)](mla-latent-attention.md) · [DeepSeek Sparse Attention (DSA)](dsa-sparse-attention.md)
+- **Compressed attention** · [Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA)](csa-hca-mixed-attention.md)
+- **Serving** · [Key–value (KV) layout](v4-kv-layout.md) · [Offload](ess-latent-cache-offload.md) · [DSpark](dspark-speculative-decoding.md) · [Harness](ds-harness.md)
 
 Each model chapter links to worked examples of its key mechanisms.

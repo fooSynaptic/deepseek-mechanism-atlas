@@ -4,6 +4,8 @@
 
 Two requests share a million-token prefix and then ask different questions. A prefix hit can reuse completed compression blocks. The difficult part is recovering the exact sliding-window state at the point of divergence.
 
+DeepSeek-V4 uses two block sizes. Compressed Sparse Attention (CSA) stores one entry per four tokens. Heavily Compressed Attention (HCA) stores one per 128 tokens.
+
 ![Compressed and local KV records in DeepSeek-V4](../01-overview/figures/v4/v4-hetero-kv.svg)
 
 ## What belongs on disk?
@@ -14,7 +16,7 @@ Exact local state can cost roughly eight times as much as the compressed represe
 
 ## Three policies for the local window
 
-**Full** saves all required SWA state. A hit can resume immediately. This is straightforward to implement but has the largest storage and transfer footprint.
+**Full** saves all required sliding-window attention state. A hit can resume immediately. This is straightforward to implement but has the largest storage and transfer footprint.
 
 **Periodic checkpointing** stores a snapshot every $K$ tokens. On a hit, load the latest eligible snapshot and replay the gap. Increasing $K$ reduces writes and increases recovery work.
 

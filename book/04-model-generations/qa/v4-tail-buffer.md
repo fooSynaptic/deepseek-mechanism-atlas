@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../../00-introduction/02-guide.md)
 
-At a sequence length of 131, the last three tokens have not filled the next four-token CSA block. They also form the beginning of the next 128-token HCA block. The engine must keep their uncompressed information until each compressor can emit its next entry.
+Consider a request with 131 tokens. Compressed Sparse Attention (CSA) has finished 32 four-token blocks. Heavily Compressed Attention (HCA) has finished one 128-token block. The last three tokens start a new block in each layer. The engine keeps them in a tail buffer until each block is complete.
 
 ![Compressed and local KV records in DeepSeek-V4](../../01-overview/figures/v4/v4-hetero-kv.svg)
 

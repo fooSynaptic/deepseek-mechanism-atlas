@@ -8,15 +8,15 @@ A coding agent has just read a long test log. To suggest the next edit, the mode
 
 ## What fits in a context window?
 
-The model sees token IDs. [Byte-level BPE](../04-model-generations/00-v1-bbpe-tokenizer.md) starts from bytes and merges common sequences. A path that appears in hundreds of stack frames might use several tokens each time. The tokenizer therefore affects both the length of the prompt and how much state the server has to keep.
+The model sees token IDs. [Byte-pair encoding (BPE)](../04-model-generations/00-v1-bbpe-tokenizer.md) starts from bytes and merges common sequences. A path that appears in hundreds of stack frames might use several tokens each time. The tokenizer therefore affects both the length of the prompt and how much state the server has to keep.
 
-The original [DeepSeek LLM](../04-model-generations/00-v1.md) used dense transformer blocks. Its 7B and 67B models provide a useful baseline. In a dense feed-forward layer, every token uses the same weights. Standard multi-head attention keeps a key and value for every head at every position. The 67B model already saved space by sharing eight KV heads across groups of queries.
+The original [DeepSeek LLM](../04-model-generations/00-v1.md) used dense transformer blocks. Its 7B and 67B models provide a useful baseline. In a dense feed-forward layer, every token uses the same weights. Standard multi-head attention keeps a key and value for every head at every position. The 67B model already saved space by sharing eight key–value (KV) heads across groups of queries.
 
 ## What does attention keep?
 
 At each decode step, attention reads earlier positions. Caching their keys and values avoids running the whole prefix again. The cache still grows with the number of tokens, the number of layers and the number of concurrent requests.
 
-[DeepSeek-V2](../04-model-generations/00-v2.md) changed the size of a cache entry. Its [multi-head latent attention](../02-architecture/02-mla-latent-attention.md) stores a joint latent vector with 512 components and a positional key with 64. The total is **576 scalars per position per layer**. The current query is computed afresh.
+[DeepSeek-V2](../04-model-generations/00-v2.md) changed the size of a cache entry. Its [Multi-Head Latent Attention (MLA)](../02-architecture/02-mla-latent-attention.md) stores a joint latent vector with 512 components and a positional key with 64. The total is **576 scalars per position per layer**. The current query is computed afresh.
 
 ![The joint latent and rotary key persist between steps. The query is used only at the current step.](figures/mla-cache.svg)
 
@@ -28,7 +28,7 @@ In [DeepSeek-V3.2](../04-model-generations/02-v3-2.md), the [Lightning Indexer](
 
 ![The indexer scores compact keys, selects addresses and gathers the corresponding payloads for attention.](figures/dsa-selection.svg)
 
-[DeepSeek-V4](../04-model-generations/03-v4.md) combines an exact local window with compressed history. [CSA and HCA](../04-model-generations/05-csa-hca-mixed-attention.md) summarize different amounts of history per entry. A reference to a nearby variable can use the local window, while a distant definition may have to survive compression and selection.
+[DeepSeek-V4](../04-model-generations/03-v4.md) keeps recent tokens in an exact local window. For older context, it uses [two kinds of compressed attention](../04-model-generations/05-csa-hca-mixed-attention.md). Compressed Sparse Attention (CSA) groups four tokens into one entry and selects the entries most relevant to the query. Heavily Compressed Attention (HCA) groups 128 tokens into one entry and reads every compressed entry.
 
 ![A 128-token span gives 32 four-token records in a CSA layer or one 128-token record in an HCA layer.](figures/kv-groups.svg)
 
@@ -36,7 +36,7 @@ In [DeepSeek-V4.1-Flash](../04-model-generations/03b-v4-1-flash.md), the causal 
 
 ## Which weights process the result?
 
-Attention mixes information across positions. The feed-forward sublayer transforms the result at each position. With [DeepSeekMoE](../02-architecture/05-deepseek-moe.md), a shared path handles common features and the router selects a subset of specialists for the current token.
+Attention mixes information across positions. The feed-forward sublayer transforms the result at each position. [DeepSeekMoE](../02-architecture/05-deepseek-moe.md) uses a mixture of experts (MoE). Shared experts handle common features, and the router selects specialists for the current token.
 
 ![DeepSeek-V2 selects six routed experts from 160. DeepSeek-V3 selects eight from 256. Shared experts run separately.](figures/expert-routing.svg)
 
@@ -50,7 +50,9 @@ A predictable boilerplate edit can yield a long accepted prefix. A surprising id
 
 ## What changed during training?
 
-Two models can run the same operations and produce very different answers. [DeepSeek-R1](../03-post-training-and-r1/02-r1.md) starts from DeepSeek-V3-Base. Its [training pipeline](../03-post-training-and-r1/05-training-pipeline.md) uses verified solutions, supervised examples and broader alignment signals. [GRPO](../03-post-training-and-r1/01-rlvr.md) compares completions for the same prompt to estimate which behaviors deserve more weight.
+Two models can run the same operations and produce very different answers. [DeepSeek-R1](../03-post-training-and-r1/02-r1.md) starts from DeepSeek-V3-Base. Its [training pipeline](../03-post-training-and-r1/05-training-pipeline.md) uses verified solutions, supervised examples and broader alignment signals.
+
+[Group Relative Policy Optimization (GRPO)](../03-post-training-and-r1/01-rlvr.md) compares completions for the same prompt against the group’s mean reward. In Proximal Policy Optimization (PPO), a learned value function typically provides the baseline.
 
 ![PPO uses a learned value estimate. GRPO compares sampled solutions for one problem.](figures/advantage.svg)
 

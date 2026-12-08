@@ -2,8 +2,8 @@
 
 > [← Atlas contents](../../README.md)
 
-An indexer key is a compact vector used to score a candidate block. A main KV entry is the payload used to compute attention. A top-k index is an address into that payload. The three objects have different widths and lifetimes.
+An indexer key is a compact vector used to score a candidate block. A main key–value (KV) entry is the payload used to compute attention. A top-k index is an address into that payload. The three objects have different widths and lifetimes.
 
-For CSA, a query first compares against candidate keys. The selector returns block indices. Core attention then fetches the corresponding compressed entries and combines the global result with local information. Offloading an inactive payload does not remove its key from the search problem.
+In Compressed Sparse Attention (CSA), the indexer scores candidate keys against the query. The selector returns block indices. Core attention then fetches the corresponding compressed entries and combines the global result with local information. Offloading an inactive payload does not remove its key from the search problem.
 
-This also explains the Full, Reindex and Reuse modes in CSA2. A layer can borrow the underlying payload and still issue a new indexer query. Borrowing the resulting indices as well eliminates that ranking pass. The main attention query still belongs to the current layer.
+DeepSeek-V4.1-Flash extends CSA with three ways to handle cached state in CSA2 (Full, Reindex and Reuse). A layer can borrow the underlying payload and still issue a new indexer query. Borrowing the resulting indices as well eliminates that ranking pass. The main attention query still belongs to the current layer.

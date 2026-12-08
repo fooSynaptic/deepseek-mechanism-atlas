@@ -4,9 +4,11 @@
 
 A verifier turns a completed response into a training signal. In mathematics it can compare normalized answers. For code it can execute tests in an isolated environment. A formatting check can enforce an expected response structure, though it cannot establish correctness.
 
+DeepSeek-R1 uses Group Relative Policy Optimization (GRPO) to turn these scores into policy updates. Where Proximal Policy Optimization (PPO) typically learns a value function, GRPO estimates a baseline from responses to the same prompt.
+
 ## How GRPO uses the signal
 
-Sample a group of completions for one prompt, score them and compare each reward with the group baseline. GRPO uses those relative advantages to update the policy without a separate learned value network. If every completion has the same score, the outcome supplies no within-group ranking.
+Sample a group of completions for one prompt, score them and compare each reward with the group baseline. If every completion has the same score, the outcome supplies no within-group ranking.
 
 ![GRPO vs PPO](figures/grpo-vs-ppo.svg)
 

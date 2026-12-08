@@ -10,7 +10,7 @@ A local window keeps recent keys and values at token resolution. In the 128-toke
 
 The main query scores the exact local records and the relevant compressed history. The indexer has a different query and key space because it only has to rank candidates cheaply. A high indexer score admits a record for consideration. The main score determines its contribution.
 
-The DeepSeek-V3.2 selector works on token positions. The DeepSeek-V4 CSA selector works on compressed blocks. HCA reads a shorter dense sequence. None of those mechanisms alone guarantees exact access to the recent suffix.
+DeepSeek-V3.2 selects individual token positions. In DeepSeek-V4, Compressed Sparse Attention (CSA) selects four-token blocks, and Heavily Compressed Attention (HCA) reads all 128-token blocks. The local window gives the query direct access to recent tokens in either case.
 
 ## A prefix hit
 

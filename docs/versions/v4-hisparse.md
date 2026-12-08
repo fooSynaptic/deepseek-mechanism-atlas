@@ -2,17 +2,17 @@
 
 > [← Atlas contents](../README.md)
 
-At a 4:1 compression ratio, a million-token context still leaves a quarter of a million CSA entries. Each decode step uses a much smaller selected set. HiSparse exploits the gap between what the model may need eventually and what it needs now.
+Compressed Sparse Attention (CSA) turns a million tokens into 250,000 entries. A query reads only a small subset, so HiSparse can keep inactive entries in host memory. Heavily Compressed Attention (HCA) reads its much shorter sequence in full.
 
 ![Compressed and local KV records in DeepSeek-V4](../figures/v4/v4-hetero-kv.svg)
 
 ## A decode step
 
 1. Score the candidate blocks using the indexer. Keep the information needed for this scan readily available.
-2. Resolve each selected C4 record against the accelerator's active pool. A hit can be used directly. A miss requires a transfer from host storage.
+2. Resolve each selected CSA record against the accelerator's active pool. A hit can be used directly. A miss requires a transfer from host storage.
 3. Gather complete payloads for attention. Keep useful entries for the next step and make room for incoming ones.
 
-Only inactive compressed records are candidates for this path. HCA already reads a short compressed sequence densely. Sliding-window records and incomplete tails have their own update rules.
+Only inactive compressed records are candidates for this path. Sliding-window records and incomplete tails have their own update rules.
 
 ## Interpreting the capacity gain
 

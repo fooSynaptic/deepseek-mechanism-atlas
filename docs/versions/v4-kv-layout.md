@@ -2,13 +2,15 @@
 
 > [← Atlas contents](../README.md)
 
-Follow one request through the allocator. Every new token advances an exact sliding window and one or more incomplete blocks. Only some steps finish a compressed block. Giving those two kinds of state the same lifetime would make prefix sharing unnecessarily expensive.
+Follow one request through the key–value (KV) cache allocator. Every new token advances an exact sliding window and one or more incomplete blocks. Only some steps finish a compressed block. Giving those two kinds of state the same lifetime would make prefix sharing unnecessarily expensive.
+
+Over a span of 128 tokens, a Compressed Sparse Attention (CSA) layer writes 32 entries. A Heavily Compressed Attention (HCA) layer writes just one.
 
 ![Compressed and local KV records in DeepSeek-V4](../figures/v4/v4-hetero-kv.svg)
 
 ## Classical KV cache
 
-The classical pool holds completed CSA and HCA entries. A 128-token span corresponds to 32 four-token records and one 128-token record in their respective layers. Aligning the allocation boundary to the least common multiple makes ownership and reference counting consistent across layers.
+The classical pool holds completed CSA and HCA entries. Aligning the allocation boundary to the least common multiple makes ownership and reference counting consistent across layers.
 
 The indexer also needs a compact representation for selecting CSA positions. The selection keys and the payload read by core attention have different access patterns. The allocator must account for both when estimating resident memory.
 

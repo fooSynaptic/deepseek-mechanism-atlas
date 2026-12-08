@@ -6,7 +6,9 @@ A long agent session can read thousands of tokens of tool output to write a shor
 
 DeepSeek-V4.1-Flash changes all three. Its multimodal backbone has 552B parameters and incorporates 196B of conditional memory. The reported active parameter counts are about **8B per input token** and **16B per generated token**. DeepSeek-V4-Flash used 13B active parameters out of 284B. Both models target contexts up to one million tokens.
 
-![CSA vs CSA2](figures/csa-vs-csa2.svg)
+In DeepSeek-V4, each Compressed Sparse Attention (CSA) layer builds its own global cache. DeepSeek-V4.1-Flash extends that design with CSA2, which lets layers share cached entries and reuse a previous selection.
+
+![How CSA and CSA2 differ in the work each layer repeats](figures/csa-vs-csa2.svg)
 
 ## Why the encoder can prepare decoder keys
 

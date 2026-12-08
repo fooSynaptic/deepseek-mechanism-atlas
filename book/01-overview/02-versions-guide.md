@@ -10,7 +10,8 @@
 
 - **Training** · [FP8](../02-architecture/06-v3-fp8-dynamic-quantization.md) · [Muon](../04-model-generations/07-muon-optimizer.md) · [Verifiable rewards](../03-post-training-and-r1/01-rlvr.md)
 - **Routing** · [DeepSeekMoE](../02-architecture/05-deepseek-moe.md) · [Load balancing](../02-architecture/03-aux-loss-free-moe-routing.md) · [Hash routing](../04-model-generations/06-hash-moe-fp4.md)
-- **Attention** · [MLA](../02-architecture/02-mla-latent-attention.md) · [DSA](../05-sparse-attention/02-dsa-sparse-attention.md) · [CSA and HCA](../04-model-generations/05-csa-hca-mixed-attention.md)
-- **Serving** · [KV layout](../06-inference-systems/05-v4-kv-layout.md) · [Offload](../06-inference-systems/01-ess-latent-cache-offload.md) · [DSpark](../06-inference-systems/04-dspark-speculative-decoding.md) · [Harness](../10-agent-runtime/01-ds-harness.md)
+- **Attention** · [Multi-Head Latent Attention (MLA)](../02-architecture/02-mla-latent-attention.md) · [DeepSeek Sparse Attention (DSA)](../05-sparse-attention/02-dsa-sparse-attention.md)
+- **Compressed attention** · [Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA)](../04-model-generations/05-csa-hca-mixed-attention.md)
+- **Serving** · [Key–value (KV) layout](../06-inference-systems/05-v4-kv-layout.md) · [Offload](../06-inference-systems/01-ess-latent-cache-offload.md) · [DSpark](../06-inference-systems/04-dspark-speculative-decoding.md) · [Harness](../10-agent-runtime/01-ds-harness.md)
 
 Each model chapter links to worked examples of its key mechanisms.
