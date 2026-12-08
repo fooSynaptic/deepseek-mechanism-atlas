@@ -2,9 +2,9 @@
 
 > [← Atlas contents](../00-introduction/02-guide.md)
 
-Consider four agents trying to fix the same bug. A finishes in 4,000 tokens. B succeeds after 200,000 tokens, repeated tool calls and context compaction. C and D explore similarly long paths and fail.
+Four agents try to fix the same bug. Agent A gets it right in 4,000 tokens. Agent B also passes, but only after 200,000 tokens, repeated tool calls and a round of context compaction. Agents C and D take just as long and fail. Which attempt would you want the model to repeat?
 
-A binary test gives rewards of 1, 1, 0 and 0. Subtracting the group mean gives +0.5 to A and B and −0.5 to C and D. Standardizing these values rescales them but leaves both successful trajectories tied. The terminal reward says nothing about which detours helped.
+If all you record is whether the tests passed, the rewards are 1, 1, 0 and 0. Subtract the group mean and A and B both get +0.5, while C and D get −0.5. Standardizing the rewards changes the scale but leaves the tie intact. The scores hide the fact that B used 50 times as many tokens as A.
 
 Group Relative Policy Optimization (GRPO) uses the group’s rewards to estimate the baseline. Proximal Policy Optimization (PPO) typically learns a value function for that purpose.
 
@@ -18,7 +18,7 @@ Group Relative Policy Optimization (GRPO) uses the group’s rewards to estimate
 
 ## What to measure
 
-Log verified success, tokens, tool calls, wall time and context resets per trajectory. Compare methods at a fixed rollout budget as well as a fixed number of prompts. A few long jobs can occupy the workers needed to sample more independent problems.
+The difference between A and B matters when you have a fixed amount of time to collect attempts. While one worker is busy with B, it could have tried several other problems. Alongside verified success, log tokens, tool calls, elapsed time and context resets for each attempt. Compare methods once with the same number of prompts and again with the same rollout budget.
 
 Intermediate checks can reward a reproducible test or a valid patch. Validate each check against the final task. Otherwise a policy can learn to collect intermediate rewards without solving the problem.
 

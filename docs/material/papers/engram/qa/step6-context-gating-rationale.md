@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../../../../README.md)
 
-The first five steps depend on a short suffix. The same suffix can occur in unrelated passages, and two suffixes can share a hash bucket. The lookup alone cannot resolve either ambiguity.
+Suppose two passages end with “the bank”. One might be about a river and the other about a loan. The first five steps only see a short suffix, so they can return the same row for both passages. Even different suffixes sometimes land in the same hash bucket.
 
 $$
 e_t = \Big\Vert_{n,k} E_{n,k}[\varphi_{n,k}(g_{t,n})]

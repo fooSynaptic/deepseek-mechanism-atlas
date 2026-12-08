@@ -21,11 +21,11 @@ s_{i,t}, & s_{i,t} \in \mathrm{TopK}\big(\{s_{j,t}\}_{j=1}^{N_r},\, K_r\big) \\
 \end{cases}, \quad s_{i,t} = \mathrm{Softmax}_i(u_t^\top e_i)
 $$
 
-Only the winning routed experts perform their feed-forward work. The shared experts always run. This gives them an incentive to absorb common structure instead of asking several specialized experts to learn the same transformation.
+The shared experts see every token, so they can learn transformations that many specialists would otherwise have to learn separately. Among the routed experts, only those the router picks actually run.
 
 ## An example across releases
 
-DeepSeek-V2 uses 160 routed experts and two shared experts per MoE layer. Each token activates six routed experts. DeepSeek-V3 increases the pool to 256, activates eight and retains a shared expert. It also changes the router's affinity and balancing rules. The selected set and the weights applied to the selected outputs deserve separate inspection.
+In DeepSeek-V2, each token goes through two shared experts and six of the 160 routed experts per mixture-of-experts (MoE) layer. DeepSeek-V3 changes the split to one shared expert and eight of 256 routed experts. It also changes how the router balances load, so it’s worth checking both which experts win and how much weight each winner receives.
 
 ## Where the tokens travel
 

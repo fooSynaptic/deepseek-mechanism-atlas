@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../00-introduction/02-guide.md)
 
-The original ESS figures separate three claims that often get bundled together. Offload increases capacity. A specialized copy path improves effective bandwidth for scattered records. Overlap determines how much of that transfer remains visible to decoding.
+You can fit more requests on a GPU by moving part of the cache to the host. But when a request needs one of those records back, does the user have to wait? Read the ESS figures in that order. First check how much fits, then how fast scattered records move, and finally how much of the transfer the GPU can hide behind other work.
 
 ## Where memory limits the batch
 
@@ -16,7 +16,7 @@ At 32K context, the reference GPU-resident configuration fits a batch of 52. Dis
 
 ## Counting misses
 
-The CPU Total Memory Pool retains the full history. The GPU Sparse Memory Pool holds a hot subset. The sparse memory ratio expresses the size of that subset relative to full storage. A ratio of 0.2 does not imply an 80% miss rate. Reuse between neighboring decoding steps determines how much traffic reaches the link.
+A sparse memory ratio of 0.2 means the GPU pool has room for one fifth of the history held in the CPU pool. It’s tempting to predict an 80% miss rate from that number. But if the next query asks for exactly the records the previous one just used, they may all be on the GPU already.
 
 ![4](figures/paper/fig-4.png)
 
@@ -32,7 +32,7 @@ Conventional asynchronous copies perform poorly on this access pattern. FlashTra
 
 ![7](figures/paper/fig-7.png)
 
-The paper compares DA and DBA overlap schedules. A layer with relatively few misses may hide its copies behind a short compute interval. A miss-heavy layer needs a larger window. The layer-wise strategy chooses accordingly.
+The paper compares two ways to overlap transfers with computation, DA and DBA. A short stretch of computation may cover all the copies in a layer with few misses. When hundreds of rows are missing, the same schedule can leave the GPU waiting. That’s why the implementation chooses a schedule separately for each layer.
 
 ![8](figures/paper/fig-8.png)
 
@@ -46,7 +46,9 @@ The sensitivity plots use MTP set to two in the relevant sweep. A small pool is 
 
 ![2](figures/paper/table-2.png)
 
-At 32K, aggregate throughput rises from 9,647.71 at batch 52 to 16,347.88 at batch 160 and a 0.21 ratio, a gain of about 69.4%. The intermediate results at batches 64, 96 and 128 are 10,693.31, 13,155.98 and 15,620.14. The per-stream rate falls from 23.19 to 12.77. A latency target can therefore rule out the maximum-throughput point.
+At 32K, which batch size would you serve? Increasing the batch from 52 to 160 with a final pool ratio of 0.21 lifts aggregate throughput from 9,647.71 to 16,347.88, about 69.4%. Over the same comparison, the per-stream rate **falls from 23.19 to 12.77**.
+
+If that’s too slow for your users, look at the points in between. Batches of 64, 96 and 128 deliver aggregate rates of 10,693.31, 13,155.98 and 15,620.14 respectively. The fastest configuration for the server may miss your latency target.
 
 At 128K, the baseline fits only 13 requests. Batch 40 yields 6,925.06, and batch 54 at a 0.1 ratio reaches 8,169.60 against the baseline's 3,669.19, roughly a 123% increase. The experiment uses DeepSeek-V3.2-Exp and FlashMLA. Preserve the batch, context and acceptance settings when reproducing it.
 

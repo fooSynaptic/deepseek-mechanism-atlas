@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../00-introduction/02-guide.md)
 
-DeepSeek-V4 changes two different parts of a routed layer. A deterministic lookup selects experts in early layers. Lower-precision storage reduces the cost of accessing routed expert weights. Either change can be examined independently.
+To follow a token through a DeepSeek-V4 expert layer, ask which experts it visits and how many bytes the GPU has to read for each one. In early layers, a deterministic lookup answers the first question. Storing routed weights at lower precision changes the answer to the second.
 
 ![Hash MoE routing](figures/v4/hash-moe-routing.svg)
 

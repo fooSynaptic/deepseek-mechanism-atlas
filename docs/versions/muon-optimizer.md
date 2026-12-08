@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../README.md)
 
-Muon acts on a gradient matrix as a matrix. Momentum supplies a direction and an approximate polar decomposition reshapes its singular values. This is why the optimizer needs access to a complete matrix even when training normally shards optimizer state by element.
+Why does Muon need the whole gradient matrix when an optimizer can usually update a shard at a time? Muon first builds a direction from momentum, then uses an approximate polar decomposition to reshape its singular values. That second step mixes information across the matrix.
 
 ![Muon optimizer](../figures/v4/muon-optimizer.svg)
 
@@ -28,7 +28,7 @@ Normalize the input before iterating and use the orientation that forms the smal
 
 ## Sharding constraint
 
-Elementwise updates can operate on arbitrary fragments. The matrix products above cannot. Assign complete matrices to ranks, arrange them into balanced buckets and pad buckets for reduce-scatter. The implementation described in the report keeps padding below 10%. Include both redistribution and padding when comparing the optimizer's wall time with AdamW.
+To run those products across devices, give each rank complete matrices, group them into balanced buckets and add enough padding for reduce-scatter. The report describes an implementation with less than 10% padding. When you time Muon against AdamW, include both the work of moving the matrices into place and the cost of that padding.
 
 ## Sources
 

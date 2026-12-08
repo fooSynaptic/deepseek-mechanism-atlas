@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../README.md)
 
-A long prompt makes even a small per-position cost expensive. Follow one query through four diagrams to see where the savings come from.
+Imagine looking for one error in a million-token log. Even a cheap operation adds up if you repeat it at every position. Follow a single query through these four diagrams to see which work you can skip.
 
 ## 1. Rank the history
 
@@ -12,13 +12,13 @@ The Lightning Indexer turns a query and a cache of small keys into a list of pro
 
 ## 2. Read the selected values
 
-The main attention operation reads the selected KV entries, computes its own scores and combines the values. The indexer can change the candidate set without prescribing the final attention weights.
+The indexer decides which key–value (KV) entries make the shortlist. Main attention reads those entries and works out how much weight to give each one. The top-ranked candidate can still end up contributing very little.
 
 ![DSA pipeline](./diagrams/dsa-pipeline.svg)
 
 ## 3. Place the two caches
 
-A system can keep compact index keys near the GPU while fetching a much smaller set of latent vectors on demand. Transfer time and hit rate determine how much this saves.
+Because the index keys are small, you can keep them near the GPU and fetch larger latent vectors only when a query selects them. Whether that pays off depends on how often those vectors are already there and how long a miss takes.
 
 ![ESS dual cache](./diagrams/ess-dual-cache.svg)
 

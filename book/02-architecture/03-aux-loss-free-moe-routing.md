@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../00-introduction/02-guide.md)
 
-A busy expert makes its device finish late. Other devices wait at the next collective even if the batch uses little total compute. DeepSeek-V3 controls this imbalance by feeding measured load back into the next routing decision.
+If one expert gets most of the tokens, its device may still be working when every other device reaches the next collective. DeepSeek-V3 uses the counts from the last batch to steer traffic away from overloaded experts in the next one.
 
 ## Selection and weighting are separate
 
@@ -10,11 +10,11 @@ For token $t$, the router computes an affinity $s_{i,t}$ for each expert. Select
 
 ![Aux loss free bias update](figures/aux-loss-free-bias-update.svg)
 
-After a batch, count assignments. Subtract $\gamma$ from the bias of an overloaded expert and add it to an underused expert. The DeepSeek-V3 report specifies $\gamma=0.001$ for the first 14.3T pretraining tokens. A large step responds quickly to imbalance but can send traffic back and forth between experts.
+After each batch, the router subtracts $\gamma$ from the bias of an overloaded expert and adds it to the bias of an underused one. The DeepSeek-V3 report gives $\gamma=0.001$ for the first 14.3T pretraining tokens. Why keep the adjustment small? Too large a step can send the same traffic bouncing between experts.
 
 ## Why keep a sequence loss?
 
-Batch totals can look healthy while one long sequence sends almost every token to the same device. A small sequence-level term discourages this extreme. The distinction also explains the name *auxiliary-loss-free*. The primary batch controller updates a bias using counts. The training objective can still include a separate local safeguard.
+A batch can look balanced even when a single long sequence sends almost all its tokens to one device. DeepSeek-V3 keeps a small sequence-level loss to discourage that extreme. So why call the method *auxiliary-loss-free*? The name refers to the way it balances the batch. That part updates a bias directly from assignment counts, without adding a loss to the training objective.
 
 ## Reading the ablation
 

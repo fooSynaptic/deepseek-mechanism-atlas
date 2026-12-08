@@ -2,11 +2,11 @@
 
 > [← Atlas contents](../README.md)
 
-A DSA layer ranks earlier positions even when its neighbors select almost the same set. IndexCache, also called Index Share in these notes, reuses selected indices across layers. It is a serving and training technique for sparse attention. The informal name “V3.3” has no status as a model release.
+If two neighboring DeepSeek Sparse Attention (DSA) layers usually pick the same positions, how much do you gain by ranking them twice? IndexCache, also called Index Share here, lets layers reuse the selection during training and inference. You may see the informal label “V3.3” for this technique. It has no official release status.
 
 ## What a shared layer borrows
 
-A Full layer runs its own indexer. A Shared layer reads the latest Full layer's list. The shared layer still applies its own attention projections and computes its own weights. Only the selection is reused.
+In the diagram, a **Full** layer runs the indexer and saves its list. The next **Shared** layer takes that list but still applies its own attention projections, so it can give the same positions very different weights.
 
 Neighboring layers can show substantial overlap, sometimes 70–100% in the examples discussed here. Overlap varies by depth, input and selection budget. Keep fresh selections where reuse would discard important evidence.
 

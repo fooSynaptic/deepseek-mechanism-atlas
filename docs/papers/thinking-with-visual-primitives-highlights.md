@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../README.md)
 
-A phrase like “the second object on the left” can refer to several regions in a crowded scene. The paper lets the model emit a point or bounding box inside its reasoning trace. A later step can then refer to a precise location.
+If someone points to “the second object on the left” in a crowded image, you might still wonder which one they mean. In this paper the model can put a point or bounding box directly into its reasoning, so the next step can refer back to the same spot.
 
 ## Following an image into the cache
 

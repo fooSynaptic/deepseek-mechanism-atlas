@@ -2,19 +2,21 @@
 
 > [← Atlas contents](../00-introduction/02-guide.md)
 
-A decoder may stream most of its target weights through memory to emit a single token. If a cheaper predictor can propose several plausible continuations, the target can check them in one causal pass. The return on that work depends on the length of the accepted prefix.
+Running two models to generate a single answer sounds slower. At small batch sizes, the target model can spend much of each step reading its weights just to produce one token. If a cheaper model drafts several tokens ahead, the target can check them together while those weights are available. The payoff depends on how far into the draft the target gets before it disagrees.
 
 ## One round
 
-The draft distribution $q$ proposes $K$ tokens. For each position, the target distribution $p$ conditions on the prefix up to that position. Compare the proposals in order, stopping at the first rejection. Sample a correction from the residual distribution there. If all proposals survive, take a bonus target token. The rejection-sampling derivation explains why this preserves the target distribution.
+Let the draft model propose $K$ tokens from its distribution $q$. The target scores each position under $p$ using the prefix leading up to it. Although it can compute those scores together, the decoder has to check the proposals in order.
+
+Suppose the first two pass and the third fails. Keep the first two and sample a replacement for the third from the residual distribution. Everything after it assumed the rejected token was correct, so the decoder discards the rest. If all $K$ pass, the target gets to supply a bonus token. The rejection-sampling derivation shows why both paths preserve the target distribution.
 
 ![MTP speculative](figures/mtp-speculative.svg)
 
 ## What supplies the draft?
 
-An independent small model is the simplest baseline. GPT-2 small (124M) and XL (1.5B) share a vocabulary. In the atlas's separate vLLM example, a 0.6B draft paired with Qwen3-4B delivered about 2.4–2.9× under the measured settings. This is a local reference point, separate from the DeepSeek-V4 production measurements.
+The simplest way to try this is to pair two models that share a vocabulary, such as GPT-2 small (124M) and XL (1.5B). In the atlas’s local vLLM run, pairing a 0.6B draft with Qwen3-4B gave about 2.4–2.9× speedup. Keep that setup in mind when you get to the DeepSeek-V4 numbers below. Those measurements ask how much traffic a production service can handle.
 
-Native multi-token prediction trains auxiliary modules with the main model. Each depth combines the previous hidden representation with an intermediate token embedding. The output head can be shared. At training time the intermediate tokens come from the data. During drafting they come from earlier proposals.
+You can also train the draft modules alongside the main model. In multi-token prediction (MTP), each module combines the preceding hidden state with the embedding of the token in between. During training that token comes from the dataset. During drafting the previous module has to supply it. The modules can share the output head.
 
 $$
 \mathcal{L} = \mathcal{L}_{\mathrm{main}} + \lambda \sum_{k=1}^{D} \mathcal{L}_{\mathrm{MTP}}^{(k)}
@@ -34,27 +36,29 @@ Here $\tau_p$ is the cost of a target step, $\tau_q$ the cost of one serial draf
 
 ## Why a shallow sequential head helps
 
-An autoregressive draft can condition each proposal on the last one but has a long critical path. A parallel draft such as DFlash produces an entire block in one pass. The first prediction sees the correct prefix. Later predictions lack the tokens that were just proposed inside the same block. Simply deepening a parallel backbone cannot supply that missing dependency.
+To see the trade-off, try drafting a function call. If you generate tokens one at a time, each guess can use the function name you just picked. DFlash proposes the whole block in parallel. When the network guesses the arguments, it can’t see which function name it just proposed, no matter how many layers you give it.
 
 ![DSpark speculative](figures/dspark-speculative.svg)
 
-DSpark computes the expensive features in parallel. A light Markov or recurrent head then injects earlier proposals into later positions. This preserves a short sequential path while giving the suffix a chance to adjust to the actual draft.
+DSpark does the expensive feature computation in parallel, then lets a small Markov or recurrent head pass earlier guesses to later positions. In the function-call example, the head can adjust the arguments once it knows which name it proposed.
 
 ![DSpark semi ar draft](figures/dspark-semi-ar-draft.svg)
 
 ## Choose the verification length under load
 
-A high confidence at position six has little value if the first five positions rarely survive together. Estimate conditional acceptance, calibrate it on held-out samples and accumulate the prefix survival probabilities. Compare the expected accepted length with the hardware's measured verification curve.
+How often does the sixth guess actually get used? Even a confident prediction there buys little if one of the first five usually fails. Estimate each position’s chance of acceptance given that all earlier ones passed, then check those estimates on held-out samples. Adding the prefix survival probabilities gives the expected number of accepted tokens. Compare that with the time your hardware takes to check each block length.
 
 ![DSpark confidence scheduler](figures/dspark-confidence-scheduler.svg)
 
-With spare capacity it may pay to verify four to six candidates. With many concurrent streams, assigning those slots to other requests may improve total throughput. A scheduler should score that opportunity cost for each request.
+On an idle server it may pay to check four to six candidates. When requests are queueing, the same slots could help another user start receiving tokens. That’s the choice the scheduler faces every time it extends a draft.
 
 ## Offline and online measurements
 
 The Qwen3-4B offline comparison in the source reports improvements of 30.9% over Eagle3 and 16.3% over DFlash on its stated metric. The DeepSeek-V4 deployment comparison asks a different question. How much aggregate traffic can the service sustain while meeting a per-user generation-rate target?
 
-For DeepSeek-V4-Flash, the reported gain over MTP-1 was 51% at an 80-token/s target and 661% at 120 tokens/s. For DeepSeek-V4-Pro the corresponding gains were 52% at 35 tokens/s and 406% at 50 tokens/s. The largest ratios occur near the baseline's service limit. Applying them to a lightly loaded single request would misstate the result.
+For DeepSeek-V4-Flash, raising the per-user target from 80 to 120 tokens/s changes the reported throughput gain over MTP-1 from 51% to 661%. For DeepSeek-V4-Pro the gains are 52% at 35 tokens/s and 406% at 50 tokens/s.
+
+Why do the percentages jump so much? Near its service limit, the baseline can admit very few requests while still meeting the higher target. Beating that baseline by a large factor tells you little about how fast one person’s answer will stream on an idle server.
 
 ## What to log
 

@@ -4,7 +4,7 @@
 
 ## Dedicated reasoning and hybrid models
 
-A dedicated reasoning model spends a substantial part of its output on intermediate steps. A hybrid model lets the application choose when to incur that cost. The distinction matters on a workload that mixes short extraction requests with difficult proofs.
+Extracting a date from a receipt and proving a theorem make very different demands on a model. A dedicated reasoning model spends much of its output on intermediate steps. With a hybrid model, the application can reserve that extra time for the proof.
 
 ## From DeepSeek-V3 to DeepSeek-V3.1
 
@@ -24,7 +24,7 @@ Only the selected positions enter the main attention computation. The indexer st
 
 ## From answers to proofs
 
-A numeric verifier can check an answer while overlooking an invalid argument. DeepSeekMath-V2 addresses this gap by asking models to assess proofs and identify defects. Evaluating the verifier then becomes part of evaluating the training signal. Agreement with a final answer alone cannot establish proof quality.
+If a proof reaches the right number through a false step, a checker that sees only the final answer will still give it full credit. DeepSeekMath-V2 asks a model to find defects in the argument itself, which raises a second question for evaluation. How reliably can the verifier spot a bad step when the final answer looks right?
 
 ## DeepSeek-V3.2 and its variants
 
@@ -32,7 +32,7 @@ DeepSeek-V3.2 combines sparse attention with an expanded post-training program. 
 
 ## A separate development in residual connections
 
-Manifold-constrained hyper-connections regulate how parallel residual streams mix across depth. Their constraints address signal propagation. Sparse attention addresses access to earlier positions. The two operations act along different dimensions of the model.
+It helps to picture two directions in the network. Sparse attention looks back along the sequence to find useful positions. Manifold-constrained hyper-connections control how residual streams mix as the signal travels up through the layers.
 
 ## Sources
 

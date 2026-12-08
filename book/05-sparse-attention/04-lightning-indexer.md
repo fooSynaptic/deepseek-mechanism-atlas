@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../00-introduction/02-guide.md)
 
-At decode step nine, eight previous tokens have already left their keys in memory. Which quantities must the model compute now? Follow the time indices before looking at the head dimension.
+You’re about to decode token nine. The first eight tokens already have keys in memory. To see what you can reuse, follow one of those keys from the step that created it to the query that reads it.
 
 ![Lightning indexer forward](figures/lightning-indexer-forward.svg)
 
@@ -24,7 +24,7 @@ $$
 
 ## Which axis does top-k reduce?
 
-Hold $t$ fixed and vary $s$. The head index $j$ disappears inside the sum. Sorting the remaining scores therefore selects **positions**, never heads. The general expression is
+Keep the current step $t$ fixed and move back through earlier positions $s$. Because the sum has already combined the heads indexed by $j$, each remaining score belongs to a **position**. Sorting those scores tells you which earlier tokens to read. In general,
 
 $$
 I_{t,s} = \sum_{j=1}^{H^I} w_{t,j}\,\mathrm{ReLU}\!\left(q_{t,j} \cdot k_s\right)
@@ -36,11 +36,11 @@ If $k$ exceeds the available history, the selection covers that history. At 128K
 
 ![ESS dual cache](figures/ess-dual-cache.svg)
 
-In the ESS accounting, compact indexer keys occupy about 16.8% of the combined state. Their smaller footprint matters because every step scans them. The other 83.2% holds the latent records. Only the selected subset is needed for core attention, which makes selective prefetch possible.
+In the ESS measurements, compact indexer keys account for about 16.8% of the combined state. Every step scans that part. The other 83.2% holds the larger latent records, but the GPU only needs the ones the query selects. That’s what makes selective prefetch worth trying.
 
 ## Learning to select
 
-The sparse continuation first trains the indexer against information from dense attention, then trains with sparse selection. A key test is whether the chosen set contains the positions that carry substantial attention mass. Matching every low-scoring position is unnecessary. A high average overlap can still conceal the loss of a single decisive token, so evaluate long-context tasks alongside selection statistics.
+During the switch from dense to sparse attention, the indexer first learns from dense attention scores. Training then continues with sparse selection enabled. To check how well it works, measure how much attention mass the selected positions capture. Even a high average can hide one missed function name that changes the answer, so check long-context task results too.
 
 ## Sources
 

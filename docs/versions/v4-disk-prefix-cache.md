@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../README.md)
 
-Two requests share a million-token prefix and then ask different questions. A prefix hit can reuse completed compression blocks. The difficult part is recovering the exact sliding-window state at the point of divergence.
+Two people ask different questions about the same million-token document. The server can reuse completed blocks from the first request. The harder question is how to recover the exact recent tokens at the point where the two prompts diverge.
 
 DeepSeek-V4 uses two block sizes. Compressed Sparse Attention (CSA) stores one entry per four tokens. Heavily Compressed Attention (HCA) stores one per 128 tokens.
 
@@ -16,11 +16,11 @@ Exact local state can cost roughly eight times as much as the compressed represe
 
 ## Three policies for the local window
 
-**Full** saves all required sliding-window attention state. A hit can resume immediately. This is straightforward to implement but has the largest storage and transfer footprint.
+**Full** saves the entire sliding-window state needed to resume immediately. You pay for that convenience in bytes written and read at each boundary.
 
 **Periodic checkpointing** stores a snapshot every $K$ tokens. On a hit, load the latest eligible snapshot and replay the gap. Increasing $K$ reduces writes and increases recovery work.
 
-**Zero** persists the compressed history and reconstructs the local window on demand. For a 128-token window and 61 layers, the rough work estimate is $128 \times 61=7{,}808$ token-layer evaluations. That is a unit of work, not a claim that 7,808 distinct input tokens must be read.
+**Zero** saves only the compressed history and rebuilds the local window when needed. Replaying a 128-token window through 61 layers costs roughly $128 \times 61=7{,}808$ token-layer evaluations. Those 7,808 evaluations come from processing the same 128 tokens at multiple layers.
 
 For long, often-reused prefixes, compare the time saved reading fewer bytes with the cost of that replay. Include queueing and the probability that a cached prefix is ever used again.
 

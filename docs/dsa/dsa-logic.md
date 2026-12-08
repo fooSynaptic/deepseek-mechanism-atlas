@@ -2,17 +2,17 @@
 
 > [← Atlas contents](../README.md)
 
-The DeepSeek-V3.2-Exp continuation started from DeepSeek-V3.1-Terminus. The sparse attention path changes which historical positions participate in full MLA. The 671B mixture-of-experts backbone remains the reference point. The experimental release arrived in September 2025, followed by DeepSeek-V3.2 in December.
+What changed when DeepSeek continued training DeepSeek-V3.1-Terminus to produce DeepSeek-V3.2-Exp? The 671B mixture-of-experts backbone stayed in place. DeepSeek Sparse Attention (DSA) changed which past positions reach full Multi-Head Latent Attention (MLA). The experimental release came out in September 2025, followed by DeepSeek-V3.2 in December.
 
 ![DSA pipeline](./diagrams/dsa-pipeline.svg)
 
 ## Score, select, attend
 
 1. Construct a query from the current hidden state and read cached indexer keys. The causal mask excludes future positions.
-2. Rank the scores for this query. Keep the indices of the largest $k$ values. Each query in a prefill batch gets its own list.
+2. For each query in the prefill batch, keep the indices of its $k$ highest scores. Two queries in the same batch can pick different positions.
 3. Gather the corresponding joint latents and positional keys. Apply the full attention calculation and normalize over the selected positions.
 
-A large indexer score only wins admission to the third stage. The final attention weight can still be small. A sliding window, in contrast, would select positions by age alone. DSA can retain a distant definition while skipping nearer but unrelated text.
+Think of a variable defined near the top of a long file. It might have fallen out of a sliding window by the time you use it. DSA can still pick out the definition, though a high indexer score only gets it onto the shortlist. Main attention decides how much it matters.
 
 ## How to profile it
 

@@ -9,7 +9,7 @@ Choose a question to follow across releases.
 - [Which experts receive a token?](deepseek-moe-line.md) Compare routing scores, balancing and dispatch.
 - [What happens between model calls?](../versions/ds-harness.md) Follow an agent session through the runtime.
 
-The [architecture overview](deepseek-version-lineage-20260625.md) follows a request from input to output. The [decoding experiments](../versions/dspark-speculative-decoding.md) distinguish a local Qwen test from production measurements. The commentary chapters give separate readings of external analyses.
+For a single example that runs from input to output, start with the [architecture overview](deepseek-version-lineage-20260625.md). If you’re trying to interpret a speedup, the [decoding experiments](../versions/dspark-speculative-decoding.md) explain why a local Qwen run and a production service can give very different answers. The commentary chapters cover the external analyses behind these comparisons.
 
 ## Sources
 

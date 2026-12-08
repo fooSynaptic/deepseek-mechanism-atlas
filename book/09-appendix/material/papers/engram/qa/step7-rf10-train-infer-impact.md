@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../../../../../00-introduction/02-guide.md)
 
-A width-four, dilation-three convolution reads four values spread over ten positions. Its temporal span says nothing about a tenfold increase in arithmetic or memory traffic.
+How can a convolution cover ten positions with only four reads? With width four and dilation three, it uses the current value and the values three, six and nine steps back. The gaps widen the span without adding any taps.
 
 $$
 \mathrm{RF}_{\mathrm{seq}}:\ 1 \;\rightarrow\; 1+(w-1)d = 10

@@ -10,7 +10,7 @@ $$
 
 ![Rf change impact](../diagrams/engram-01h-rf-change-impact.svg)
 
-The distance between the oldest and newest sample is measured in gaps. Add one to count both endpoints.
+Try counting from position 0 through position 9. There are nine gaps between them, but ten positions once you include both endpoints. That’s where the extra one in the formula comes from.
 
 $$
 \boxed{\mathrm{RF}_{\mathrm{seq}} = 1 + (w-1)\,d}

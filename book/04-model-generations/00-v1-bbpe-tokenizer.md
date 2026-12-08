@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../00-introduction/02-guide.md)
 
-The DeepSeek LLM tokenizer has **100,015 valid IDs** and the model allocates **102,400 embedding rows**. Those numbers answer different questions. The tokenizer defines the symbols a text can produce. The embedding matrix reserves additional rows for alignment and future use.
+Why does DeepSeek LLM reserve **102,400 embedding rows** when its tokenizer can produce only **100,015 valid IDs**? The tokenizer defines which symbols can occur. The model leaves extra room in its embedding matrix for alignment and future use.
 
 ![DeepSeek LLM data pipeline](figures/v1/bbpe/v1-data-pipeline.svg)
 
@@ -12,7 +12,7 @@ Start with byte symbols. Count adjacent pairs inside the pre-tokenized pieces, m
 
 ![Two illustrative merges combine the six bytes of banban into two tokens.](figures/v1/bbpe/bbpe-process-example.svg)
 
-A common word can become one token. An unfamiliar string can always fall back to its UTF-8 bytes, so a new name need not become an unknown symbol. A single multibyte character can span tokens. To display streamed output, buffer incomplete byte sequences until they form valid text.
+When the tokenizer encounters a new name, it can fall back to the UTF-8 bytes even if it has never learned a merge for that name. The reverse matters when you stream the answer. A single character can span several tokens, so the client may have to buffer a few bytes before it can display the character.
 
 ## Encoding a request
 

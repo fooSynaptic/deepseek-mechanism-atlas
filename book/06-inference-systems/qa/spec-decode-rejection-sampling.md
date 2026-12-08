@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../../00-introduction/02-guide.md)
 
-Fix the accepted prefix. The draft distribution is $q$ and the target distribution is $p$. We want the final token to have law $p$ even when the models disagree. A particular output $x$ can arrive directly through acceptance or through a correction after rejection.
+Suppose the draft model favors a token more often than the target would. How do we correct that bias without throwing away every proposal? Hold the accepted prefix fixed and call the draft distribution $q$ and the target distribution $p$. To recover $p$, we’ll count the two ways a token $x$ can reach the output. Either we accept it directly or we draw it as a replacement after a rejection.
 
 ## Two disjoint events
 
@@ -16,7 +16,7 @@ $$
 E_{\mathrm{rej}}(x) \;=\; \{ \text{rejection} \} \;\land\; \{ X' = x \},
 $$
 
-The first event requires both the proposal and a successful uniform test. In the second event the rejected token can be any token. The replacement $X'$ is what has to equal $x$.
+In the first event, the draft has to propose $x$ and pass the acceptance test. In the second, we don’t care which token failed the test. We only need the replacement $X'$ to equal $x$.
 
 $$
 P\bigl(E_{\mathrm{acc}}(x)\bigr)=P(X{=}x)\cdot P(U\le\alpha(x)\mid X{=}x)=q(x)\,\alpha(x).
@@ -78,6 +78,6 @@ $$
 \pi(x) = \underbrace{q(x)\,\alpha(x)}_{\min(q,p)} + \underbrace{P(\mathrm{reject})\cdot p_{\mathrm{resample}}(x)}_{Z \cdot \frac{\max(0,p-q)}{Z}} = \min\bigl(q(x),p(x)\bigr) + \max\bigl(0,\, p(x)-q(x)\bigr) = p(x).
 $$
 
-For example, let $q=(0.8,0.2)$ and $p=(0.5,0.5)$. Acceptance contributes $(0.5,0.2)$. The remaining 0.3 goes entirely to the second token. The combined output is exactly $(0.5,0.5)$.
+Take a draft that chooses the first of two tokens 80% of the time, $q=(0.8,0.2)$, when the target wants an even split, $p=(0.5,0.5)$. Out of 100 proposals on average, we keep 50 copies of the first token and all 20 of the second. That accounts for $(0.5,0.2)$ of the output probability. The remaining $0.3$ goes entirely to the second token through replacements, bringing us back to $(0.5,0.5)$.
 
 Apply the same argument conditional on each accepted prefix. At the first rejection, invalidate later draft states and start again from the corrected sequence.

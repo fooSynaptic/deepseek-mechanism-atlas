@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../00-introduction/02-guide.md)
 
-An expert can receive many assignments because it barely wins a series of close contests. Another can receive the same number with much stronger router scores. The DeepSeek-V3 sequence loss combines the assignment count with the router's continuous preference.
+Two experts each win ten tokens. One barely makes the cut every time, while the other wins by a wide margin. Should they contribute equally to the balancing loss? DeepSeek-V3 uses both the number of assignments and the strength of the router’s preference, so those ten wins can carry very different weights.
 
 ![MoE bal loss pipeline](figures/moe-bal-loss-pipeline.svg)
 

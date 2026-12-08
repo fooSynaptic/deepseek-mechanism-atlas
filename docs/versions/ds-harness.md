@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../README.md)
 
-A model can propose a tool call. The harness decides which tools exist, how to invoke them and which results enter the next request. DeepSeek Harness (dsh) makes those decisions inspectable through plugins and an event log. A model benchmark that changes the harness changes the experiment.
+Say a model asks to search the codebase. Which files can it see, what runs the search, and how much of the output comes back in the next prompt? DeepSeek Harness (dsh) handles those choices through plugins and records them in an event log. Change the harness during a benchmark and you may change what the model can do.
 
 ![DSH architecture](./figures/dsh-architecture.svg)
 
@@ -10,7 +10,9 @@ A model can propose a tool call. The harness decides which tools exist, how to i
 
 Cordis plugins contribute services, typed events and reversible effects to a shared context. The model adapter, tool registry, session service and agent loop all use the same plugin mechanism. Unloading a plugin rolls back its registrations. Relevant interfaces include `ctx.llm`, `ctx.tools`, `ctx.agents`, `ctx.sessions`, `ctx.systemPrompt`, `ctx.agentLoop` and `ctx.webhookRuntime`.
 
-A profile selects the host. A bundle supplies a set of plugins and a patch changes that set or its configuration. The `web` profile serves a browser UI. `headless` runs once. The SDK profiles expose a JSON-RPC integration or a smaller service tree. `acp` serves automation clients. The Electron application shares data with the CLI while packaging its own runtime.
+To run a session in a browser, choose the `web` profile. For a single run, use `headless`. The profile selects the host, the bundle supplies its plugins, and a patch can change the selection or settings.
+
+For integrations, the SDK profiles expose either JSON-RPC or a smaller service tree, while `acp` serves automation clients. The Electron app packages its own runtime but shares data with the CLI.
 
 ## The action space matters
 
@@ -20,15 +22,15 @@ A profile selects the host. A bundle supplies a set of plugins and a patch chang
 
 ## Reconstructing a request
 
-A step consists of one model request and the tools it triggers. A turn may contain several steps or none. The append-only `SessionEvent` stream records the system prompt, reasoning events, calls, results, subagent dispatches and injected context. Every model-visible item must be recoverable from the log.
+Each model request and the tools it triggers make up one step. Depending on what happens, a user turn can span several steps or finish without a model call. The append-only `SessionEvent` log keeps enough information to reconstruct what the model saw, including the system prompt, reasoning events, calls, results, subagent dispatches and injected context.
 
-`deriveMessages()` projects that stream into the next conversation. A failed attempt can remain available for inspection while being absent from the next prompt. Resume, fork, search and replay operate on that same record. To diagnose a surprising action, compare the logged events with the projected request before changing the prompt or model.
+To find out why the model repeated a failed search, compare that log with the prompt `deriveMessages()` built for the next request. The failed attempt may still be in the log even if the model can no longer see it. Resume, fork, search and replay all use that same record.
 
 ## Runtime and serving costs
 
 ![DSH agent model boost](./figures/dsh-agent-model-boost.svg)
 
-A tool-heavy trajectory repeatedly reads long outputs. Prefix caching and compressed attention can reduce that cost. DSpark targets generation latency. Code Mode can reduce the number of calls altogether. To separate those effects, hold the model, tasks, tool permissions and mode fixed while measuring prefill time, generated tokens and tool latency separately.
+A search that returns thousands of lines can slow the next turn before the model writes a word. Prefix caching and compressed attention can reduce the cost of reading that output, while Code Mode can filter it locally and save a round trip. If generation itself takes most of the time, DSpark may help. To tell the effects apart, measure prefill time, generated tokens and tool latency separately with the same model, tasks, permissions and mode.
 
 ## Sources
 

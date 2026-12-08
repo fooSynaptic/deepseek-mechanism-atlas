@@ -8,10 +8,10 @@ A local window keeps recent keys and values at token resolution. In the 128-toke
 
 ## Three inputs to attention
 
-The main query scores the exact local records and the relevant compressed history. The indexer has a different query and key space because it only has to rank candidates cheaply. A high indexer score admits a record for consideration. The main score determines its contribution.
+A high indexer score gets a record onto the shortlist. How much will it contribute? The main query decides that when it scores the selected history alongside the exact local records. The indexer can afford a cheaper query and key representation because it only has to rank candidates.
 
 DeepSeek-V3.2 selects individual token positions. In DeepSeek-V4, Compressed Sparse Attention (CSA) selects four-token blocks, and Heavily Compressed Attention (HCA) reads all 128-token blocks. The local window gives the query direct access to recent tokens in either case.
 
 ## A prefix hit
 
-A matched compressed prefix can still lack the local window needed at its end. Full persistence restores it directly. Periodic snapshots shorten replay. A minimal store reconstructs the window. The right choice depends on the bytes read from storage and the time needed to rebuild the suffix.
+Even if the server finds the entire compressed prefix in its cache, it may still need to rebuild the recent window. Saving the full window lets it resume immediately. Saving periodic snapshots lets it replay a shorter suffix. If you save only the compressed history, you’ll read fewer bytes but spend more time reconstructing local state.

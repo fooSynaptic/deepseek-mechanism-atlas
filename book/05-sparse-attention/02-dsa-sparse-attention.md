@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../00-introduction/02-guide.md)
 
-DSA asks two questions about a long prefix. Which positions deserve a full attention calculation? How much should each of those selected values contribute? A lightweight indexer answers the first and core MLA answers the second.
+When you look up a detail in a long document, you might scan the headings before reading a few paragraphs closely. DeepSeek Sparse Attention (DSA) splits the work in a similar way. A lightweight indexer picks positions to read, then Multi-Head Latent Attention (MLA) decides how much each selected value contributes.
 
 ![DSA pipeline](figures/dsa-pipeline.svg)
 
@@ -16,7 +16,7 @@ Across a prompt of length $L$, the indexer still has an $O(L^2)$ scoring term wi
 
 ## Where deployment techniques enter
 
-The indexer and the latent cache have different access patterns. IndexCache skips some indexer evaluations by reusing indices. ESS reduces GPU residency by moving cold latent records to host memory. Neither changes the number of experts in the feed-forward block.
+If the scan takes too long, IndexCache can skip some scans by reusing earlier selections. If the latent records fill up GPU memory, ESS can move rarely used records to the host. Both changes leave the feed-forward layer’s expert count alone.
 
 ## Sources
 

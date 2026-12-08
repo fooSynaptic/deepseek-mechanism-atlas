@@ -12,7 +12,7 @@ DeepSeek-V3 grows to 671B parameters with about 37B active. Each token selects e
 
 ![Model sizes and active parameters from DeepSeek LLM to DeepSeek-V3](figures/v1-v3-capability-timeline.svg)
 
-The parameter counts describe different resources. Plan memory for the weights the deployment must hold, arithmetic for the active paths and KV storage for the number of live tokens across requests.
+When you size a server, use the full parameter count to budget for weights and the active count to estimate arithmetic per token. For the key–value cache, what matters is how many tokens you keep across all live requests.
 
 ## Sources
 

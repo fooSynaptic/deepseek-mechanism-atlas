@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../00-introduction/02-guide.md)
 
-To estimate the cost of serving a model, begin with the bytes that must remain resident between decode steps. [MLA](../02-architecture/02-mla-latent-attention.md) changes the size of a history entry. [DSA](../05-sparse-attention/02-dsa-sparse-attention.md) changes the set of entries read. [ESS](../06-inference-systems/01-ess-latent-cache-offload.md) separates the small index from the larger payload.
+When a server runs out of memory on long prompts, start by counting the bytes it keeps between decode steps. [Multi-Head Latent Attention (MLA)](../02-architecture/02-mla-latent-attention.md) shrinks each history entry. To see why some of those entries can live off the GPU, follow how [DeepSeek Sparse Attention (DSA)](../05-sparse-attention/02-dsa-sparse-attention.md) chooses what to read and how [ESS](../06-inference-systems/01-ess-latent-cache-offload.md) keeps the small index separate from the larger records.
 
 For [DeepSeek-V4](../06-inference-systems/05-v4-kv-layout.md), account separately for the sliding window, compressed history, indexer keys and unfinished compression groups. [HiSparse](../06-inference-systems/06-v4-hisparse.md) manages the active set in device memory. [Disk prefix caching](../06-inference-systems/07-v4-disk-prefix-cache.md) saves work across requests that share an exact prefix.
 

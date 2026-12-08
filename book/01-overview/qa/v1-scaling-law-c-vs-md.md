@@ -26,7 +26,7 @@ $$
 \boxed{C = M \cdot D}
 $$
 
-An IsoFLOP curve fixes $C$. Increasing $M$ forces $D$ down. The minimum gives an allocation under the chosen cost model. Substituting parameter count directly into a fit calibrated in FLOPs per token changes its units and its predictions.
+On an IsoFLOP curve, you get the same total budget $C$ at every point. Spend twice as much on each token ($M$) and you can afford only half as many tokens ($D$). The minimum tells you which split worked best under that accounting convention. If a fit expects FLOPs per token, putting a parameter count into it will give you the wrong prediction.
 
 ## Sources
 

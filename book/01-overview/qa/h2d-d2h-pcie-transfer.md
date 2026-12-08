@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../../00-introduction/02-guide.md)
 
-H2D moves bytes from host memory toward the accelerator. D2H moves them back. In a disaggregated serving system a prefill worker may export state while a decode worker fetches the entries needed for its next attention operation.
+Follow a cached record between two workers. The prefill worker may copy it off the accelerator into host memory, a device-to-host (D2H) transfer. When the decode worker needs that record for attention, it may copy it back onto an accelerator, a host-to-device (H2D) transfer.
 
 ![H2d pipeline serial](../../06-inference-systems/figures/h2d-pipeline-serial.svg)
 

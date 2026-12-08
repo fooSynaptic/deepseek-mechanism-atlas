@@ -31,7 +31,7 @@ $$
 
 ![How segmentation changes the number of routes](../figures/v2/moe-fine-grained-combinatorics.png)
 
-There are 120 unordered pairs among 16 experts. There are 4,426,165,368 unordered groups of eight among 64. That is about 37 million times as many possible sets at roughly equal active width.
+With 16 experts you can pick a pair in 120 ways. With 64 narrower experts you can pick eight in 4,426,165,368 ways. That’s about 37 million times as many possible sets for roughly the same active width.
 
 This counts discrete sets. It says nothing about how frequently training visits them or whether they learn distinct functions. Shared experts, device limits and correlated routes reduce the effective range. Narrower matrix products and more destinations can also make the same FLOP count slower in practice.
 

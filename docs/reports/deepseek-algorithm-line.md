@@ -6,7 +6,7 @@ Start with [DeepSeek LLM](../versions/v1.md) to establish the dense baseline. In
 
 In [DeepSeek-V3](../versions/v3.md), separate the auxiliary predictions used during training from the main next-token objective. Then follow [DeepSeek-R1](../versions/r1.md) to see how a different reward changes the behavior of the same backbone.
 
-[DeepSeek-V3.2](../versions/v3-2.md) ranks candidate positions before attention. [DeepSeek-V4](../versions/v4.md) also compresses those positions. [DeepSeek-V4.1-Flash](../versions/v4-1-flash.md) lets different layers reuse parts of that computation. For each release, ask which keys were stored, which positions were read and which scores were recomputed.
+Follow a query as the context grows. [DeepSeek-V3.2](../versions/v3-2.md) ranks positions before reading them in full, [DeepSeek-V4](../versions/v4.md) compresses groups of positions, and [DeepSeek-V4.1-Flash](../versions/v4-1-flash.md) lets later layers reuse some of that work. At each step, ask which keys the model kept, which positions it read and which scores it had to compute again.
 
 ## Sources
 

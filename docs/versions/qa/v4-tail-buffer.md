@@ -2,14 +2,14 @@
 
 > [← Atlas contents](../../README.md)
 
-Consider a request with 131 tokens. Compressed Sparse Attention (CSA) has finished 32 four-token blocks. Heavily Compressed Attention (HCA) has finished one 128-token block. The last three tokens start a new block in each layer. The engine keeps them in a tail buffer until each block is complete.
+Pause a request at token 131. Compressed Sparse Attention (CSA) has written 32 four-token blocks, and Heavily Compressed Attention (HCA) has written one 128-token block. Where do tokens 129 through 131 go? Neither compressor has enough tokens to write another entry yet, so each keeps those three in a tail buffer.
 
 ![Compressed and local KV records in DeepSeek-V4](../../figures/v4/v4-hetero-kv.svg)
 
 ## A record changes ownership
 
-During prefill or decode, append the next token to the request's tail. Once the block reaches its required width, compress it, append the completed entry to the classical pool and begin a new tail. CSA can have one to three pending tokens. HCA can have up to 127.
+When token 132 arrives, CSA can compress the four waiting tokens, append the result to the classical pool and clear its tail. HCA now has just four of the 128 tokens it needs. The same rule applies during prefill and decoding, leaving at most three pending tokens for CSA and 127 for HCA.
 
-A tail and a sliding window may cover some of the same positions. The window exists to supply recent exact attention. The tail exists to finish a compression block. They expire for different reasons.
+Token 129 may still be in the sliding window even after CSA has cleared its tail. The window keeps recent tokens available for exact attention until they age out. The tail only needs to keep them until their block is complete.
 
 When a prefix branches, each request must advance its own partial state. Completed immutable entries can still share storage, which is why the tail belongs with request state.

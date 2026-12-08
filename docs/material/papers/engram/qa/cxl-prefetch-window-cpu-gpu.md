@@ -20,4 +20,4 @@ $$
 
 ![Multi head hash](../diagrams/engram-01d-multi-head-hash.svg)
 
-A row that arrives early waits in a buffer. A late row stalls its consumer. Measure the time of the last required transfer, including staging and synchronization, against the time the GPU reaches that layer.
+The deadline is the moment the GPU reaches the layer that needs the rows. Early arrivals can wait in a buffer, but one late row stalls the layer. Compare that deadline with the last transfer to finish, including staging and synchronization.

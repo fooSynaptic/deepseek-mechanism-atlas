@@ -8,7 +8,7 @@ $$
 D \leftarrow A \times B + D
 $$
 
-The symbols denote tiles. One hardware instruction performs many scalar products. A matrix multiplication kernel distributes larger matrices across thread blocks and warps, then repeatedly updates accumulator tiles along the reduction dimension.
+Each symbol here stands for a tile, so a single instruction can perform many scalar products. For a larger matrix, the kernel divides the work among thread blocks and warps. Each pass along the reduction dimension adds another contribution to the same accumulator tile.
 
 On NVIDIA hardware the tensor cores execute these tile operations. Instructions such as WGMMA coordinate work across a warp group. CUDA cores handle surrounding operations such as scaling and high-precision accumulation. The input precision, the internal accumulation precision and the type of the output tensor can all differ.
 

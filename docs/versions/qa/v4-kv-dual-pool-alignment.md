@@ -22,6 +22,6 @@ $$
 
 ## Follow a 130-token request
 
-The first 128 tokens make a complete common span. Positions 129 and 130 are pending in both compression paths. At position 132 the first new CSA entry is ready, while HCA still has an incomplete block. The allocator can distinguish a completed entry from a fully aligned shareable group.
+Stop the request at token 130. Both paths have finished the first 128 tokens, and each has tokens 129 and 130 waiting in a partial block. At token 132, CSA can write its next entry. HCA still has 124 tokens to go. The allocator can mark the new CSA entry complete, but it has to wait before it can share another whole span across both paths.
 
 The local window advances at every position regardless of these boundaries. A separate state pool prevents frequent window updates from invalidating immutable shared records.

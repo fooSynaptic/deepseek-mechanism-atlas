@@ -2,9 +2,9 @@
 
 > [← Atlas contents](../00-introduction/02-guide.md)
 
-A long agent session can read thousands of tokens of tool output to write a short command. Three costs matter on a cache miss. How many layers must process the input? How many bytes must stay in accelerator memory? What has to survive on the host or SSD for the next turn?
+Ask a coding agent to run a failing test and it may read thousands of tokens of output just to write a one-line command. When the next turn starts, how much of that log does it have to process again? Follow the log through the model, GPU memory and persistent storage to see where the time goes.
 
-DeepSeek-V4.1-Flash changes all three. Its multimodal backbone has 552B parameters and incorporates 196B of conditional memory. The reported active parameter counts are about **8B per input token** and **16B per generated token**. DeepSeek-V4-Flash used 13B active parameters out of 284B. Both models target contexts up to one million tokens.
+DeepSeek-V4.1-Flash spends different amounts of work reading the log and writing the command. Of its 552B parameters, which include 196B of conditional memory, it activates about **8B per input token** and **16B per generated token**. DeepSeek-V4-Flash used 13B active parameters out of 284B. Both target contexts of up to one million tokens.
 
 In DeepSeek-V4, each Compressed Sparse Attention (CSA) layer builds its own global cache. DeepSeek-V4.1-Flash extends that design with CSA2, which lets layers share cached entries and reuse a previous selection.
 
@@ -12,7 +12,7 @@ In DeepSeek-V4, each Compressed Sparse Attention (CSA) layer builds its own glob
 
 ## Why the encoder can prepare decoder keys
 
-The first 20 layers of the 40-layer transformer form a causal encoder. A token sees only its prefix. Each decoder layer can project global keys and values from the encoder's final hidden state. Consequently, preparing global state for a long prompt requires the first half of the backbone. Generation still runs through the decoder.
+The first 20 of the transformer’s 40 layers form a causal encoder, so each token sees only its prefix. The decoder layers can all derive their global keys and values from the encoder’s final hidden state. That means the model can prepare global state for the entire log after running just the first half of the network. It still runs the decoder to generate the command.
 
 Local sliding-window attention (SWA) is different. Every layer derives local keys and values from its own hidden states. The runtime must recover that state near the end of the prefix before it can decode. The saving approaches half the layer work on long inputs. Both passes still scale with input length.
 
@@ -32,15 +32,19 @@ The decoder narrows the search in two passes. Its first Full layer selects 2,048
 
 ![CSA2 inference process](figures/csa2-inference-process.svg)
 
-Main KV uses E2M1 FP4 with one E4M3 scale per 16 channels. Combined with sharing, the reported global footprint is about **890 bytes per token**, a quarter of the DeepSeek-V4-Flash figure. This measures global KV in HBM. It excludes several working buffers. The reported fused Reuse paths take about 15 kernels during prefill and 11 during decoding.
+How much memory does that leave on the GPU? The main key–value (KV) cache uses E2M1 FP4 with one E4M3 scale per 16 channels. With sharing, global KV takes about **890 bytes per token** in high-bandwidth memory, a quarter of the DeepSeek-V4-Flash figure. That count excludes several working buffers. The reported fused Reuse paths use about 15 kernels in prefill and 11 in decoding.
 
 ## Bounded replay and persistent storage
 
-The long-lived store retains compressed global state. Local SWA entries live briefly in a host DRAM pool sized at roughly a tenth of machine memory. On a miss, the runtime replays a bounded suffix to reconstruct the decoder's local state. This trades reconstruction work for a persistent footprint of roughly one eighth of DeepSeek-V4-Flash's. The one-quarter and one-eighth ratios refer to different storage tiers.
+On the next turn, the server can reload the compressed global state from persistent storage. It keeps the recent sliding-window state briefly in a host DRAM pool sized at roughly a tenth of machine memory. If that state is gone, replaying a short suffix rebuilds it.
+
+That replay helps explain why you’ll see two different savings quoted. The persistent store uses roughly **one eighth** of the space DeepSeek-V4-Flash needed. The **one quarter** above refers to global KV on the GPU.
 
 ## Training and evaluation
 
-DeepSeek-ViT and an MLP connect image inputs to the language model from pretraining onward. Each MoE layer has one shared expert and 384 routed experts, six active per token. Routing tracks balancing biases separately for text and images. Other changes include Engram lookups and fused single-pass mHC. DSpark enters after pretraining.
+Images enter the language model through DeepSeek-ViT and a multilayer perceptron (MLP) from the start of pretraining. When a token reaches a mixture-of-experts (MoE) layer, it goes to one shared expert and six of 384 routed experts. The router keeps separate balancing biases for text and images.
+
+The backbone also uses Engram lookups and a fused, single-pass implementation of manifold-constrained hyper-connections (mHC). DSpark comes in after pretraining.
 
 The reported corpus spans 45T tokens. The sparse-training window starts at 64K and grows to 1M around the 34T-token mark. For Instruct, record the reasoning effort (1–100) alongside results. Coding evaluations also depend on the harness and the tools it exposes. A run with DSH Minimal and one with Standard offer different action spaces even when the checkpoint is identical.
 

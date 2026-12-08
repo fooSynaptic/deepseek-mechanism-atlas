@@ -8,7 +8,7 @@ $$
 Y_{i,j} = \sum_{k=1}^{K} X_{i,k}\, W_{k,j}
 $$
 
-The running sum is the value after processing only part of the reduction. Finite precision rounds each update. Once the accumulated value is large, an increment small relative to its spacing may disappear.
+Imagine adding a small product to a running total that’s already large. The hardware has to round the new total to a value it can represent. If the product is too small to move the total to the next representable value, the stored sum may stay exactly where it was.
 
 $$
 \hat{s}_t = \mathrm{round}\bigl(\hat{s}_{t-1} + \mathrm{round}(p_t)\bigr)

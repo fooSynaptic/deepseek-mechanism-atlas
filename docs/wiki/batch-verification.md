@@ -6,12 +6,12 @@ Suppose the accepted prompt ends at position $t$. A draft model proposes the nex
 
 ## Shift the alignment by one
 
-Append the proposed tokens to the accepted prefix. The causal mask permits each position to read only its predecessors and itself. The logits at the final prompt position predict the first proposal. The logits produced after the first proposal predict the second. Continue this alignment through the block. The final position supplies the distribution for a possible bonus token.
+Append all four guesses to the prompt. The last prompt position gives the scores for guess one. The position holding guess one gives the scores for guess two, and so on. Because the causal mask hides everything to the right of each position, the model can’t peek at the token it’s checking. The row for guess four gives the distribution for a possible bonus token.
 
 Each row of the attention computation has its own valid prefix. Matrix multiplication can evaluate all those rows together because the draft has supplied the inputs. Sampling a fresh sequence from the target would still be sequential.
 
 ## Commit only the accepted prefix
 
-If the third proposal fails, keep the first two. Discard the cached states for the rejected suffix, sample the correction and start the next round from the corrected sequence. The fourth target distribution was conditioned on the rejected third token, so reusing it would change the result.
+Say the third guess fails. We can keep the first two and sample a correction for the third. Why throw out the fourth even if it looked good? The target scored it assuming the rejected third token was already in the sequence. Once that assumption changes, the decoder must discard the cached states for that suffix and continue from the correction.
 
-Greedy verification compares the target's choice at each step. Stochastic verification uses the probability ratio and residual distribution. The same batched alignment supports either policy.
+The row alignment stays the same whether you decode greedily or sample. What changes is how you judge each guess. Greedy decoding checks it against the target’s top choice, while stochastic decoding uses a probability ratio and samples from the residual distribution after a rejection.

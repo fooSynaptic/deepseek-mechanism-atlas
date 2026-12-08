@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../README.md)
 
-Multi-Head Latent Attention (MLA) compresses the keys and values at each position. DeepSeek Sparse Attention (DSA) in DeepSeek-V3.2 selects individual token records. DeepSeek-V4 first compresses a region of history into a single entry. That choice affects both the arithmetic cost and the granularity at which the serving engine can move memory.
+What counts as one item in the cache? Multi-Head Latent Attention (MLA) compresses the keys and values at each position. DeepSeek Sparse Attention (DSA) in DeepSeek-V3.2 can then pick individual positions to read. DeepSeek-V4 goes a step further by grouping neighboring tokens into one entry. That changes how much work attention does and how much history the server moves with each read.
 
 ## Two resolutions of history
 
@@ -12,7 +12,7 @@ Multi-Head Latent Attention (MLA) compresses the keys and values at each positio
 
 ![How compression and selection change across DeepSeek models](./figures/csa-hca-evolution-chain.svg)
 
-Both paths retain an exact local sliding window. A nearby variable definition can matter at token resolution. A distant section can often be represented much more coarsely. A compression ratio describes the number of positions combined into an entry, not a guaranteed end-to-end speedup.
+Imagine a variable defined two lines above the cursor. You’d want its exact spelling, even if a summary would do for an earlier section of the file. Both paths keep a sliding window of recent tokens for that reason. The compression ratio tells you how many older positions share an entry. You still have to measure how much faster the whole request runs.
 
 ![Compressed and local KV records in DeepSeek-V4](../figures/v4/v4-hetero-kv.svg)
 

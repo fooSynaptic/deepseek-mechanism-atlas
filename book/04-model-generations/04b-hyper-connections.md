@@ -30,7 +30,7 @@ $$
 r_{l+1,j} = H^{\mathrm{post}}_j \cdot y_l + \sum_i H^{\mathrm{comb}}_{ji} \cdot r_{l,i}
 $$
 
-The ordinary identity path is a special case. With unconstrained mixing, a signal can instead pass through a long product of learned matrices. Even modest amplification at one layer can compound across depth. This motivates constraining the carry matrix in mHC.
+Set the carry matrix to the identity and you recover the familiar direct path. If every layer learns its own unconstrained matrix, though, the signal passes through their product. Even a small gain repeated across many layers can grow large. That’s the reason mHC puts constraints on the carry matrix.
 
 ## Sources
 

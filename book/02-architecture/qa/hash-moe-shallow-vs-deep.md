@@ -2,11 +2,11 @@
 
 > [← Atlas contents](../../00-introduction/02-guide.md)
 
-A token ID is known before the first transformer layer. A deterministic mapping can therefore choose early experts without a hidden-state-dependent scoring pass. This also makes it possible to anticipate placement and communication.
+You know a token’s ID before the first transformer layer runs. If a fixed lookup maps that ID to experts, you can plan where to send the token before the layer has even computed a routing score.
 
 ![Hash MoE routing](../../04-model-generations/figures/v4/hash-moe-routing.svg)
 
-An early layer still computes a new output for every occurrence. Sharing an expert assignment does not make that expert return a constant. The transformation reads a hidden vector, and the vector can already include information from nearby tokens.
+Does that mean two occurrences of the same token get identical outputs? They visit the same experts, but each expert transforms a hidden vector that may already reflect different neighboring tokens.
 
 Later layers have more evidence about the meaning of the token in context. A learned router can direct the same spelling to different experts in a mathematical derivation and in source code. Extending a fixed mapping through the whole network would discard that flexibility.
 

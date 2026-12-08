@@ -2,9 +2,9 @@
 
 > [← Atlas contents](../README.md)
 
-Three quantities describe an MoE layer. The total number of experts sets capacity. The number selected per token determines much of the arithmetic. The distribution of tokens across devices determines how long the busiest worker runs.
+If you know how many experts a model has, can you predict how quickly it will run? The total tells you about capacity, but the work per token depends on how many experts the router picks. Even then, the batch has to wait for whichever device gets the most work.
 
-Start with [shared and routed experts](../versions/deepseek-moe.md), then compare [bias-based load control](../versions/aux-loss-free-moe-routing.md) with [the sequence-level loss](../versions/moe-sequence-wise-balance-loss.md). The bias affects selection. The loss contributes a training gradient. [Expert parallelism](../versions/qa/moe-expert-parallel-ep.md) explains why a balanced count of tokens per expert can still produce uneven network traffic.
+Start with [shared and routed experts](../versions/deepseek-moe.md), then compare how [bias-based load control](../versions/aux-loss-free-moe-routing.md) changes the next selection with how [the sequence-level loss](../versions/moe-sequence-wise-balance-loss.md) changes the training gradient. [Expert parallelism](../versions/qa/moe-expert-parallel-ep.md) explains why evenly loaded experts can still generate uneven network traffic.
 
 The [DeepSeek-V4 routing note](../versions/hash-moe-fp4.md) follows early hash assignments and lower-precision expert weights. Keep the route, the arithmetic format and the physical placement of experts separate when comparing throughput.
 

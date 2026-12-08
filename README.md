@@ -6,11 +6,11 @@ An independent guide to DeepSeek architecture, training and inference. Follow a 
 
 ## Testing the DeepSeek LLM (V1) scaling law
 
-How big is too big? At fixed compute, a larger model sees fewer training tokens. Across **39 runs at three compute budgets**, the loss curves trace a lopsided U.
+If you could double the size of your model without increasing the training budget, would you? Each token would cost more to process, so you’d have to train on fewer of them. The U-shaped curves below show how that trade-off played out across **39 runs at three compute budgets**.
 
 ![Held-out loss across three IsoFLOP sweeps with a close-up of the lowest budget](experiments/v1-isoflop/isoflop.svg)
 
-At **3 × 10¹⁸ FLOPs**, increasing model size on a fixed corpus lowered loss by **0.081 bits per byte**. In a separate sweep at the same budget, one step up in size cost **0.995 bits per byte**. The two sweeps used different corpus snapshots.
+Look at the two sides of the U at **3 × 10¹⁸ FLOPs**. On the gentler side, moving to a larger model on a fixed corpus improved loss by **0.081 bits per byte**. In a separate sweep at the same budget, one step up in size made loss **0.995 bits per byte** worse. The sweeps used different corpus snapshots, so read each change within its own sweep.
 
 [Read the experiment](experiments/v1-isoflop/README.md) · [Full report](https://github.com/fooSynaptic/deepseek-mechanism-atlas/blob/15f024349add7b31e41f191e514605daae7695e2/experiments/v1-isoflop/docs/EXPERIMENT_REPORT.md) · [Explore the MoE experiments](experiments/ds-moe-gshard/README.md)
 

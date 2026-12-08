@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../../../../../00-introduction/02-guide.md)
 
-The design has a deadline. Once the GPU reaches the first memory layer, any outstanding fetch adds directly to decode latency.
+Imagine a lookup that finishes just after the GPU reaches the first memory layer. Every microsecond it runs late adds a microsecond to decoding. How much time did the lookup have?
 
 $$
 L_{\mathrm{pool}}(N_{\mathrm{token}}, S_{\mathrm{layer}}) < \sum_{i=1}^{k-1} t_{\mathrm{exec}}(i)

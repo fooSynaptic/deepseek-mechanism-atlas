@@ -16,7 +16,7 @@ $$
 
 In this notation the expert centroid is a row of the router's weight matrix. The term describes how tokens score against that direction. It does not require the training loop to compute a running arithmetic mean of assigned tokens.
 
-Three quantities are easy to confuse. The vector $e_i$ is a trained parameter. The affinity $s_{i,t}$ depends on the current token. The mixture coefficient $g_{i,t}$ is the scalar that multiplies the selected expert's output. It can be zero even when the affinity is positive.
+Follow one expert across several tokens. Its trained vector $e_i$ stays fixed during the forward pass, while its affinity $s_{i,t}$ changes with the token. What actually multiplies the expert’s output is $g_{i,t}$. Even a positive affinity can give a zero coefficient if the expert misses the cut.
 
 The original softmax formulation normalizes across experts. Later sigmoid routing and selection biases change how affinities become a selected set. The matrix-vector identity still holds before the nonlinearity.
 

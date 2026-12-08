@@ -6,7 +6,7 @@ Start with [DeepSeek LLM](../04-model-generations/00-v1.md) to establish the den
 
 In [DeepSeek-V3](../02-architecture/01-v3.md), separate the auxiliary predictions used during training from the main next-token objective. Then follow [DeepSeek-R1](../03-post-training-and-r1/02-r1.md) to see how a different reward changes the behavior of the same backbone.
 
-[DeepSeek-V3.2](../04-model-generations/02-v3-2.md) ranks candidate positions before attention. [DeepSeek-V4](../04-model-generations/03-v4.md) also compresses those positions. [DeepSeek-V4.1-Flash](../04-model-generations/03b-v4-1-flash.md) lets different layers reuse parts of that computation. For each release, ask which keys were stored, which positions were read and which scores were recomputed.
+Follow a query as the context grows. [DeepSeek-V3.2](../04-model-generations/02-v3-2.md) ranks positions before reading them in full, [DeepSeek-V4](../04-model-generations/03-v4.md) compresses groups of positions, and [DeepSeek-V4.1-Flash](../04-model-generations/03b-v4-1-flash.md) lets later layers reuse some of that work. At each step, ask which keys the model kept, which positions it read and which scores it had to compute again.
 
 ## Sources
 

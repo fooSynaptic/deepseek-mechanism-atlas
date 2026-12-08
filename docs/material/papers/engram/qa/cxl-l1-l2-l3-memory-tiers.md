@@ -10,7 +10,7 @@ The three levels in the pooling design describe placement across devices. They h
 
 ![CXL hardware topology](../diagrams/engram-02b-cxl-hardware-topology.svg)
 
-A lookup can hit the GPU cache, hit local DRAM or require a trip to the pool. Estimate the hit rate and latency at each tier. A high aggregate bandwidth cannot guarantee that the last missing row arrives on time.
+Imagine the GPU needs eight rows and seven are already on the device. If the eighth has to come from the pool, that last lookup can hold up the whole step. To estimate the delay, you need each tier’s hit rate and latency as well as the pool’s aggregate bandwidth.
 
 ![CXL cache access](../diagrams/engram-02c-cxl-cache-access.svg)
 

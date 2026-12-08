@@ -14,7 +14,7 @@ H_{ij} \ge 0 \quad \forall i,j; \qquad
 \sum_{i=1}^{n} H_{ij} = 1 \;\; \forall j
 $$
 
-A row describes how a destination combines source streams. A column accounts for how one source is distributed. A nonnegative matrix satisfying both conditions is doubly stochastic. The feasible set is the Birkhoff polytope.
+Read across a row to see how one destination mixes the source streams. Now read down a column to see where one source ends up. When both sums equal one and all entries are nonnegative, the matrix is doubly stochastic. The set of all such matrices is the Birkhoff polytope.
 
 $$
 \mathcal{B}_n = \mathrm{conv}\,\{\, P_\pi \mid \pi \in S_n \,\}
@@ -24,7 +24,7 @@ $$
 (X')_i = \sum_{j=1}^{n} H_{ij} X_j, \qquad H_{ij} \ge 0,\; \sum_j H_{ij} = 1
 $$
 
-Every output on the carry path is a convex combination. The row condition bounds the size of each mixture, and the column condition prevents the mixer from copying all its mass into a favored source. A permutation is allowed. Repeated application of such mixers also preserves the constraint.
+Each output is a weighted average of the inputs, so the carry path can’t amplify it beyond the largest input norm. The column constraint also stops every destination from copying the same source. You can still swap two streams outright. Even after many layers, the product of these doubly stochastic mixers remains doubly stochastic.
 
 $$
 \|(X')_i\| \le \sum_j H_{ij} \|X_j\| \le \max_j \|X_j\|

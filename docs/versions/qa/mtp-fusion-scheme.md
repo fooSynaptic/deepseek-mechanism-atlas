@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../../README.md)
 
-At position $t$, the main model produces a hidden state for the accepted prefix. To predict farther ahead, each MTP depth needs the intermediate token that would already have entered an ordinary autoregressive computation.
+Suppose the main model has read through position $t$ and you want it to predict token $t+2$. What do you feed it for $t+1$? Each depth of multi-token prediction (MTP) combines the previous hidden state with an embedding of that intermediate token.
 
 ![MTP fusion scheme](../figures/mtp-fusion-scheme.svg)
 

@@ -27,7 +27,7 @@ $$
 
 ## Choosing a verification length
 
-Under a batch latency limit, an engine can allocate more verification slots to requests whose next proposals are likely to survive. The scheduler must respect the prefix constraint. A correct proposal after the first rejection cannot extend the accepted prefix.
+Suppose the third proposal fails. Even if the fourth looks perfect, it followed a token the target just rejected. Under a batch latency limit, the scheduler can use that slot for another request whose draft is more likely to survive up to that point.
 
 $$
 \max_{L_1,\ldots,L_B} \sum_{j=1}^{B}\sum_{i=1}^{L_j} \tilde{c}_{t+i}^{(j)}
@@ -63,7 +63,7 @@ $$
 
 ## Which model changes?
 
-Training an external draft against a frozen target changes the proposal distribution. Correct speculative sampling preserves the target distribution. Jointly training the base model and its MTP heads changes the target too. These setups answer different experimental questions.
+When you train an external draft against a frozen target, only the proposals change. With correct speculative sampling you should recover the same target distribution. Joint training also updates the base model alongside its multi-token prediction (MTP) heads, so the distribution you’re trying to reproduce can change too.
 
 ![DSpark draft target parallel](../figures/rl/dspark-draft-target-parallel.svg)
 

@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../../00-introduction/02-guide.md)
 
-A small decode batch may spend much of its time moving model weights from HBM. Verifying several candidate positions together reuses a weight tile across more rows. The extra arithmetic can fit into a pass that previously waited on memory.
+If checking four guesses takes four times the arithmetic, why might it cost far less than four decode steps? At small batch sizes the GPU often waits for weights to arrive from high-bandwidth memory (HBM). When it verifies several positions together, it can use each tile of weights for several rows before moving on.
 
 ## The draft has its own critical path
 

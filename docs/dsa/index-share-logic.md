@@ -2,7 +2,7 @@
 
 > [← Atlas contents](../README.md)
 
-Label a layer **F** when it computes a fresh top-k set and **S** when it shares the preceding Full layer's selection. The schedule lets us check the savings without relying on the name of a method.
+In the diagram, **F** means the layer picks a fresh top-k set. **S** means it borrows the selection from the most recent F layer. Count the Fs in each row to see how often the indexer runs.
 
 ![Index share fffs](./diagrams/index-share-fffs.svg)
 
@@ -10,11 +10,11 @@ Label a layer **F** when it computes a fresh top-k set and **S** when it shares 
 
 In **FFFS**, layers 1, 2 and 3 run independent indexers. Layer 4 reads layer 3's indices. Three of four calls remain, so the example saves **25%**.
 
-In **FSSS**, layer 1 selects positions for all four layers. Only one call remains, so the schedule saves **75%**. The second schedule asks the same selection to remain useful over a longer distance. A real model can choose a nonuniform pattern.
+With **FSSS**, one call covers all four layers, saving **75%** of the calls. The catch is that the positions layer 1 picked still have to be useful in layer 4. If that’s true in only part of the network, you can vary the schedule with depth.
 
 ## Reading the speedup
 
-If the indexer accounts for fraction $p$ of elapsed time and reuse eliminates fraction $r$ of its work, a simple upper estimate is $1/(1-pr)$ before synchronization and storage overhead. Avoid multiplying the percentage of skipped calls directly by the original throughput.
+Why doesn’t skipping 75% of the calls make the model four times as fast? Only part of each step goes to the indexer. If it takes a fraction $p$ of the total time and reuse removes a fraction $r$ of that work, the best you can expect before synchronization and storage costs is about $1/(1-pr)$.
 
 Trace the chosen indices for each query and retain them until the last consuming layer. Check quality with and without reuse on the same input. ESS can operate on the resulting selected records independently. A dense MLA layer with no indexer has no such calls to skip.
 

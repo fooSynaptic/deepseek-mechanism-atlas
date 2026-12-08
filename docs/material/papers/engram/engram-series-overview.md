@@ -2,13 +2,13 @@
 
 > [← Atlas contents](../../../README.md)
 
-Some text fragments recur so often that a model can benefit from storing a representation of the fragment directly. Engram computes a memory address from token IDs. The surrounding hidden state then determines how strongly to use what came back. This separation makes it possible to fetch rows while earlier transformer layers are still running.
+Think of a phrase you’ve seen thousands of times. Why spend several transformer layers reconstructing it every time it appears? Engram uses the token IDs to look up a stored vector for the phrase. The model can start fetching that vector while earlier layers run, then use the surrounding context to decide how much of it to keep.
 
 ![Series lineage](./diagrams/engram-00-series-lineage.svg)
 
 ## How much capacity should go to memory?
 
-Under a fixed parameter budget, a larger table leaves fewer parameters for experts. The reported validation loss follows a U-shaped curve. In the configurations tested, the best region assigns roughly 75–80% of the sparse budget to experts and the remainder to memory. In the 10B comparison, loss fell from 1.7248 to 1.7109.
+Every parameter you put in the lookup table leaves one fewer for the experts. Where’s the best split? In the reported runs, validation loss traced a U as the split changed. The lowest losses came with roughly 75–80% of the sparse parameter budget in experts and the rest in memory. In the 10B comparison, loss fell from 1.7248 to 1.7109.
 
 ![Sparsity allocation](./diagrams/engram-01-sparsity-allocation.svg)
 
@@ -18,7 +18,7 @@ The paper reports gains of 3.4 points on MMLU, 4.0 on CMMLU, 5.0 on BBH, 3.7 on 
 
 ## From token IDs to the residual stream
 
-Normalize surface variants before forming the lookup key. Unicode normalization and case handling reduce the effective vocabulary by roughly 23% in the reported setup. Form each suffix ending at the current token from the canonical IDs.
+Before looking up a phrase, Engram normalizes variants of the same text. Unicode normalization and case handling cut the effective vocabulary by roughly 23% in the reported setup. The model then uses those canonical IDs to form short sequences ending at the current token.
 
 $$
 g_{t,n} = (x^{\prime}_{t-n+1}, \ldots, x^{\prime}_t)
@@ -44,7 +44,7 @@ $$
 k_t = W_K e_t, \quad v_t = W_V e_t
 $$
 
-The current hidden state acts as a query. Normalizing the query and key controls their scale, and a sigmoid attenuates memory that fits the local spelling but conflicts with the wider context.
+Take the word “bank” in a sentence about a river. A lookup based on the last few tokens might return a vector associated with money. The current hidden state has seen more of the sentence, so it acts as a query. After normalizing the query and key to control their scale, the gate uses a sigmoid to turn down a poor match.
 
 $$
 \alpha_t = \sigma\left(\frac{\mathrm{RMSNorm}(h_t)^{\top} \mathrm{RMSNorm}(k_t)}{\sqrt{d}}\right), \quad \tilde{v}_t = \alpha_t \cdot v_t
@@ -82,7 +82,7 @@ A CXL pool lets several hosts address a larger shared memory resource. The proto
 
 ![CXL hardware topology](./diagrams/engram-02b-cxl-hardware-topology.svg)
 
-The useful comparison is end-to-end decoding. On Qwen3-4B the reported throughput was 5,683.7 tokens/s with local DRAM and 5,614.4 with CXL, a drop of about 1.2%. A different layer placement or batch size changes the overlap budget.
+How much of that extra trip shows up in decoding time? On Qwen3-4B, throughput fell about 1.2%, from 5,683.7 tokens/s with local DRAM to 5,614.4 with CXL. Moving the first memory layer or changing the batch size changes how much time the GPU has to cover the read.
 
 ![CXL cache access](./diagrams/engram-02c-cxl-cache-access.svg)
 
@@ -104,7 +104,7 @@ The relative use of the hot and cold tiers reverses during training. The collisi
 
 ![Nhot ablation](./assets/figures/nine-2601.16531/table5-nhot-ablation.png)
 
-Average gate values can conceal differences by frequency bucket and layer. A high gate on a rare key can have little effect on the token-weighted average. Conversely, a small shift on frequent keys can dominate the overall curve.
+A gate can be wide open for a rare phrase and barely move the overall average. Even a small change on common phrases can dominate the curve. To tell which pattern you’re seeing, break the average down by layer and by how often the phrase occurs.
 
 ![Gate evolution](./assets/figures/nine-2601.16531/fig3-gate-evolution.png)
 

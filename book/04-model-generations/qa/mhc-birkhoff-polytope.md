@@ -16,7 +16,7 @@ $$
 
 ## A two-stream example
 
-Take the identity matrix with weight 0.8 and the swap matrix with weight 0.2. Output one gets 80% of stream one and 20% of stream two. Output two gets the complementary mixture. Both original streams contribute a total weight of one.
+Picture two streams. You’d like each to keep most of its own signal and pick up a little information from the other. Weight the identity matrix by 0.8 and the swap matrix by 0.2. Each output now gets 80% of its own stream and 20% of the other, and each source contributes a total weight of one.
 
 $$
 (X')_i = \sum_{j=1}^{n} H_{ij} X_j, \quad H_{ij}\ge 0,\; \sum_j H_{ij}=1

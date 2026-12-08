@@ -2,9 +2,9 @@
 
 > [← Atlas contents](../../../../README.md)
 
-A CXL memory region can be mapped into the host address space. A CPU load issues a memory transaction. The controller, fabric and cache hierarchy determine when it completes. The host still has to make the row available to the GPU.
+With Compute Express Link (CXL), the host can map pooled memory into its address space and read a row with an ordinary CPU load. How long that load takes depends on the controller, fabric and caches. The host still needs to get the row to the GPU.
 
-An RDMA read uses a registered region and a network adapter. Software posts a request, the adapter moves data and a completion signals when the buffer can be consumed. One-sided access saves remote CPU work, but queueing and completion still cost time.
+With Remote Direct Memory Access (RDMA), software asks a network adapter to read from a registered region. The adapter transfers the bytes and signals when the buffer is ready. One-sided reads spare the remote CPU, though the local side still pays for queueing requests and processing completions.
 
 ![CXL cache access](../diagrams/engram-02c-cxl-cache-access.svg)
 

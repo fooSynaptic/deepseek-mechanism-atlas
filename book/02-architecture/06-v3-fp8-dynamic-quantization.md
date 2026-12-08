@@ -8,13 +8,13 @@ Two errors show up in a long matrix product. First, an outlier can set the scale
 
 ## Follow a tile
 
-An activation group spans 1 × 128 values. A weight block spans 128 × 128. Choose scales for the groups, quantize their values and run the matrix multiply on tensor cores. Each partial product has to recover its own activation and weight scales. A single output-wide multiplier would mix incompatible units.
+Imagine one activation is much larger than the rest. If every value shared its scale, many small values would lose precision. DeepSeek-V3 gives each 1 × 128 activation group and each 128 × 128 weight block its own scale. After the tensor cores multiply the quantized values, each partial product needs its own pair of scales restored before the results can be added.
 
 ## Bound the reduction length
 
 At a reduction interval of $N_c=128$, promote partial results and accumulate them in FP32. CUDA cores handle the higher-precision arithmetic while tensor cores continue the low-precision work. Count the elements along the reduction dimension when comparing implementations. A hardware instruction can consume several of those elements.
 
-This is a training-kernel decision. It changes neither the number of routed experts nor the MLA cache format. In particular, the precision of a deployed KV cache is a separate configuration.
+This choice tells you how DeepSeek-V3 trained its matrix multiplications. To work out how much memory you need to serve it, check the deployed key–value cache precision separately. The training format also leaves expert selection unchanged.
 
 ## Sources
 

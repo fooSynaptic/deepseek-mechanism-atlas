@@ -2,15 +2,15 @@
 
 > [← Atlas contents](../README.md)
 
-In DeepSeek-V3.2, selecting the next attention positions requires scanning every eligible indexer key. The expensive part of the cache, however, is read only at selected positions. ESS gives the two kinds of state different homes.
+Every time DeepSeek-V3.2 generates a token, the indexer scans all eligible keys. The larger records behind those keys only get read if they make the shortlist. ESS takes advantage of that gap by keeping the two parts of the cache in different places.
 
 ![ESS dual cache](../dsa/diagrams/ess-dual-cache.svg)
 
 ## Resident keys, movable payloads
 
-In the paper's accounting, the key stream occupies about 16.8% of the state. It stays on the GPU. The latent stream accounts for the remaining 83.2%. A CPU pool keeps the full set while a smaller GPU pool retains recently used entries.
+In the paper’s memory breakdown, the keys take up about 16.8% of the state and stay on the GPU. The other 83.2% consists of latent records. The CPU holds the full set, and the GPU keeps a smaller pool of recently used records.
 
-A top-k list triggers a residency check. Gather hits locally and prefetch misses. The next query often shares positions with the previous one, so the number of records that actually cross PCIe can be far smaller than $k$.
+Picking $k$ positions rarely means fetching $k$ records across PCIe when adjacent queries use many of the same positions. The GPU checks which records it already has, gathers those locally and prefetches only the missing ones.
 
 ## Why a bulk transfer benchmark is misleading
 
