@@ -1,0 +1,33 @@
+.moe-exchange:empty { display: none; }
+.moe-exchange {
+  --mx-bg: #fbfdff; --mx-soft: #eef3f8; --mx-text: #17324a; --mx-muted: #496075;
+  --mx-edge: #cbd8e4; --mx-link: #175881; --mx-accent: #006c65; --mx-wash: #d9efec;
+  color: var(--mx-text); background: var(--mx-bg); border: 1px solid var(--mx-edge);
+  border-radius: 12px; font: 15px/1.45 system-ui, sans-serif; margin: 1.4rem 0;
+  overflow: hidden; container-type: inline-size; color-scheme: light;
+}
+.navy .moe-exchange,.coal .moe-exchange,.ayu .moe-exchange {
+  --mx-bg:#17232e; --mx-soft:#223442; --mx-text:#eef4fa; --mx-muted:#c0cfdc;
+  --mx-edge:#52697a; --mx-link:#8ed0ff; --mx-accent:#8fe6d6; --mx-wash:#264741; color-scheme:dark;
+}
+.moe-exchange * { box-sizing: border-box; }
+.moe-exchange .mx-settings,.moe-exchange .mx-footer {display:flex; align-items:center; gap:.55rem 1rem; flex-wrap:wrap; padding:12px 16px;}
+.moe-exchange .mx-settings {border-bottom:1px solid var(--mx-edge); justify-content:space-between;}
+.moe-exchange .mx-modes,.moe-exchange .mx-bar {display:flex; flex-wrap:wrap; gap:4px;}
+.moe-exchange button,.moe-exchange select {color:var(--mx-text); background:var(--mx-bg); border:1px solid var(--mx-edge); border-radius:5px; padding:5px 10px; font:inherit; font-size:13px; cursor:pointer;}
+.moe-exchange button[aria-pressed=true],.moe-exchange .mx-toggle {background:var(--mx-text); border-color:var(--mx-text); color:var(--mx-bg);}
+.moe-exchange :is(button,select,input):focus-visible {outline:2px solid var(--mx-link);outline-offset:2px;}
+.moe-exchange button:disabled {opacity:.4;cursor:default;}
+.moe-exchange label {display:flex;align-items:center;gap:6px;color:var(--mx-muted);font-size:13px;}
+.moe-exchange .mx-stage {padding:16px 16px 0;font-size:clamp(17px,3.5cqw,21px);line-height:1.35;}
+.moe-exchange .mx-stage small {display:inline-block;color:var(--mx-accent);font:600 13px/1.4 ui-monospace,monospace;margin-right:12px;}
+.moe-exchange svg {display:block;width:100%;height:auto;overflow:visible;}
+.moe-exchange svg text {font-family:system-ui,sans-serif;fill:var(--mx-text);font-weight:600;}
+.moe-exchange svg .mx-band {fill:var(--mx-muted);font-size:12px;}
+.moe-exchange svg .mx-card {fill:var(--mx-soft);stroke:var(--mx-edge);}
+.moe-exchange svg .mx-chip-text {font:700 13px ui-monospace,monospace;fill:white;}
+.moe-exchange .mx-readout {margin:0 16px;padding:10px 12px;border-left:3px solid var(--mx-accent);background:var(--mx-wash);min-height:3.7em; font-size:14px;line-height:1.5;}
+.moe-exchange .mx-footer {border-top:1px solid var(--mx-edge);margin-top:14px;}
+.moe-exchange input[type=range] {min-width:72px;width:100%;accent-color:var(--mx-accent);cursor:pointer;}
+.moe-exchange .mx-scrub {flex:1 1 75px;}
+@media print { .moe-exchange {display:none;} }

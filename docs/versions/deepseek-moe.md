@@ -29,6 +29,8 @@ In DeepSeek-V2, each token goes through two shared experts and six of the 160 ro
 
 ## Where the tokens travel
 
+[Follow a token through two AllToAll exchanges](qa/moe-expert-parallel-ep.md). Step through a four-device example and change which token you track.
+
 An unrestricted top-k can send a token to many devices. DeepSeek-V2 limits the number of destination devices and then selects experts within the eligible groups. The reported quality approached unrestricted routing once the device allowance reached three in that experiment. The effect on a serving system depends on placement, network topology and token volume.
 
 ## Sources
