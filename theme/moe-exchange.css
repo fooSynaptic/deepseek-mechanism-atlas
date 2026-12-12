@@ -31,3 +31,9 @@
 .moe-exchange input[type=range] {min-width:72px;width:100%;accent-color:var(--mx-accent);cursor:pointer;}
 .moe-exchange .mx-scrub {flex:1 1 75px;}
 @media print { .moe-exchange {display:none;} }
+.moe-exchange .mx-layout {padding:10px 16px;border-top:1px solid var(--mx-edge);}
+.moe-exchange .mx-layout summary {cursor:pointer;color:var(--mx-link);font-weight:600;}
+.moe-exchange .mx-layout table {display:table;width:100%;margin:10px 0;border-collapse:collapse;}
+.moe-exchange .mx-layout :is(th,td) {padding:4px;text-align:center;color:var(--mx-text);background:var(--mx-bg);border:1px solid var(--mx-edge);}
+.moe-exchange .mx-layout .mx-owned {background:var(--mx-wash);box-shadow:inset 0 -2px var(--mx-accent);}
+.moe-exchange .mx-layout p {margin:6px 0;font-size:14px;}

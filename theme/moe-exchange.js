@@ -76,6 +76,10 @@
     scrub.min = 0;
     scrub.setAttribute('aria-label', t('Animation frame','动画帧'));
     scrub.oninput = () => go(Number(scrub.value));
+    const layout = el('details','mx-layout',root);
+    el('summary','',layout,t('Inspect the sharding axis','查看来源行和目的列'));
+    const matrix = el('div','',layout);
+    layout.addEventListener('toggle', () => { if (layout.open) draw(); });
     root.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') e.stopPropagation();
     });
@@ -141,6 +145,8 @@
       const column = (W-16)/4;
       const center = i => 8+column*(i+.5);
       const gather = mode === 'gather', routes = assignments();
+      layout.hidden = gather;
+      if (layout.open && !gather) showLayout(routes);
       const chosen = routes.filter(r => r.home === focus);
       const bottomFilled = gather ? frame > 0 : frame === 2 || frame === 3;
       const outbound = gather ? frame === 1 : frame === 2;
@@ -227,6 +233,38 @@
         };
         tick(begin);
       }
+    }
+    function showLayout(routes) {
+      matrix.replaceChildren();
+      if (frame === 0) {
+        el('p','',matrix,t('Each rank owns one input row. Step forward to form the destination buckets.',
+          '此时每张卡只有自己的输入。前进一帧，路由器会把词元分进目的设备对应的格子。'));
+        return;
+      }
+      const byExpert = frame === 2 || frame === 3;
+      const table = el('table','',matrix);
+      const head = el('tr','',el('thead','',table));
+      el('th','',head,t('Source ↓ / Dest →','来源 ↓ / 目的 →'));
+      letters.forEach((_,i)=>{el('th','',head,'E'+i).scope='col';});
+      const body = el('tbody','',table);
+      const counts = [];
+      for (let s=0; s<letters.length; s++) {
+        const row = el('tr','',body);
+        el('th','',row,'R'+s).scope='row';
+        for (let d=0; d<letters.length; d++) {
+          const matches = routes.filter(r=>r.home===s && r.expert===d);
+          const owned = byExpert ? d===focus : s===focus;
+          const content = matches.length ? letters[s]+(frame>=3?'′':'') : '—';
+          el('td',owned?'mx-owned':'',row,content);
+          if (owned) counts.push(matches.length);
+        }
+      }
+      const rank = 'R'+focus;
+      const note = byExpert
+        ? t(rank+' holds this destination column. Rows from each source',rank+' 持有高亮的目的列，按来源设备数行')
+        : t(rank+' owns this source row. Assignments by expert',rank+' 负责高亮的来源行，按专家数指派');
+      el('p','',matrix,note+'  ['+counts.join(', ')+']'+
+        (frame===5 ? t('. The returned slots feed a local weighted sum.','。这些回传位置用于本地加权求和。') : ''));
     }
     let previousWidth = 0;
     new ResizeObserver(() => {

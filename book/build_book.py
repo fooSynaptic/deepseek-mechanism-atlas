@@ -204,6 +204,9 @@ for _fig in Path(REPO / "docs/figures/v2").glob("*"):
     )
 
 QA_DESTINATIONS: dict[str, list[str]] = {
+    "docs/versions/qa/gpu-communication-primitives.md": [
+        "02-architecture/qa/gpu-communication-primitives.md",
+    ],
     "docs/versions/qa/v1-scaling-law-c-vs-md.md": [
         "01-overview/qa/v1-scaling-law-c-vs-md.md",
         "04-model-generations/qa/v1-scaling-law-c-vs-md.md",

@@ -92,6 +92,10 @@
               "Sequence balance loss"
             ],
             [
+              "02-architecture/qa/gpu-communication-primitives.md",
+              "GPU communication primitives"
+            ],
+            [
               "02-architecture/qa/moe-expert-parallel-ep.md",
               "Dispatch across devices"
             ],

@@ -53,6 +53,12 @@
     "zh": "序列级均衡损失",
     "use": "避免一条长序列把工作集中到少数专家。"
   },
+  "02-architecture/qa/gpu-communication-primitives.md": {
+    "name": "GPU communication primitives",
+    "purpose": "Trace buffers through AllGather, ReduceScatter, AllReduce and AllToAll.",
+    "zh": "GPU 通信原语",
+    "use": "从两张卡的输入算出每张卡的输出，再看四卡 MoE 怎样用 AllToAll 换分片轴。"
+  },
   "02-architecture/qa/moe-expert-parallel-ep.md": {
     "name": "Expert parallelism",
     "purpose": "Send tokens to experts on other devices and combine the replies.",

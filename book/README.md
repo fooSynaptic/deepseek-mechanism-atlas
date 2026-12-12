@@ -26,6 +26,7 @@
   - [Centroids and gates](02-architecture/qa/moe-centroid-vs-gate-weight.md)
   - [Routing bias](02-architecture/03-aux-loss-free-moe-routing.md)
   - [Sequence balance loss](02-architecture/04-moe-sequence-wise-balance-loss.md)
+  - [GPU communication primitives](02-architecture/qa/gpu-communication-primitives.md)
   - [Dispatch across devices](02-architecture/qa/moe-expert-parallel-ep.md)
   - [Hash routing and FP4](04-model-generations/06-hash-moe-fp4.md)
   - [Why hash early layers?](02-architecture/qa/hash-moe-shallow-vs-deep.md)
